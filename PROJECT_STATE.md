@@ -22,18 +22,27 @@ Development accounts A/B are already created: A is trusted NCS platform admin an
 - 63–64: Second B TEST order USD2.00, description Development TEST cancellation B - step 63. Order cancelled, Not granted; history shows Cancel order, reason Cancel unpaid TEST order - step 63 and Applied. Existing paid order unchanged. B sees own rows; A's personal My orders does not show B rows, while A Administration can see them. Screenshot confirms the history in the right-hand Recent administrative history area.
 - 65–66: Third B TEST order USD3.00, development/1 day, description Development TEST suspended B - step 65. B suspended; receipt saved while activation remains pending, expiration unchanged. The required internal reason was initially empty and validation correctly rejected the incomplete form. After filling it, user confirmed pass.
 - 67–68: Resume alone did not fulfill the held order. Explicit Fulfil paid order once granted 24h, order became Payment recorded / Granted; B Active. User confirmed both steps and supplied expiration screenshot. End state: USD1 paid/granted; USD2 cancelled/not granted; USD3 paid/granted. No real money was transferred in these scenarios.
-- 69–70: User confirms Git installed and Private repository created; actual provided URL is https://github.com/loganstantonm1982/ncswhatsapp.git (use this name, not the earlier suggested ncs-connect). GitHub connector returns 404 and installed-repository search does not return it. Private visibility, default branch and content not independently verified from connector. No assistant GitHub write or push occurred.
+- 69–70: User confirms Git installed and Private repository created; actual provided URL is https://github.com/loganstantonm1982/ncswhatsapp.git (use this name, not the earlier suggested ncs-connect). At that stage the connector returned 404. Access was subsequently resolved at step 77; current verification is recorded below.
 
-## Current slice — source-control preparation
+## Accepted source control through step 79
 
-New independent Console project tools/Ncs.Connect.SourceCheck targets net10.0 without new packages. --prepare backs up and appends .gitignore rules without replacing user rules, audits prospective Git files and writes a local ignored hash/findings report. It blocks already-staged state, tracked runtime/secret paths, known key formats, suspicious credential literals and incomplete file inspection. It never stages/commits/pushes the user's project. Self-tests only stage files in an isolated generated fixture.
+- 71–72: SourceCheck installed; user confirms Windows 26/0 and preflight PASS with zero findings.
+- 73–74: Operator Git identity configured with the confirmed GitHub noreply address; repository read access succeeds. Cached authentication required no new login popup.
+- 75–76: Extracted patch folders and accidental/backup files excluded from staging. Initial source committed/pushed; local and remote main both 6d95b0e43747c8317144a47b65db5cc63f36e88b. Working tree clean.
+- 77: Official ChatGPT Codex Connector installed for ncswhatsapp. Assistant verified private repository metadata and all 155 baseline blob hashes through the connector.
+- 78: User confirms local/remote feature/account-security branch created from that baseline; independently verified remotely.
+- 79: User confirms annotated baseline-20261031 tag pushed. Assistant independently verified tag object 56b9a85de2ed07bfaaa00b41d3487bfc1dceed39 points to baseline commit 6d95b0e43747c8317144a47b65db5cc63f36e88b. User reports nothing to commit, working tree clean.
 
-Installer backs up every overwritten payload file first, then installs tool/docs/this state. Existing Core/API/WPF source, csproj/UserSecretsId, DesktopClient network fixes, Core test fixes, SQL, settings and secrets are preserved. .gitignore is changed only by the explicit --prepare run; backed up first. No existing business or entitlement state is changed.
+## Current slice — administrator TOTP, staged rollout
 
-71 pending: extract NCS_Connect_Git_Preflight_20261031.zip and call Install.cmd with the actual project root. Expect SOURCE CONTROL PREP COMPLETE.
-72 pending: git init -b main, run SourceCheck --self-test, then SourceCheck --prepare . in the same project using CMD. Expect zero self-test failures and PREFLIGHT=PASS, FINDINGS=0, STAGED/COMMITTED/PUSHED=False. If blocked, read the file/rule findings without exposing credential values; do not auto-clear the index or force-add ignored files.
+Source prepared for feature/account-security: authenticated factor listing, manual TOTP enrollment, challenge/verification, atomic replacement of access and refresh tokens, cleanup limited to unverified factors, Account security UI in English/Chinese and an AAL2 prompt before Administration. OTP mutations are never automatically replayed; late verification after local sign-out is discarded. Account recovery/verified-factor removal are not implemented.
 
-The new tool is build/tested on .NET/Git on Linux; Windows tool and CMD installer acceptance await 71–72. No old Windows suite was rerun or counted as new proof for this slice. Exact source-prep results are in validation/source-prep-20261031.
+SQL006 is included but NOT applied to hosted Supabase. It requires trusted platform role plus verified JWT AAL2 for every privileged subscription/key/order RPC, including lookup/replay; role discovery remains available at AAL1. Customer ownership isolation and restricted service RPCs stay in place. The API maps ADMIN_MFA_REQUIRED to 403. Merely pulling this commit does not apply the DB rule.
+
+Local evidence: new C# 30/0; new SQL 26/0; actual ASP.NET Core/JWT/TLS fixture HTTP 49/0. Existing Core/Subscription/Admin/Key/Order C# suites pass (26/11/22/32/33); Key and Order each skip 2 native Windows DPAPI cases on Linux. Existing SQL001–005 suites pass (22/31/27/36/37). New WPF syntax/XML checked; full Windows build/UI and live TOTP are PENDING. See docs/ACCOUNT_SECURITY_20261031.vi.md and validation/account-security-20261031/ for exact scope. No new live API/Supabase or Meta mutations performed by assistant.
+
+80 pending: stop WPF/API and fast-forward feature/account-security to the new commit.
+81 pending: Windows solution Release build, then new Security suite 30/0 and existing Core suite 26/0. Wait for operator acceptance before continuing to TOTP setup and SQL006 enforcement. No instruction to apply SQL006 yet.
 
 ## Architecture preserved
 
@@ -52,7 +61,7 @@ User has NO Facebook account with access to the current Meta App; asking an owne
 
 ## Remaining commercial work
 
-After 71–72: repository access/authentication and author identity, reviewed file staging, initial commit/push, verify actual remote source; do not assume Supabase/GitHub linking backs up source. Then prioritize admin MFA/account lifecycle and actual API authorization checks, operating backup/restore and encryption-key recovery, deployment/public HTTPS on Ubuntu, monitoring/retention/support, approved plan/price and payment reconciliation policies, refunds/invoices/gateway if selected, signing/update/rollback and capacity benchmark. CRM/media/automation/translation/AI and further platforms remain unfinished. Source versioning is not a database/secrets backup. No commercial-ready claim.
+Source control is accepted through 79. Next accept the new account-security build and Windows UI, complete live admin TOTP, then apply/test the prepared MFA gate and design account lifecycle/recovery. Remaining work includes operating backup/restore and encryption-key recovery, deployment/public HTTPS on Ubuntu, monitoring/retention/support, approved plan/price and payment reconciliation policies, refunds/invoices/gateway if selected, signing/update/rollback and capacity benchmark. CRM/media/automation/translation/AI and further platforms remain unfinished. Source versioning is not a database/secrets backup. No commercial-ready claim.
 
 ## Recovery
 

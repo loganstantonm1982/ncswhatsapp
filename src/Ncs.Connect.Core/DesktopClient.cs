@@ -7,7 +7,10 @@ using System.Text.Json;
 namespace Ncs.Connect.Core;
 
 public sealed record AuthUser(Guid Id, string Email);
-public sealed record AuthResponse(string AccessToken, string RefreshToken, int ExpiresIn, AuthUser User);
+public sealed record AuthResponse(string AccessToken, string RefreshToken, int ExpiresIn, AuthUser User)
+{
+    public override string ToString() => "Authentication response; credentials redacted";
+}
 
 // Optional settings preserve existing constructor calls. No extra NuGet package is needed.
 public sealed record DesktopNetworkOptions
@@ -110,7 +113,7 @@ internal static class DesktopHttp
     }
 }
 
-public sealed class SupabaseSession(HttpClient http, PublicConfiguration configuration,
+public sealed partial class SupabaseSession(HttpClient http, PublicConfiguration configuration,
     DesktopNetworkOptions? networkOptions = null, TimeProvider? timeProvider = null)
 {
     private sealed record SessionState(string Access, string Refresh, DateTimeOffset Expires, AuthUser User);

@@ -27,7 +27,8 @@ from cryptography.x509.oid import NameOID
 root = Path(sys.argv[1]).resolve()
 dotnet = str(Path(sys.argv[2]).resolve())
 dll = Path(sys.argv[3]).resolve() if len(sys.argv) > 3 else root / "src/Ncs.Connect.Api/bin/Release/net10.0/Ncs.Connect.Api.dll"
-report = root / "validation/platform-admin-20261030"
+with_mfa = "--mfa" in sys.argv[4:]
+report = root / ("validation/account-security-20261031" if with_mfa else "validation/platform-admin-20261030")
 report.mkdir(parents=True, exist_ok=True)
 results = []
 mode = "normal"
@@ -107,6 +108,9 @@ class Fixture(http.server.BaseHTTPRequestHandler):
         if not is_admin:
             self.write_json(403, {"message": "ADMIN_REQUIRED"})
             return
+        if with_mfa and claims.get("aal") != "aal2":
+            self.write_json(403, {"message": "ADMIN_MFA_REQUIRED"})
+            return
         customer = {"id": B, "email": "buyer@example.invalid", "created_at": "2026-10-01T00:00:00Z", "subscription": subscription}
         if self.path == "/rest/v1/rpc/ncs_platform_customers":
             self.write_json(200, {"items": [customer], "next_cursor": None})
@@ -151,13 +155,14 @@ with tempfile.TemporaryDirectory(prefix="ncs-subscription-tls-") as temporary:
     thread.start()
     supabase = f"https://localhost:{fixture.server_port}"
     issuer = supabase + "/auth/v1"
-    def make_token(user):
+    def make_token(user, aal=None):
         header = encoded(json.dumps({"alg": "RS256", "kid": "fixture-key", "typ": "JWT"}).encode())
         payload = encoded(json.dumps({"iss": issuer, "aud": "authenticated", "role": "authenticated", "sub": user,
-                                     "user_metadata": {"is_admin": True}, "iat": int(time.time()), "exp": int(time.time()) + 600}).encode())
+                                     "aal": aal, "user_metadata": {"is_admin": True}, "iat": int(time.time()), "exp": int(time.time()) + 600}).encode())
         signed = (header + "." + payload).encode()
         return signed.decode() + "." + encoded(key.sign(signed, padding.PKCS1v15(), hashes.SHA256()))
-    token_a, token_b = make_token(A), make_token(B)
+    token_a, token_b = make_token(A, "aal2" if with_mfa else None), make_token(B, "aal2" if with_mfa else None)
+    tokens = {"a": token_a, "b": token_b, "low": make_token(A, "aal1"), "missing": make_token(A)}
     port = available_port()
     base = f"http://127.0.0.1:{port}"
     environment = {k: v for k, v in os.environ.items() if not k.startswith(
@@ -169,10 +174,12 @@ with tempfile.TemporaryDirectory(prefix="ncs-subscription-tls-") as temporary:
                         "Public__BaseUrl": "https://api.example.invalid", "SSL_CERT_FILE": str(cert_path)})
 
     def request(path, method="GET", value=None, authorized=True, user="a"):
+        if with_mfa:
+            time.sleep(0.06)  # Stay below the real 30 requests/second per-user limiter.
         req = urllib.request.Request(base + path, method=method, data=None if value is None else json.dumps(value).encode())
         req.add_header("Content-Type", "application/json")
         if authorized:
-            req.add_header("Authorization", "Bearer " + (token_a if user == "a" else token_b))
+            req.add_header("Authorization", "Bearer " + (tokens[user]))
         try:
             with urllib.request.urlopen(req, timeout=8) as response:
                 return response.status, json.loads(response.read())
@@ -227,6 +234,24 @@ with tempfile.TemporaryDirectory(prefix="ncs-subscription-tls-") as temporary:
             check("An editable actor ID is never forwarded to the database", mutation_calls and all("p_actor" not in x and "actor_id" not in x for x in mutation_calls))
             check("All admin RPCs retain the operator JWT and publishable key", database_requests and all(
                 x[1] in ["Bearer " + token_a, "Bearer " + token_b] and x[2] == "sb_publishable_fixture" for x in database_requests))
+            if with_mfa:
+                check("AAL1 can discover its platform role for MFA setup", request("/api/admin/access", user="low")[1].get("is_admin") is True)
+                gated_reads = ["/api/admin/customers", "/api/admin/customers/" + B, "/api/admin/customers/" + B + "/history",
+                               "/api/admin/subscription-changes/" + body["client_request_id"], "/api/admin/activation-keys",
+                               "/api/admin/orders", "/api/admin/orders/" + B, "/api/admin/orders/" + B + "/history",
+                               "/api/admin/orders/commands/" + B]
+                for low in ["low", "missing"]:
+                    for route in gated_reads:
+                        status, data = request(route, user=low)
+                        check(low + " assurance cannot read " + route, status == 403 and data.get("code") == "ADMIN_MFA_REQUIRED")
+                    for route in ["/api/admin/subscription-changes", "/api/admin/subscription-changes/cancel"]:
+                        status, data = request(route, "POST", body, user=low)
+                        check(low + " assurance cannot replay a privileged change", status == 403 and data.get("code") == "ADMIN_MFA_REQUIRED")
+                parts = token_a.split(".")
+                parts[2] = ("A" if parts[2][0] != "A" else "B") + parts[2][1:]
+                tokens["forged"] = ".".join(parts)
+                count_before = len(database_requests)
+                check("A forged AAL2 token is rejected before a database request", request("/api/admin/customers", user="forged")[0] == 401 and len(database_requests) == count_before)
             mode = "revoked"
             check("Revocation is visible without replacing the JWT", request("/api/admin/access")[1].get("is_admin") is False)
             status, data = request("/api/admin/subscription-changes", "POST", body)

@@ -1,0 +1,128 @@
+{
+  "suite": "account-security-client-and-database-mapping",
+  "passed": 30,
+  "failed": 0,
+  "environment": "Ubuntu 24.04.3 LTS",
+  "results": [
+    {
+      "name": "Factor listing uses the authenticated user endpoint and only public credentials",
+      "passed": true
+    },
+    {
+      "name": "AAL2 is recognized only for the current session identity",
+      "passed": true
+    },
+    {
+      "name": "Absent factors and missing AAL remain unenrolled and low assurance",
+      "passed": true
+    },
+    {
+      "name": "Malformed and oversized token hints fail closed without changing authentication",
+      "passed": true
+    },
+    {
+      "name": "Factor responses cannot substitute another user\u0027s identity",
+      "passed": true
+    },
+    {
+      "name": "Duplicate, malformed and null factors are rejected",
+      "passed": true
+    },
+    {
+      "name": "TOTP enrollment uses one explicit POST and returns a redacted setup object",
+      "passed": true
+    },
+    {
+      "name": "Enrollment rejects missing secrets, wrong types and invalid factor IDs",
+      "passed": true
+    },
+    {
+      "name": "A challenge binds its factor ID and parses the UNIX-second expiry",
+      "passed": true
+    },
+    {
+      "name": "Expired or malformed challenges cannot be used",
+      "passed": true
+    },
+    {
+      "name": "Only six ASCII digits reach the verification endpoint",
+      "passed": true
+    },
+    {
+      "name": "Empty IDs and expired local challenges cause no HTTP request",
+      "passed": true
+    },
+    {
+      "name": "Successful verification replaces both tokens and the next API call uses AAL2",
+      "passed": true
+    },
+    {
+      "name": "The next refresh uses the rotated MFA refresh token",
+      "passed": true
+    },
+    {
+      "name": "Wrong-user, low-assurance and incomplete verification responses preserve the old session",
+      "passed": true
+    },
+    {
+      "name": "A rejected code maps to a safe error and keeps the password-authenticated session",
+      "passed": true
+    },
+    {
+      "name": "Rate limits are reported without automatic OTP resubmission",
+      "passed": true
+    },
+    {
+      "name": "Enrollment, challenge and verify are attempted once after transport failures",
+      "passed": true
+    },
+    {
+      "name": "A safe factor-list GET recovers from a bounded transient failure",
+      "passed": true
+    },
+    {
+      "name": "A cancelled verification is not converted to a network error or retried",
+      "passed": true
+    },
+    {
+      "name": "A late successful verification cannot recreate a signed-out session",
+      "passed": true
+    },
+    {
+      "name": "Concurrent access waits for MFA rotation instead of returning the old token",
+      "passed": true
+    },
+    {
+      "name": "Unverified cleanup rechecks the account before issuing one DELETE",
+      "passed": true
+    },
+    {
+      "name": "Verified factors cannot be removed by the abandoned-setup cleanup",
+      "passed": true
+    },
+    {
+      "name": "Cleanup DELETE failures are not automatically retried",
+      "passed": true
+    },
+    {
+      "name": "Signed-out sessions cannot list, enroll, challenge, verify or discard factors",
+      "passed": true
+    },
+    {
+      "name": "Disabled TOTP and insufficient assurance have distinct user-action errors",
+      "passed": true
+    },
+    {
+      "name": "Authentication response string formatting does not expose either token",
+      "passed": true
+    },
+    {
+      "name": "Database maps the real MFA gate error to 403 while forwarding only the operator JWT",
+      "passed": true
+    },
+    {
+      "name": "Administration preserves the MFA-required code for a caller with a password-only session",
+      "passed": true
+    }
+  ]
+}
