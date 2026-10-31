@@ -1,0 +1,59 @@
+{
+  "passed": 13,
+  "failed": 0,
+  "scope": "Actual ASP.NET Core, RSA JWT validation and certificate-validated TLS to a local database fixture; no live integrations or Windows UI",
+  "results": [
+    {
+      "name": "Subscription route requires authentication",
+      "passed": true
+    },
+    {
+      "name": "Authenticated status is readable: not_started",
+      "passed": true
+    },
+    {
+      "name": "Authenticated status is readable: active",
+      "passed": true
+    },
+    {
+      "name": "Authenticated status is readable: expired",
+      "passed": true
+    },
+    {
+      "name": "Authenticated status is readable: suspended",
+      "passed": true
+    },
+    {
+      "name": "Connection denied before Meta probe: not_started",
+      "passed": true
+    },
+    {
+      "name": "Connection denied before Meta probe: expired",
+      "passed": true
+    },
+    {
+      "name": "Connection denied before Meta probe: suspended",
+      "passed": true
+    },
+    {
+      "name": "Active subscription reaches input validation without a Meta call",
+      "passed": true
+    },
+    {
+      "name": "Connection fails closed on outage",
+      "passed": true
+    },
+    {
+      "name": "Connection fails closed on missing_migration",
+      "passed": true
+    },
+    {
+      "name": "Direct queue rejection is mapped to HTTP 403 with a friendly subscription code",
+      "passed": true
+    },
+    {
+      "name": "Subscription lookups use the customer JWT and public key; no owner is supplied by desktop",
+      "passed": true
+    }
+  ]
+}

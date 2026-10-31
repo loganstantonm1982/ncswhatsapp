@@ -1,0 +1,35 @@
+{
+  "date": "2026-10-31",
+  "new_tool": "Ncs.Connect.SourceCheck",
+  "runtime": ".NET SDK 10.0.403 / Linux x64",
+  "git": "2.51.1",
+  "self_tests": {
+    "passed": 26,
+    "failed": 0
+  },
+  "project_smoke": {
+    "source": "Original source plus accepted subscription/admin/key/order patches, fixed Core fixture and API isolation checker",
+    "candidate_files": 151,
+    "findings": 0,
+    "preflight": "PASS",
+    "staged": false,
+    "committed": false,
+    "pushed": false
+  },
+  "preserved_DesktopClient_sha256": "7c22cfe43da82644412f47dbb246d1b686c7e7c4e8e02bbbd0780f1408dea0ca",
+  "github_read": {
+    "repository": "loganstantonm1982/ncswhatsapp",
+    "http_status": 404,
+    "installed_repository_search_matches": 0,
+    "writes_performed": false
+  },
+  "windows_sourcecheck_verified": false,
+  "cmd_installer_executed_on_windows": false,
+  "scope_limitations": [
+    "No exhaustive secret-audit claim",
+    "No current operator working-tree bytes inspected remotely",
+    "No original application suite rerun for this additive tool",
+    "No live Meta, banking, Supabase or GitHub write",
+    "Windows acceptance waits for steps 71-72"
+  ]
+}

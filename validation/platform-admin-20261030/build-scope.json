@@ -1,0 +1,10 @@
+{
+  "component": "platform-admin-v1",
+  "client_date": "2026-10-30",
+  "core_source_build": "Passed, 0 warnings/errors, .NET SDK 10.0.403 Linux",
+  "api_source_compile": "Passed, 0 warnings/errors. Actual source in offline validation project with original pinned dependency DLLs; original csproj restore not reverified.",
+  "native_dpapi_source_compile": "Passed in the separate .NET test project; native Windows execution not verified.",
+  "new_admin_wpf": "Not Windows-Verified; WindowsDesktop references unavailable in this environment. XAML parse and locale resource checks passed.",
+  "current_live_acceptance": "User reports earlier Subscription WPF/SQL steps 31-38 passed; this new admin source is not yet installed.",
+  "limitations": "No real hosted Supabase or Meta calls, no live admin grants, multi-session stress, 10000-user load or Production acceptance."
+}

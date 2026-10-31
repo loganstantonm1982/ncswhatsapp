@@ -1,0 +1,16 @@
+**/bin
+**/obj
+**/node_modules
+.git
+.vs
+**/.env
+**/.env.*
+!**/.env.example
+secrets
+backups
+artifacts
+validation
+**/*.pfx
+**/*.key
+**/*.har
+**/*.db

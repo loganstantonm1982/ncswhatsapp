@@ -1,0 +1,36 @@
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    restart: unless-stopped
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      Supabase__Url: ${Supabase__Url:?Set Supabase project URL}
+      Supabase__PublishableKey: ${Supabase__PublishableKey:?Set publishable key}
+      Supabase__SecretKey: ${Supabase__SecretKey:?Set server secret key}
+      ConnectionSecrets__KeyBase64: ${ConnectionSecrets__KeyBase64:?Set encryption key}
+      Public__BaseUrl: ${Public__BaseUrl:?Set external HTTPS URL}
+      Meta__GraphVersion: ${Meta__GraphVersion:-v24.0}
+    expose:
+      - '8080'
+    security_opt:
+      - no-new-privileges:true
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - api
+    environment:
+      API_HOSTNAME: ${API_HOSTNAME:?Set API hostname}
+      ACME_EMAIL: ${ACME_EMAIL:?Set certificate contact email}
+    ports:
+      - '80:80'
+      - '443:443'
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+volumes:
+  caddy_data:
+  caddy_config:

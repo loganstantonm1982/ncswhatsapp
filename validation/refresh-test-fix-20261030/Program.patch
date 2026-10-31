@@ -1,0 +1,41 @@
+--- before/tests/Ncs.Connect.Tests/Program.cs
++++ after/tests/Ncs.Connect.Tests/Program.cs
+@@ -84,13 +84,36 @@
+ {foreach(string u in new[]{"http://public.example.com","https://user:pass@example.com","javascript:alert(1)"})await Reject("SERVER_URL_INVALID",()=>Sync(()=>InboxClient.ValidateServer(u)));Check(InboxClient.ValidateServer("http://127.0.0.1:5080").IsLoopback);Check(InboxClient.ValidateServer("https://api.example.com").Scheme=="https");});
+ await Case("Concurrent refresh requests perform a single refresh rotation",async()=>
+ {
+- int refreshes=0;var handler=new FakeHandler(async req=>
++ int refreshes=0;Guid authUser=Guid.NewGuid();var handler=new FakeHandler(async req=>
+  {
+   bool refresh=req.RequestUri!.Query.Contains("refresh_token");if(refresh){Interlocked.Increment(ref refreshes);await Task.Delay(20);}
+-  return Json(JsonSerializer.Serialize(new{access_token=refresh?"new-token":"old-token",refresh_token=refresh?"rotated":"first",expires_in=refresh?3600:0,user=new{id=Guid.NewGuid(),email="test@example.invalid"}}));
++  return Json(JsonSerializer.Serialize(new{access_token=refresh?"new-token":"old-token",refresh_token=refresh?"rotated":"first",expires_in=refresh?3600:0,user=new{id=authUser,email="test@example.invalid"}}));
+  });
+  var s=new SupabaseSession(new(handler),new("Test","https://auth.example.invalid","sb_publishable_test"));await s.SignInAsync("test","password",default);
+  var tokens=await Task.WhenAll(Enumerable.Range(0,8).Select(_=>s.AccessTokenAsync()));Check(tokens.All(t=>t=="new-token")&&refreshes==1);
++});
++await Case("A refresh cannot change the logged-in user and preserves the original session",async()=>
++{
++ Guid authUser=Guid.NewGuid(),otherUser=Guid.NewGuid();bool mismatch=true;int refreshes=0;
++ using var http=new HttpClient(new FakeHandler(async req=>
++ {
++  bool refresh=req.RequestUri!.Query.Contains("refresh_token");
++  if(refresh)
++  {
++   refreshes++;
++   using var body=JsonDocument.Parse(await req.Content!.ReadAsStringAsync());
++   Check(body.RootElement.GetProperty("refresh_token").GetString()=="first","An invalid identity response replaced the refresh token");
++  }
++  return Json(JsonSerializer.Serialize(new{access_token=refresh?"new-token":"old-token",refresh_token=refresh?"rotated":"first",expires_in=refresh?3600:0,
++   user=new{id=refresh&&mismatch?otherUser:authUser,email="test@example.invalid"}}));
++ }));
++ var s=new SupabaseSession(http,new("Test","https://auth.example.invalid","sb_publishable_test"),
++  new DesktopNetworkOptions{RefreshFailureCooldown=TimeSpan.Zero,RetryDelay=TimeSpan.Zero});
++ await s.SignInAsync("test","password",default);
++ await Reject("SERVICE_UNAVAILABLE",()=>s.AccessTokenAsync());
++ Check(s.User?.Id==authUser,"Refresh changed the authenticated user");
++ mismatch=false;
++ Check(await s.AccessTokenAsync()=="new-token"&&refreshes==2&&s.User?.Id==authUser,"The original session did not recover");
+ });
+ await Case("Sign-out clears the local session even if remote sign-out fails",async()=>
+ {

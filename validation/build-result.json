@@ -1,0 +1,8 @@
+{
+  "command": "dotnet build NCS.Connect.sln -c Release --no-restore --disable-build-servers -m:1",
+  "sdk": "10.0.403",
+  "exit_code": 0,
+  "warnings": 0,
+  "errors": 0,
+  "scope": "Linux full solution build including WPF cross-compilation; not Windows execution"
+}

@@ -1,0 +1,36 @@
+{
+  "component": "subscriptions-v1",
+  "client_date": "2026-10-30",
+  "core_build": {
+    "passed": true,
+    "warnings": 0,
+    "errors": 0,
+    "method": "Original Core csproj, .NET 10.0.403 SDK, Linux, EnableWindowsTargeting=false"
+  },
+  "api_source_compile": {
+    "passed": true,
+    "warnings": 0,
+    "errors": 0,
+    "method": "Offline validation Web SDK project compiling all actual API source with original pinned dependency DLLs from the previous API build; no stubs. Original API csproj restore not revalidated."
+  },
+  "wpf_new_build": "Not verified: WindowsDesktop reference pack unavailable",
+  "wpf_runtime": "Not Windows-Verified",
+  "source_files": {
+    "src/Ncs.Connect.Core/Subscriptions.cs": "508bf8e38a8399ac1e07f092a75385f920e60895b57caed398f90ab8072787aa",
+    "src/Ncs.Connect.Api/SubscriptionGate.cs": "1340a6d9cc47c45b3e8ab1ab8540e608e89ddc1bcc380dbd14e9fb4145e13d9d",
+    "src/Ncs.Connect.Api/Program.cs": "10ea0555d558cdd7742b70e24a1077c6082ab3f592dc4dc1bdf4fd811c0c16e7",
+    "src/Ncs.Connect.Api/Database.cs": "94d8ae6c45008e4ebec769d4eb390448cc24c57901ee271c1caed56f3014fd89",
+    "src/Ncs.Connect.Api/InboxWorker.cs": "b671637fe731b09f488a10692b4541981032b45067397c08dde6fd6be257f383",
+    "src/Ncs.Connect.Desktop/SubscriptionWindow.cs": "1a14ab0b28a70c839aa9382b0452c70fb4732f330ccaddc69311c7884b3c94e0",
+    "src/Ncs.Connect.Desktop/MainWindow.xaml": "8add0f5060204645372d83aef0f2ca91cd1c5ddbe2948ee1fb6c60cad5784bf7",
+    "src/Ncs.Connect.Desktop/MainWindow.xaml.cs": "f327351dbef9df666cb6ce98aacd4cd70dd065f2e9e1872ab2768f3aad0f7a1b",
+    "src/Ncs.Connect.Desktop/Locale.cs": "60fd6c0d676a45ebc6467a38923349cc98b6b7d35e2d1b5c1b12e97b8a027e72",
+    "supabase/migrations/202610300002_subscriptions.sql": "814667822e7fdf1364d617ab0e89853ba92d9d7f6819bef61220d1c05a2d2e62",
+    "supabase/admin/grant_subscription.template.sql": "7aaa85be26ab6c99c508067255bd8aad0b4ca11a6646cba60bf889de0a681b22",
+    "supabase/admin/set_subscription_suspended.template.sql": "3bfafd1eb39b699325b06ed946c5d02448f429d5ad5ac12b9012893e51d39726",
+    "tests/Ncs.Connect.Subscription.Tests/Program.cs": "f7fc58bccf9692de7ffe321ccd362ad93bf14118115ae09df6aac8f2c99ab4da",
+    "tests/sql/subscriptions.mjs": "2856f7742f1b1aa8d7e0c9cb105bad9a9ad52607a967fefd4af6458fb70672b6",
+    "tests/sql/test.mjs": "bc8ef22e00ddb82dafb5c694eca42e9c41454fdd43440f7c121ded227d2a806f",
+    "tests/subscriptions-http.py": "458ade45a0d4eba911ec255977197904783751895dfb1385a75c35c82310ffe8"
+  }
+}

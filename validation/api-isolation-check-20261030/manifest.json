@@ -1,0 +1,30 @@
+{
+  "revision": "show-password option",
+  "changed_product_files": [],
+  "files": [
+    {
+      "path": "tools/Ncs.Connect.Checks/Ncs.Connect.Checks.csproj",
+      "sha256": "6426a4ffe423fc68d769070b43a3d05c04f9cde01b38ad8550c61d176133498f"
+    },
+    {
+      "path": "tools/Ncs.Connect.Checks/Program.cs",
+      "sha256": "fc50dba86664b68e155f6671b5fa1e832f1cffe53c9c7cf88719f671058fd00d"
+    },
+    {
+      "path": "tools/Ncs.Connect.Checks/IsolationCheck.cs",
+      "sha256": "fa01c03f9ae70fc85bc12f73c562e86d3e993bf43846d4681c4ec34179dfebf6"
+    },
+    {
+      "path": "tools/Ncs.Connect.Checks/SelfTests.cs",
+      "sha256": "e92f69b6871d47f14703ff86dd120e6a6a21b77c90ed95190654f28246400998"
+    },
+    {
+      "path": "docs/API_ISOLATION_CHECK_20261030.vi.md",
+      "sha256": "853c3c3751c05f120f46f3d360649ad315ae7beb77787db36c59b18f01105644"
+    },
+    {
+      "path": "docs/PROJECT_STATE_20261030_API_CHECK.vi.md",
+      "sha256": "6978c3f0d8137dee3aa2a61c75d424b244fa0470bdd35b98f45054185df8b70f"
+    }
+  ]
+}

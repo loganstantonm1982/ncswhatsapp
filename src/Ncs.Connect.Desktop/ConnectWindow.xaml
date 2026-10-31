@@ -1,0 +1,14 @@
+<Window x:Class="Ncs.Connect.Desktop.ConnectWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="NCS Connect" Width="580" Height="600" WindowStartupLocation="CenterOwner" ResizeMode="CanResize">
+ <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="28">
+  <TextBlock Text="{DynamicResource Connect}" FontSize="23" FontWeight="SemiBold" Margin="0,0,0,12"/>
+  <TextBlock Text="{DynamicResource PrivateHelp}" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,0,0,20"/>
+  <TextBlock Text="{DynamicResource Name}"/><TextBox x:Name="NameBox" MaxLength="100"/>
+  <TextBlock Text="{DynamicResource AppId}"/><TextBox x:Name="AppIdBox" MaxLength="30"/>
+  <TextBlock Text="{DynamicResource AppSecret}"/><PasswordBox x:Name="AppSecretBox"/>
+  <TextBlock Text="{DynamicResource Waba}"/><TextBox x:Name="WabaBox" MaxLength="30"/>
+  <TextBlock Text="{DynamicResource PhoneId}"/><TextBox x:Name="PhoneBox" MaxLength="30"/>
+  <TextBlock Text="{DynamicResource Token}"/><PasswordBox x:Name="TokenBox"/>
+  <TextBlock x:Name="Status" TextWrapping="Wrap" Foreground="#9B2539" MinHeight="36"/>
+  <WrapPanel HorizontalAlignment="Right"><Button Content="{DynamicResource Cancel}" Click="CancelClicked" Background="#536974"/><Button x:Name="SaveButton" Content="{DynamicResource Connect}" Click="SaveClicked"/></WrapPanel>
+ </StackPanel></ScrollViewer>
+</Window>

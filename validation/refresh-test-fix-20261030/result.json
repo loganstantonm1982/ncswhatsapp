@@ -1,0 +1,34 @@
+{
+  "project": "NCS Connect",
+  "fix": "refresh-test-identity-20261030",
+  "environment": {
+    "os": "Linux",
+    "dotnet_sdk": "10.0.403",
+    "dotnet_runtime": "10.0.14",
+    "windows_verified": false,
+    "build_override": "EnableWindowsTargeting=false (Core/console tests only)"
+  },
+  "before": {
+    "passed": 24,
+    "failed": 1,
+    "exit_code": 1,
+    "reason": "Mock creates a new user ID for each authentication response"
+  },
+  "after": {
+    "passed": 26,
+    "failed": 0,
+    "exit_code": 0
+  },
+  "production_source_unchanged": true,
+  "production_source_sha256": "7c22cfe43da82644412f47dbb246d1b686c7e7c4e8e02bbbd0780f1408dea0ca",
+  "test_before_sha256": "2bcf55caeb0801ba6021aa806d9d910b12639c65b957c46df9ddbf7be76c08b7",
+  "test_after_sha256": "de9052c9c27597448333af1aa156fd2677dcbe25c700a2ffcd6e56859572bedf",
+  "changed_source_files": [
+    "tests/Ncs.Connect.Tests/Program.cs"
+  ],
+  "new_case": "A refresh cannot change the logged-in user and preserves the original session",
+  "live_meta_or_supabase_calls": false,
+  "whatsapp_messages_sent": 0,
+  "commercial_acceptance_complete": false,
+  "next_gate": "User confirms Windows test result: TOTAL 26 passed; 0 failed"
+}

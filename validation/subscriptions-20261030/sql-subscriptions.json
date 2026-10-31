@@ -1,0 +1,131 @@
+{
+  "passed": 31,
+  "failed": 0,
+  "scope": "Real PostgreSQL/PGlite, one session, fixture auth; no hosted Supabase, concurrent sessions, real messages or Windows UI",
+  "results": [
+    {
+      "name": "Migration preserves existing connections and creates no automatic paid periods",
+      "passed": true
+    },
+    {
+      "name": "Unactivated customer receives a server-timed read-only status",
+      "passed": true
+    },
+    {
+      "name": "Anonymous callers cannot read subscriptions or call the status RPC",
+      "passed": true
+    },
+    {
+      "name": "Customer cannot grant time, suspend an owner, dispatch, read audit or call private helpers",
+      "passed": true
+    },
+    {
+      "name": "Customer cannot create or alter its subscription through direct SQL",
+      "passed": true
+    },
+    {
+      "name": "Direct queue RPC requires a subscription even with a valid owned conversation",
+      "passed": true
+    },
+    {
+      "name": "Service-side connection registration also requires a subscription",
+      "passed": true
+    },
+    {
+      "name": "Authorized grant activates an exact 30-day period with a durable audit event",
+      "passed": true
+    },
+    {
+      "name": "Repeating the same grant UUID does not add a second period",
+      "passed": true
+    },
+    {
+      "name": "A reused grant UUID with changed owner, days, plan or note is rejected",
+      "passed": true
+    },
+    {
+      "name": "Invalid owner, zero days, oversized periods and malformed inputs are rejected",
+      "passed": true
+    },
+    {
+      "name": "A customer sees only its own period; B cannot target A through a status parameter",
+      "passed": true
+    },
+    {
+      "name": "Renewing an active period extends from the existing expiry",
+      "passed": true
+    },
+    {
+      "name": "Reapplying the migration preserves existing periods and audit events",
+      "passed": true
+    },
+    {
+      "name": "An active customer queues a message and gets the same result on duplicate submission",
+      "passed": true
+    },
+    {
+      "name": "Dispatch checks entitlement again when the period expires after queueing",
+      "passed": true
+    },
+    {
+      "name": "Expired status is read-only and expired customers retain their own history",
+      "passed": true
+    },
+    {
+      "name": "An idempotent request can still resolve a previously queued result after expiry",
+      "passed": true
+    },
+    {
+      "name": "Renewing an expired period starts from server time",
+      "passed": true
+    },
+    {
+      "name": "Administrative suspension blocks sending and connection even before expiry",
+      "passed": true
+    },
+    {
+      "name": "Renewal cannot remove a suspension",
+      "passed": true
+    },
+    {
+      "name": "Suspension replay is idempotent and conflicting reuse is rejected",
+      "passed": true
+    },
+    {
+      "name": "Explicit resume preserves the original expiry",
+      "passed": true
+    },
+    {
+      "name": "Active jobs are claimed once and pass the last dispatch check",
+      "passed": true
+    },
+    {
+      "name": "Suspension after claim but before external send fails the last dispatch check",
+      "passed": true
+    },
+    {
+      "name": "Resuming does not automatically resend messages rejected by entitlement checks",
+      "passed": true
+    },
+    {
+      "name": "An active B cannot queue a reply in A conversation by guessing its ID",
+      "passed": true
+    },
+    {
+      "name": "A suspension cannot affect B subscription or B dispatch",
+      "passed": true
+    },
+    {
+      "name": "A suspended customer can still disconnect its account and keep history",
+      "passed": true
+    },
+    {
+      "name": "The last dispatch check also enforces the 24-hour messaging window",
+      "passed": true
+    },
+    {
+      "name": "Missing service-role claims fail closed for administration and dispatch",
+      "passed": true
+    }
+  ]
+}

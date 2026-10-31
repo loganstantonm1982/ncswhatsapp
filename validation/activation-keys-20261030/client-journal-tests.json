@@ -1,0 +1,145 @@
+{
+  "passed": 34,
+  "failed": 0,
+  "skipped": 0,
+  "nativeWindowsDpapiExecuted": true,
+  "scope": "Actual .NET; controlled HTTP and real filesystem. AES-GCM fixture protects cross-platform journal tests; native DPAPI checks run only on Windows. WPF UI is separate.",
+  "results": [
+    {
+      "name": "Generated codes contain 256 random bits, the correct alphabet and no duplicates in a fixture sample",
+      "passed": true
+    },
+    {
+      "name": "Lower-case, hyphen and ASCII whitespace normalization preserves the code",
+      "passed": true
+    },
+    {
+      "name": "Malformed, oversized, nonhex and Unicode lookalike codes are rejected",
+      "passed": true
+    },
+    {
+      "name": "Invalid days, target identifiers, plans and reasons are rejected",
+      "passed": true
+    },
+    {
+      "name": "Secret-bearing request string formatting redacts the full code",
+      "passed": true
+    },
+    {
+      "name": "Issuance sends one immutable request with a user bearer token and no editable actor",
+      "passed": true
+    },
+    {
+      "name": "Read-only issuance recovery never issues a new key",
+      "passed": true
+    },
+    {
+      "name": "An uncommitted issuance draft can be checked without claiming success",
+      "passed": true
+    },
+    {
+      "name": "Issuance rejects mismatched target, issuer, suffix, terms and missing metadata",
+      "passed": true
+    },
+    {
+      "name": "Contradictory read-only issuance responses fail closed",
+      "passed": true
+    },
+    {
+      "name": "A timed-out issuance is attempted once; an explicit retry reuses exact bytes",
+      "passed": true
+    },
+    {
+      "name": "Issued-key pagination rejects missing items, duplicate IDs and inconsistent cursors",
+      "passed": true
+    },
+    {
+      "name": "Valid issued-key metadata and paging use the declared GET endpoint",
+      "passed": true
+    },
+    {
+      "name": "Revocation is attempted once and must return the selected revoked key",
+      "passed": true
+    },
+    {
+      "name": "Redemption uses a request ID, contains no supplied owner and is not automatically resent",
+      "passed": true
+    },
+    {
+      "name": "Successful redemption receipts must contain a valid server-derived subscription",
+      "passed": true
+    },
+    {
+      "name": "A terminal business rejection does not silently become another activation request",
+      "passed": true
+    },
+    {
+      "name": "Applied failures and unknown business result codes fail closed",
+      "passed": true
+    },
+    {
+      "name": "Receipt lookup resolves completed work through a GET without another mutation",
+      "passed": true
+    },
+    {
+      "name": "Inconsistent receipt lookup and a zero request ID are rejected",
+      "passed": true
+    },
+    {
+      "name": "Cancellation uses the saved request and reports a terminal cancellation",
+      "passed": true
+    },
+    {
+      "name": "Authorization denial and rate-limit responses preserve their friendly error codes",
+      "passed": true
+    },
+    {
+      "name": "Caller cancellation prevents network mutation",
+      "passed": true
+    },
+    {
+      "name": "An issuance draft survives reopen while the on-disk code remains encrypted",
+      "passed": true
+    },
+    {
+      "name": "A redemption draft survives reopen with the original request ID",
+      "passed": true
+    },
+    {
+      "name": "A retry can save an identical draft but cannot overwrite a different outstanding operation",
+      "passed": true
+    },
+    {
+      "name": "Clearing a draft requires its exact ID and never clears another operation",
+      "passed": true
+    },
+    {
+      "name": "Journals are partitioned by NCS account, origin and operation purpose",
+      "passed": true
+    },
+    {
+      "name": "Copying ciphertext into another account partition fails its envelope check",
+      "passed": true
+    },
+    {
+      "name": "Ciphertext corruption fails closed and is not silently overwritten",
+      "passed": true
+    },
+    {
+      "name": "A process-style file lock prevents changes before modifying saved data",
+      "passed": true
+    },
+    {
+      "name": "A protected-store write failure is reported before an operation can be sent",
+      "passed": true
+    },
+    {
+      "name": "Windows DPAPI actually protects and restores the saved operation",
+      "passed": true
+    },
+    {
+      "name": "Windows DPAPI rejects damaged ciphertext",
+      "passed": true
+    }
+  ]
+}

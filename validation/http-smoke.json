@@ -1,0 +1,39 @@
+{
+  "passed": 8,
+  "failed": 0,
+  "scope": "Real local ASP.NET Core HTTP, fake configuration, worker disabled; no live integrations",
+  "results": [
+    {
+      "name": "Missing server configuration fails startup before accepting traffic",
+      "passed": true
+    },
+    {
+      "name": "Health endpoint serves a versioned liveness result",
+      "passed": true
+    },
+    {
+      "name": "Public configuration exposes only product, auth URL and publishable key",
+      "passed": true
+    },
+    {
+      "name": "Connections require authentication",
+      "passed": true
+    },
+    {
+      "name": "Queueing a message requires authentication",
+      "passed": true
+    },
+    {
+      "name": "Realtime negotiation requires authentication",
+      "passed": true
+    },
+    {
+      "name": "Invalid webhook app route is rejected before database access",
+      "passed": true
+    },
+    {
+      "name": "Invalid webhook POST route is rejected before database access",
+      "passed": true
+    }
+  ]
+}

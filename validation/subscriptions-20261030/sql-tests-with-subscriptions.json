@@ -1,0 +1,97 @@
+{
+  "passed": 22,
+  "failed": 0,
+  "withSubscriptions": true,
+  "engine": "PGlite 0.3.14 / real PostgreSQL WASM, single session; Supabase auth helpers supplied by test fixture",
+  "limitations": "Not live hosted Supabase, multi-worker stress or 5000-user load verification",
+  "results": [
+    {
+      "name": "Each owner can read only their own connections",
+      "passed": true
+    },
+    {
+      "name": "Customers cannot read encrypted credentials or write channel rows directly",
+      "passed": true
+    },
+    {
+      "name": "Anonymous callers cannot read customer data or run worker RPCs",
+      "passed": true
+    },
+    {
+      "name": "Customers cannot obtain app secrets using service RPC",
+      "passed": true
+    },
+    {
+      "name": "A customer-controlled Meta App cannot become the signing authority for another customer",
+      "passed": true
+    },
+    {
+      "name": "An absent service-role claim fails closed",
+      "passed": true
+    },
+    {
+      "name": "Webhook signatures are scoped to their registered App when routing",
+      "passed": true
+    },
+    {
+      "name": "Inbound processing creates history and a visible preview",
+      "passed": true
+    },
+    {
+      "name": "A replay with a different receipt hash cannot duplicate a message or extend its window",
+      "passed": true
+    },
+    {
+      "name": "Identical raw receipt hashes can be stored independently for different Meta Apps",
+      "passed": true
+    },
+    {
+      "name": "Knowing another customer conversation ID does not grant history or send access",
+      "passed": true
+    },
+    {
+      "name": "Repeating an accepted queue request returns the same message without duplication",
+      "passed": true
+    },
+    {
+      "name": "Reusing an idempotency key with different content is rejected",
+      "passed": true
+    },
+    {
+      "name": "Outbox claims persist sending before an external request; the same message is not claimed twice",
+      "passed": true
+    },
+    {
+      "name": "A crash during sending becomes uncertain and is never automatically resent",
+      "passed": true
+    },
+    {
+      "name": "Delivery status arriving before the send response is reconciled after the message ID is saved",
+      "passed": true
+    },
+    {
+      "name": "An older sent event and a later failure cannot downgrade delivery/read evidence",
+      "passed": true
+    },
+    {
+      "name": "Failure and sent timestamps resolve correctly before any delivery evidence",
+      "passed": true
+    },
+    {
+      "name": "The server rejects new free-form replies after the 24-hour window",
+      "passed": true
+    },
+    {
+      "name": "The dispatch worker rechecks the window instead of sending a previously queued reply late",
+      "passed": true
+    },
+    {
+      "name": "Disconnecting a customer account does not disconnect another customer or delete saved history",
+      "passed": true
+    },
+    {
+      "name": "Poison webhook jobs stop retrying after the attempt threshold",
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+<Window x:Class="Ncs.Connect.Desktop.AdministrationWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="NCS Connect" Width="1180" Height="780" WindowStartupLocation="CenterOwner">
+ <Window.Resources>
+  <Style x:Key="CellText" TargetType="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/><Setter Property="Margin" Value="3,5"/></Style>
+  <Style TargetType="DataGrid"><Setter Property="AutoGenerateColumns" Value="False"/><Setter Property="IsReadOnly" Value="True"/><Setter Property="CanUserAddRows" Value="False"/><Setter Property="CanUserDeleteRows" Value="False"/><Setter Property="SelectionMode" Value="Single"/><Setter Property="SelectionUnit" Value="FullRow"/><Setter Property="EnableRowVirtualization" Value="True"/><Setter Property="HeadersVisibility" Value="Column"/><Setter Property="GridLinesVisibility" Value="Horizontal"/><Setter Property="RowBackground" Value="White"/><Setter Property="AlternatingRowBackground" Value="#F2F7F5"/><Setter Property="BorderBrush" Value="#C5D5D1"/></Style>
+ </Window.Resources>
+ <Grid Margin="20">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <DockPanel Margin="0,0,0,14"><Button x:Name="OrdersButton" DockPanel.Dock="Right" Content="{DynamicResource OrdersAdmin}" Click="OrdersClicked" VerticalAlignment="Top"/><Button x:Name="ActivationKeysButton" DockPanel.Dock="Right" Content="{DynamicResource ActivationKeys}" Click="ActivationKeysClicked" VerticalAlignment="Top"/><StackPanel><TextBlock Text="{DynamicResource Administration}" FontSize="25" FontWeight="SemiBold" TextWrapping="Wrap"/><TextBlock Text="{DynamicResource AdminHelp}" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,4,0,0"/></StackPanel></DockPanel>
+  <Grid Grid.Row="1">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="1.05*" MinWidth="300"/><ColumnDefinition Width="10"/><ColumnDefinition Width="1*" MinWidth="300"/></Grid.ColumnDefinitions>
+   <Grid>
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <TextBlock Text="{DynamicResource AdminSearchHelp}" TextWrapping="Wrap"/>
+    <Grid Grid.Row="1"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBox x:Name="SearchBox" MaxLength="200" KeyDown="SearchKeyDown"/><Button Grid.Column="1" x:Name="SearchButton" Content="{DynamicResource Search}" Click="SearchClicked" VerticalAlignment="Top"/></Grid>
+    <DataGrid Grid.Row="2" x:Name="CustomerList" SelectionChanged="CustomerChanged">
+     <DataGrid.Columns>
+      <DataGridTextColumn x:Name="EmailColumn" Width="2*" Binding="{Binding Email,Mode=OneWay}" ElementStyle="{StaticResource CellText}"/>
+      <DataGridTextColumn x:Name="StatusColumn" Width="*" Binding="{Binding Status,Mode=OneWay}" ElementStyle="{StaticResource CellText}"/>
+      <DataGridTextColumn x:Name="ExpiryColumn" Width="1.25*" Binding="{Binding Expiry,Mode=OneWay}" ElementStyle="{StaticResource CellText}"/>
+     </DataGrid.Columns>
+    </DataGrid>
+    <Button Grid.Row="3" x:Name="MoreButton" Content="{DynamicResource More}" Click="MoreClicked" HorizontalAlignment="Center"/>
+   </Grid>
+   <GridSplitter Grid.Column="1" Width="5" HorizontalAlignment="Center" Background="#C5D5D1"/>
+   <ScrollViewer Grid.Column="2" Margin="8,0,0,0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+   <Grid>
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <StackPanel Margin="0,0,0,10"><TextBlock x:Name="CustomerTitle" Text="{DynamicResource AdminChooseCustomer}" FontSize="19" FontWeight="SemiBold" TextWrapping="Wrap"/><TextBlock x:Name="CustomerSummary" TextWrapping="Wrap" Foreground="{StaticResource Muted}" Margin="0,5,0,0"/></StackPanel>
+    <Grid Grid.Row="1"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="100"/></Grid.ColumnDefinitions><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+     <TextBlock Text="{DynamicResource SubscriptionPlan}"/><TextBlock Grid.Column="1" Text="{DynamicResource AdminDays}" Margin="10,0,0,0"/>
+     <TextBox Grid.Row="1" x:Name="PlanBox" MaxLength="40"/><TextBox Grid.Row="1" Grid.Column="1" x:Name="DaysBox" Text="30" MaxLength="4" Margin="10,4,0,12"/>
+     <TextBlock Grid.Row="2" Grid.ColumnSpan="2" Text="{DynamicResource AdminReason}" TextWrapping="Wrap"/>
+     <TextBox Grid.Row="3" Grid.ColumnSpan="2" x:Name="ReasonBox" MaxLength="500" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Height="66"/>
+    </Grid>
+    <WrapPanel Grid.Row="2" Margin="0,0,0,12"><Button x:Name="GrantButton" Content="{DynamicResource AdminGrant}" Click="GrantClicked"/><Button x:Name="SuspendButton" Content="{DynamicResource AdminSuspend}" Click="SuspendClicked" Background="#9B3949"/><Button x:Name="ResumeButton" Content="{DynamicResource AdminResume}" Click="ResumeClicked"/></WrapPanel>
+    <Grid Grid.Row="3"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions><TextBlock Text="{DynamicResource AdminHistory}" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,0,0,6"/>
+     <DataGrid Grid.Row="1" x:Name="HistoryList" Height="290">
+      <DataGrid.Columns>
+       <DataGridTextColumn x:Name="HistoryTimeColumn" Width="1.1*" Binding="{Binding Time,Mode=OneWay}" ElementStyle="{StaticResource CellText}"/>
+       <DataGridTextColumn x:Name="HistoryActionColumn" Width="*" Binding="{Binding Action,Mode=OneWay}" ElementStyle="{StaticResource CellText}"/>
+       <DataGridTextColumn x:Name="HistoryNoteColumn" Width="2*" Binding="{Binding Details,Mode=OneWay}" ElementStyle="{StaticResource CellText}"/>
+      </DataGrid.Columns>
+     </DataGrid>
+    </Grid>
+   </Grid></ScrollViewer>
+  </Grid>
+  <Border Grid.Row="2" x:Name="PendingPanel" Visibility="Collapsed" Background="#FFF4D6" BorderBrush="#C9A356" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,10,0,0">
+   <StackPanel><TextBlock Text="{DynamicResource AdminPendingHelp}" TextWrapping="Wrap"/><TextBlock x:Name="PendingLabel" TextWrapping="Wrap" FontSize="12" Margin="0,5,0,5"/><WrapPanel><Button x:Name="RetryButton" Content="{DynamicResource Retry}" Click="RetryClicked"/><Button x:Name="CancelPendingButton" Content="{DynamicResource AdminCancelPending}" Click="CancelPendingClicked" Background="#536974"/></WrapPanel></StackPanel>
+  </Border>
+  <TextBlock Grid.Row="3" x:Name="StatusText" TextWrapping="Wrap" Margin="0,12,0,0"/>
+ </Grid>
+</Window>

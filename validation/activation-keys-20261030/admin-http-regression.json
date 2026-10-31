@@ -1,0 +1,107 @@
+{
+  "passed": 25,
+  "failed": 0,
+  "scope": "Actual ASP.NET Core admin routes, RSA JWT validation and certificate-validated TLS to a local database fixture; no live integrations or Windows UI",
+  "results": [
+    {
+      "name": "Anonymous admin access is rejected",
+      "passed": true
+    },
+    {
+      "name": "Anonymous customer list is rejected",
+      "passed": true
+    },
+    {
+      "name": "A receives positive admin access",
+      "passed": true
+    },
+    {
+      "name": "B receives no admin access despite editable metadata",
+      "passed": true
+    },
+    {
+      "name": "B cannot read /api/admin/customers",
+      "passed": true
+    },
+    {
+      "name": "B cannot read /api/admin/customers/22222222-2222-2222-2222-222222222222",
+      "passed": true
+    },
+    {
+      "name": "B cannot read /api/admin/customers/22222222-2222-2222-2222-222222222222/history",
+      "passed": true
+    },
+    {
+      "name": "B cannot read /api/admin/subscription-changes/aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
+      "passed": true
+    },
+    {
+      "name": "Anonymous mutation is rejected: /api/admin/subscription-changes",
+      "passed": true
+    },
+    {
+      "name": "Anonymous mutation is rejected: /api/admin/subscription-changes/cancel",
+      "passed": true
+    },
+    {
+      "name": "B cannot mutate /api/admin/subscription-changes",
+      "passed": true
+    },
+    {
+      "name": "B cannot mutate /api/admin/subscription-changes/cancel",
+      "passed": true
+    },
+    {
+      "name": "Admin customer list uses the declared contract",
+      "passed": true
+    },
+    {
+      "name": "Admin reads the selected customer",
+      "passed": true
+    },
+    {
+      "name": "Valid grant reaches the database with a positive result",
+      "passed": true
+    },
+    {
+      "name": "Grant replay returns the already-processed result",
+      "passed": true
+    },
+    {
+      "name": "Pending lookup resolves the same customer and command",
+      "passed": true
+    },
+    {
+      "name": "Cancellation route carries its explicit cancel flag",
+      "passed": true
+    },
+    {
+      "name": "Invalid grant is rejected before a database mutation",
+      "passed": true
+    },
+    {
+      "name": "An editable actor ID is never forwarded to the database",
+      "passed": true
+    },
+    {
+      "name": "All admin RPCs retain the operator JWT and publishable key",
+      "passed": true
+    },
+    {
+      "name": "Revocation is visible without replacing the JWT",
+      "passed": true
+    },
+    {
+      "name": "Revoked A cannot replay a privileged operation",
+      "passed": true
+    },
+    {
+      "name": "Admin data fails closed on outage",
+      "passed": true
+    },
+    {
+      "name": "Admin data fails closed on missing_migration",
+      "passed": true
+    }
+  ]
+}

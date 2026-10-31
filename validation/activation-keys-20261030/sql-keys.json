@@ -1,0 +1,151 @@
+{
+  "scope": "Actual PostgreSQL/PGlite single-session fixtures; not hosted Supabase or multi-process load",
+  "passed": 36,
+  "failed": 0,
+  "results": [
+    {
+      "name": "Migration is repeatable and grants neither subscriptions nor administrator roles",
+      "passed": true
+    },
+    {
+      "name": "Anonymous access to issuing, listing, revoking, redemption and lookup is denied",
+      "passed": true
+    },
+    {
+      "name": "A customer cannot issue, check, list or revoke keys",
+      "passed": true
+    },
+    {
+      "name": "Private key hashes, redemption receipts and helper functions are inaccessible to all client roles",
+      "passed": true
+    },
+    {
+      "name": "Issuing records server time, a deadline and a bound customer without granting days",
+      "passed": true
+    },
+    {
+      "name": "Key records retain the SHA-256 hash and suffix only, never the full code",
+      "passed": true
+    },
+    {
+      "name": "Replaying issue or checking a saved draft preserves its deadline and creates one row",
+      "passed": true
+    },
+    {
+      "name": "Checking an unissued draft is read-only",
+      "passed": true
+    },
+    {
+      "name": "Changing a saved issuance secret, terms, note or target is rejected",
+      "passed": true
+    },
+    {
+      "name": "The same random code cannot be issued under a different identifier",
+      "passed": true
+    },
+    {
+      "name": "Invalid day counts, plans, owners and codes are rejected before insertion",
+      "passed": true
+    },
+    {
+      "name": "The issued-key list exposes only safe metadata with stable cursor pagination",
+      "passed": true
+    },
+    {
+      "name": "A different customer cannot redeem a customer-bound key",
+      "passed": true
+    },
+    {
+      "name": "First redemption creates a subscription and exactly one grant with the customer actor",
+      "passed": true
+    },
+    {
+      "name": "The same request after a lost response cannot add days twice",
+      "passed": true
+    },
+    {
+      "name": "The same key under a new request ID still cannot add days twice",
+      "passed": true
+    },
+    {
+      "name": "Redemption receipts are visible only to their authenticated customer",
+      "passed": true
+    },
+    {
+      "name": "A request ID cannot be reused with a different code",
+      "passed": true
+    },
+    {
+      "name": "A lower-case, spaced or hyphenated copy maps to the same code",
+      "passed": true
+    },
+    {
+      "name": "Renewing an active subscription adds exactly the key days to the existing expiry",
+      "passed": true
+    },
+    {
+      "name": "An expired subscription restarts from server time instead of a past expiry",
+      "passed": true
+    },
+    {
+      "name": "Suspended customers cannot consume keys or bypass their suspension",
+      "passed": true
+    },
+    {
+      "name": "A rejected request remains rejected after resume; an explicit new attempt can use the untouched key",
+      "passed": true
+    },
+    {
+      "name": "Cancelling before redemption creates a terminal decision without consuming the code",
+      "passed": true
+    },
+    {
+      "name": "Cancelling after a committed redemption returns success and does not claim a rollback",
+      "passed": true
+    },
+    {
+      "name": "Revocation is audited and idempotent without removing existing subscription time",
+      "passed": true
+    },
+    {
+      "name": "A revoked key cannot be redeemed",
+      "passed": true
+    },
+    {
+      "name": "A redeemed key cannot be revoked",
+      "passed": true
+    },
+    {
+      "name": "The activation deadline is enforced by the database clock",
+      "passed": true
+    },
+    {
+      "name": "An unbound key can be consumed by one customer, and is then unavailable to another",
+      "passed": true
+    },
+    {
+      "name": "Admin history includes key redemption with the customer actor and key reference",
+      "passed": true
+    },
+    {
+      "name": "Issuance cannot reuse a legacy subscription request identifier",
+      "passed": true
+    },
+    {
+      "name": "Disabling an administrator immediately blocks new issuing, listing and revocation",
+      "passed": true
+    },
+    {
+      "name": "Direct RPC redemption has a per-customer bound even when bypassing the HTTP API",
+      "passed": true
+    },
+    {
+      "name": "Known receipts remain readable and replayable after the new-request rate bound",
+      "passed": true
+    },
+    {
+      "name": "No payment record, Meta credential or full activation code is returned by key metadata",
+      "passed": true
+    }
+  ]
+}

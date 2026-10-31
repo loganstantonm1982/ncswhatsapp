@@ -1,0 +1,51 @@
+{
+  "passed": 11,
+  "failed": 0,
+  "scope": "Real .NET console with controlled HTTP; no hosted Supabase, Meta or Windows UI",
+  "results": [
+    {
+      "name": "Server-reported active subscription is displayed without local-clock inference",
+      "passed": true
+    },
+    {
+      "name": "Server-reported expired subscription is displayed without local-clock inference",
+      "passed": true
+    },
+    {
+      "name": "Server-reported suspended subscription is displayed without local-clock inference",
+      "passed": true
+    },
+    {
+      "name": "Server-reported not_started subscription is displayed without local-clock inference",
+      "passed": true
+    },
+    {
+      "name": "Malformed subscription data fails closed: missing-status",
+      "passed": true
+    },
+    {
+      "name": "Malformed subscription data fails closed: unknown-status",
+      "passed": true
+    },
+    {
+      "name": "Malformed subscription data fails closed: inconsistent-permission",
+      "passed": true
+    },
+    {
+      "name": "Malformed subscription data fails closed: invalid-expiry",
+      "passed": true
+    },
+    {
+      "name": "Malformed subscription data fails closed: bad-json",
+      "passed": true
+    },
+    {
+      "name": "An unauthenticated response requires sign-in and is not retried",
+      "passed": true
+    },
+    {
+      "name": "A cancelled request stops without a subscription request",
+      "passed": true
+    }
+  ]
+}

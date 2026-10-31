@@ -1,0 +1,155 @@
+{
+  "passed": 37,
+  "failed": 0,
+  "scope": "Actual PostgreSQL/PGlite, one session and fixture Auth; not hosted Supabase, actual banking, concurrency or tax-invoice acceptance",
+  "results": [
+    {
+      "name": "Migration can be reapplied without creating orders, money or paid periods",
+      "passed": true
+    },
+    {
+      "name": "Anonymous users cannot access any order or command endpoint",
+      "passed": true
+    },
+    {
+      "name": "Ordinary customers cannot create, confirm payment, cancel, fulfil or read admin history",
+      "passed": true
+    },
+    {
+      "name": "Private order, payment, command tables and helpers are denied even to admin clients",
+      "passed": true
+    },
+    {
+      "name": "A trusted admin can create a quoted test order without a paid personal subscription",
+      "passed": true
+    },
+    {
+      "name": "Creation replay preserves one order and the immutable quote",
+      "passed": true
+    },
+    {
+      "name": "Request IDs cannot change actor, customer, amount, terms or notes",
+      "passed": true
+    },
+    {
+      "name": "A second create command cannot overwrite an existing order identifier",
+      "passed": true
+    },
+    {
+      "name": "Invalid quotes, currencies and command shapes are rejected",
+      "passed": true
+    },
+    {
+      "name": "Customer lists and known-ID reads expose only the owner, even when the reader is an NCS admin",
+      "passed": true
+    },
+    {
+      "name": "Admin pages support customer filtering and stable cursor pagination",
+      "passed": true
+    },
+    {
+      "name": "Partial payments and wrong currencies do not mark an order paid or add days",
+      "passed": true
+    },
+    {
+      "name": "Verified exact payment records money, actor and subscription grant atomically",
+      "passed": true
+    },
+    {
+      "name": "Lost-response retries do not duplicate payment or subscription days",
+      "passed": true
+    },
+    {
+      "name": "The same verified transaction under a new request is a no-op for the same paid order",
+      "passed": true
+    },
+    {
+      "name": "A bank/source transaction reference cannot fund two orders",
+      "passed": true
+    },
+    {
+      "name": "Changing a paid order to another transaction is rejected",
+      "passed": true
+    },
+    {
+      "name": "Customer order data hides operator/source/reference/internal-note information",
+      "passed": true
+    },
+    {
+      "name": "Commands are resolved only by the operator who submitted them",
+      "passed": true
+    },
+    {
+      "name": "Cancelling an unpaid order records the actor/reason without changing subscription time",
+      "passed": true
+    },
+    {
+      "name": "A cancelled order cannot accept a payment",
+      "passed": true
+    },
+    {
+      "name": "A paid order cannot be cancelled as a pretend refund",
+      "passed": true
+    },
+    {
+      "name": "An unpaid order cannot be fulfilled",
+      "passed": true
+    },
+    {
+      "name": "A payment received for a suspended customer remains recorded while activation is held",
+      "passed": true
+    },
+    {
+      "name": "Repeated fulfilment while suspended does not remove the suspension or lose payment",
+      "passed": true
+    },
+    {
+      "name": "Resuming does not silently fulfil a held paid order or reinterpret its old receipt",
+      "passed": true
+    },
+    {
+      "name": "An explicit fulfilment after resume grants exactly the purchased days once",
+      "passed": true
+    },
+    {
+      "name": "Cancelling an unconfirmed create request prevents a late retry from creating an order",
+      "passed": true
+    },
+    {
+      "name": "Cancel after completed payment returns the receipt instead of rolling back money",
+      "passed": true
+    },
+    {
+      "name": "Business rejection stays terminal even if conditions later change",
+      "passed": true
+    },
+    {
+      "name": "Test payments are identifiable and separate from non-test financial records",
+      "passed": true
+    },
+    {
+      "name": "A different receiving source may have the same external reference without collision",
+      "passed": true
+    },
+    {
+      "name": "Payment references are normalized and reject invisible/control characters",
+      "passed": true
+    },
+    {
+      "name": "History includes operator actions, rejected decisions and private reasons in server time",
+      "passed": true
+    },
+    {
+      "name": "Admin revocation immediately blocks reads and writes with an existing JWT identity",
+      "passed": true
+    },
+    {
+      "name": "An unexpected grant failure rolls back the unconfirmed payment and keeps the order pending",
+      "passed": true
+    },
+    {
+      "name": "Reapplying the order migration preserves financial records and command history",
+      "passed": true
+    }
+  ]
+}

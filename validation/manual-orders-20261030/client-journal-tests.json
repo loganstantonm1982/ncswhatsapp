@@ -1,0 +1,149 @@
+{
+  "passed": 35,
+  "failed": 0,
+  "skipped": 0,
+  "nativeWindowsDpapiExecuted": true,
+  "scope": "Actual .NET, controlled HTTP and real filesystem/AES-GCM fixture; native DPAPI checks execute only on Windows. No banking, hosted Supabase or WPF UI acceptance.",
+  "results": [
+    {
+      "name": "Currency input becomes exact integer minor units without floating-point rounding",
+      "passed": true
+    },
+    {
+      "name": "Money formatting is stable across English and Chinese cultures",
+      "passed": true
+    },
+    {
+      "name": "Excess precision, ambiguous separators, exponents, signs and out-of-range money are rejected",
+      "passed": true
+    },
+    {
+      "name": "Source and reference identifiers normalize without accepting invisible characters",
+      "passed": true
+    },
+    {
+      "name": "Quote, payment, cancellation and fulfilment shapes are validated separately",
+      "passed": true
+    },
+    {
+      "name": "Invalid and mixed command fields cannot be submitted",
+      "passed": true
+    },
+    {
+      "name": "Command string formatting does not disclose payment reference or notes",
+      "passed": true
+    },
+    {
+      "name": "An order command sends the explicit immutable request exactly once without an editable actor",
+      "passed": true
+    },
+    {
+      "name": "A creation response with changed customer, price or quote terms fails closed",
+      "passed": true
+    },
+    {
+      "name": "A lost response is not automatically replayed; an explicit retry sends identical bytes",
+      "passed": true
+    },
+    {
+      "name": "Verified payment returns paid and granted only when both server fields confirm it",
+      "passed": true
+    },
+    {
+      "name": "A recorded payment blocked by suspension remains a successful financial receipt with pending activation",
+      "passed": true
+    },
+    {
+      "name": "A successful payment response with another transaction reference fails closed",
+      "passed": true
+    },
+    {
+      "name": "Known business rejections are terminal results and not automatic retries",
+      "passed": true
+    },
+    {
+      "name": "Contradictory fulfilled states and unknown failure payloads fail closed",
+      "passed": true
+    },
+    {
+      "name": "Command lookup uses GET and resolves a receipt without another write",
+      "passed": true
+    },
+    {
+      "name": "Malformed lookup and zero request IDs cannot clear a pending operation",
+      "passed": true
+    },
+    {
+      "name": "Cancel pending uses the original request and durable cancellation endpoint",
+      "passed": true
+    },
+    {
+      "name": "Admin customer filters and cursors are encoded without passing a customer owner to own-list reads",
+      "passed": true
+    },
+    {
+      "name": "A customer\u0027s list validates identity and hides private payment/operator details",
+      "passed": true
+    },
+    {
+      "name": "Missing list items, duplicate IDs and inconsistent cursors fail closed",
+      "passed": true
+    },
+    {
+      "name": "A missing test/real classification fails closed instead of becoming a real payment entry",
+      "passed": true
+    },
+    {
+      "name": "Known-ID own-order responses cannot substitute another owner or order ID",
+      "passed": true
+    },
+    {
+      "name": "Permission denial preserves a friendly error and sends no extra mutation",
+      "passed": true
+    },
+    {
+      "name": "Caller cancellation prevents network mutation",
+      "passed": true
+    },
+    {
+      "name": "Protected financial drafts survive reopening without plaintext source or reference on disk",
+      "passed": true
+    },
+    {
+      "name": "Identical draft saves are safe and another operation cannot overwrite the pending action",
+      "passed": true
+    },
+    {
+      "name": "Only the saved exact request ID may clear a draft",
+      "passed": true
+    },
+    {
+      "name": "Server and NCS operator partitions do not share financial drafts",
+      "passed": true
+    },
+    {
+      "name": "Copying ciphertext to another actor fails the envelope check",
+      "passed": true
+    },
+    {
+      "name": "Corrupted ciphertext is retained and fails closed rather than replaced",
+      "passed": true
+    },
+    {
+      "name": "A process-style file lock blocks changes before altering the draft",
+      "passed": true
+    },
+    {
+      "name": "A protected-store write failure prevents starting an untracked order action",
+      "passed": true
+    },
+    {
+      "name": "Windows DPAPI actually saves and restores a financial request",
+      "passed": true
+    },
+    {
+      "name": "Windows DPAPI rejects damaged financial ciphertext",
+      "passed": true
+    }
+  ]
+}

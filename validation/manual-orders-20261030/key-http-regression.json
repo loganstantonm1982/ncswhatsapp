@@ -1,0 +1,143 @@
+{
+  "passed": 34,
+  "failed": 0,
+  "scope": "Actual ASP.NET Core admin routes, RSA JWT validation and certificate-validated TLS to a local database fixture; no live integrations or Windows UI",
+  "results": [
+    {
+      "name": "Anonymous access is rejected: /api/admin/activation-keys GET",
+      "passed": true
+    },
+    {
+      "name": "Anonymous access is rejected: /api/admin/activation-keys POST",
+      "passed": true
+    },
+    {
+      "name": "Anonymous access is rejected: /api/admin/activation-keys/check POST",
+      "passed": true
+    },
+    {
+      "name": "Anonymous access is rejected: /api/admin/activation-keys/revoke POST",
+      "passed": true
+    },
+    {
+      "name": "Anonymous access is rejected: /api/activation-keys/redeem POST",
+      "passed": true
+    },
+    {
+      "name": "Anonymous access is rejected: /api/activation-keys/cancel POST",
+      "passed": true
+    },
+    {
+      "name": "Anonymous access is rejected: /api/activation-keys/redemptions/bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb GET",
+      "passed": true
+    },
+    {
+      "name": "Customer cannot administer: /api/admin/activation-keys GET",
+      "passed": true
+    },
+    {
+      "name": "Customer cannot administer: /api/admin/activation-keys POST",
+      "passed": true
+    },
+    {
+      "name": "Customer cannot administer: /api/admin/activation-keys/check POST",
+      "passed": true
+    },
+    {
+      "name": "Customer cannot administer: /api/admin/activation-keys/revoke POST",
+      "passed": true
+    },
+    {
+      "name": "Checking an unknown issuance draft is read-only",
+      "passed": true
+    },
+    {
+      "name": "Admin issuance returns safe metadata without the full code",
+      "passed": true
+    },
+    {
+      "name": "Issuance replay returns the existing key",
+      "passed": true
+    },
+    {
+      "name": "Saved issuance can be verified without creating a key",
+      "passed": true
+    },
+    {
+      "name": "Issued-key list follows the paging contract",
+      "passed": true
+    },
+    {
+      "name": "Invalid input is rejected before a database call: days",
+      "passed": true
+    },
+    {
+      "name": "Invalid input is rejected before a database call: claim_days",
+      "passed": true
+    },
+    {
+      "name": "Invalid input is rejected before a database call: key",
+      "passed": true
+    },
+    {
+      "name": "Invalid input is rejected before a database call: plan_code",
+      "passed": true
+    },
+    {
+      "name": "Customer redemption uses its own JWT even with an injected owner field",
+      "passed": true
+    },
+    {
+      "name": "Customer can resolve the recorded activation without a POST",
+      "passed": true
+    },
+    {
+      "name": "Another user cannot see the customer's activation receipt",
+      "passed": true
+    },
+    {
+      "name": "Recorded activation replay is returned without new time",
+      "passed": true
+    },
+    {
+      "name": "Cancellation forwards a true cancel flag",
+      "passed": true
+    },
+    {
+      "name": "Admin can revoke the selected unused key",
+      "passed": true
+    },
+    {
+      "name": "Raw key formatting is normalized before the database boundary",
+      "passed": true
+    },
+    {
+      "name": "Editable issuer and owner IDs never reach key business functions",
+      "passed": true
+    },
+    {
+      "name": "All key RPCs use user JWTs and the publishable key instead of the service secret",
+      "passed": true
+    },
+    {
+      "name": "Revoked admin rights block issuance without a new JWT",
+      "passed": true
+    },
+    {
+      "name": "Database redemption rate bounds map to HTTP 429",
+      "passed": true
+    },
+    {
+      "name": "Revoking an already used key maps to a clear HTTP conflict",
+      "passed": true
+    },
+    {
+      "name": "Key operations fail closed without leaking database secrets on outage",
+      "passed": true
+    },
+    {
+      "name": "Key operations fail closed without leaking database secrets on missing_migration",
+      "passed": true
+    }
+  ]
+}

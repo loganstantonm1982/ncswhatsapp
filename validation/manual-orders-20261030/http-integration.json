@@ -1,0 +1,155 @@
+{
+  "passed": 37,
+  "failed": 0,
+  "scope": "Actual ASP.NET Core order routes, RSA JWT validation and certificate-validated TLS to a local database fixture; no live integrations or Windows UI",
+  "results": [
+    {
+      "name": "Anonymous access rejected: /api/orders GET",
+      "passed": true
+    },
+    {
+      "name": "Anonymous access rejected: /api/orders/aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa GET",
+      "passed": true
+    },
+    {
+      "name": "Anonymous access rejected: /api/admin/orders GET",
+      "passed": true
+    },
+    {
+      "name": "Anonymous access rejected: /api/admin/orders/aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa GET",
+      "passed": true
+    },
+    {
+      "name": "Anonymous access rejected: /api/admin/orders/aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa/history GET",
+      "passed": true
+    },
+    {
+      "name": "Anonymous access rejected: /api/admin/orders/commands/bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb GET",
+      "passed": true
+    },
+    {
+      "name": "Anonymous access rejected: /api/admin/orders/commands POST",
+      "passed": true
+    },
+    {
+      "name": "Anonymous access rejected: /api/admin/orders/commands/cancel-pending POST",
+      "passed": true
+    },
+    {
+      "name": "Customer admin access rejected: /api/admin/orders GET",
+      "passed": true
+    },
+    {
+      "name": "Customer admin access rejected: /api/admin/orders/aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa GET",
+      "passed": true
+    },
+    {
+      "name": "Customer admin access rejected: /api/admin/orders/aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa/history GET",
+      "passed": true
+    },
+    {
+      "name": "Customer admin access rejected: /api/admin/orders/commands/bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb GET",
+      "passed": true
+    },
+    {
+      "name": "Customer admin access rejected: /api/admin/orders/commands POST",
+      "passed": true
+    },
+    {
+      "name": "Customer admin access rejected: /api/admin/orders/commands/cancel-pending POST",
+      "passed": true
+    },
+    {
+      "name": "Invalid quote rejected before RPC: amount_minor",
+      "passed": true
+    },
+    {
+      "name": "Invalid quote rejected before RPC: currency",
+      "passed": true
+    },
+    {
+      "name": "Invalid quote rejected before RPC: is_test",
+      "passed": true
+    },
+    {
+      "name": "Invalid quote rejected before RPC: days",
+      "passed": true
+    },
+    {
+      "name": "Admin creates an unpaid test quote with exact minor units",
+      "passed": true
+    },
+    {
+      "name": "Creation replay returns its prior result without reapplying",
+      "passed": true
+    },
+    {
+      "name": "Admin can filter orders by customer",
+      "passed": true
+    },
+    {
+      "name": "Customer sees its own quote with operator fields hidden",
+      "passed": true
+    },
+    {
+      "name": "Knowing another customer's order number is not authorization",
+      "passed": true
+    },
+    {
+      "name": "Amount mismatch is a terminal business result, not a false payment success",
+      "passed": true
+    },
+    {
+      "name": "A held activation preserves the confirmed payment receipt",
+      "passed": true
+    },
+    {
+      "name": "A payment replay cannot silently turn a held receipt into a new grant",
+      "passed": true
+    },
+    {
+      "name": "Read-only command lookup resolves an uncertain payment",
+      "passed": true
+    },
+    {
+      "name": "Paid customer view still redacts bank reference and internal notes",
+      "passed": true
+    },
+    {
+      "name": "An explicit fulfilment can complete a paid order",
+      "passed": true
+    },
+    {
+      "name": "Cancelling a paid order is rejected instead of simulating a refund",
+      "passed": true
+    },
+    {
+      "name": "Pending cancellation returns a durable cancelled request",
+      "passed": true
+    },
+    {
+      "name": "Caller-supplied actor identity is never forwarded to payment functions",
+      "passed": true
+    },
+    {
+      "name": "Bank source/reference are canonicalized before reaching the database",
+      "passed": true
+    },
+    {
+      "name": "All order RPCs use validated user JWT and publishable key, never server secret",
+      "passed": true
+    },
+    {
+      "name": "Admin revocation blocks a payment/creation replay without replacing JWT",
+      "passed": true
+    },
+    {
+      "name": "Order service fails closed and does not leak private details on outage",
+      "passed": true
+    },
+    {
+      "name": "Order service fails closed and does not leak private details on missing_migration",
+      "passed": true
+    }
+  ]
+}

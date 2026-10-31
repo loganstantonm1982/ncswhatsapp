@@ -1,0 +1,16 @@
+{
+  "passed": 14,
+  "failed": 0,
+  "exit_code": 0,
+  "runtime": ".NET 10.0.14",
+  "sdk": "10.0.403",
+  "os": "Linux",
+  "build_warnings": 0,
+  "build_errors": 0,
+  "default_password_input": "hidden",
+  "explicit_visible_input": "--live --show-password",
+  "visible_input_smoke_test": "Passed in a Linux PTY using synthetic input; cancelled at Email B before any network call",
+  "windows_visible_input_verified": false,
+  "previous_live_windows_api_checks": "User confirmed 9 passed; 0 failed; COMPLETE=True",
+  "report_contains_credentials": false
+}

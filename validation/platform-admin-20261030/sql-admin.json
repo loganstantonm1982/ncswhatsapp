@@ -1,0 +1,115 @@
+{
+  "passed": 27,
+  "failed": 0,
+  "scope": "Real PostgreSQL/PGlite, fixture Auth schema, one session; not hosted Supabase or concurrent-session/load acceptance",
+  "results": [
+    {
+      "name": "Migration preserves existing expiry and does not automatically make anyone an administrator",
+      "passed": true
+    },
+    {
+      "name": "Editable user metadata cannot grant platform administration",
+      "passed": true
+    },
+    {
+      "name": "Anonymous callers cannot access any platform RPC",
+      "passed": true
+    },
+    {
+      "name": "A trusted database assignment enables A without giving B any administrative rights",
+      "passed": true
+    },
+    {
+      "name": "Customer B cannot call read, write, history, cancel or pending-status RPCs",
+      "passed": true
+    },
+    {
+      "name": "Both administrators and customers are denied direct private tables and business helpers",
+      "passed": true
+    },
+    {
+      "name": "An administrator can use the console without a paid customer subscription",
+      "passed": true
+    },
+    {
+      "name": "Customer pages use stable cursor pagination and contain only declared safe fields",
+      "passed": true
+    },
+    {
+      "name": "Search is case-insensitive literal email matching, including underscore and percent",
+      "passed": true
+    },
+    {
+      "name": "Invalid page bounds and missing customers are rejected explicitly",
+      "passed": true
+    },
+    {
+      "name": "An administrator grants days to B and the audit actor is derived from the JWT",
+      "passed": true
+    },
+    {
+      "name": "Same-UUID retries do not extend time or duplicate audit records",
+      "passed": true
+    },
+    {
+      "name": "An idempotency UUID cannot be reused with a changed target or payload",
+      "passed": true
+    },
+    {
+      "name": "Command lookup resolves own completed requests without another mutation",
+      "passed": true
+    },
+    {
+      "name": "History contains legacy and operator actions with one row per request",
+      "passed": true
+    },
+    {
+      "name": "Suspension has an audited actor and leaves the expiry unchanged",
+      "passed": true
+    },
+    {
+      "name": "A rejected renewal is recorded as a terminal decision while B is suspended",
+      "passed": true
+    },
+    {
+      "name": "Resume preserves time; retrying an old rejected renewal cannot later add days",
+      "passed": true
+    },
+    {
+      "name": "Cancelling an unresolved request records a durable cancellation before a late retry",
+      "passed": true
+    },
+    {
+      "name": "Cancel after a completed update returns the completed result instead of claiming rollback",
+      "passed": true
+    },
+    {
+      "name": "Invalid grant and missing target produce durable rejected decisions",
+      "passed": true
+    },
+    {
+      "name": "Another administrator cannot replay or resolve A command as its own",
+      "passed": true
+    },
+    {
+      "name": "Service wrappers remain service-only and preserve legacy SQL idempotency",
+      "passed": true
+    },
+    {
+      "name": "The service channel cannot reuse an administrator-cancelled UUID to bypass cancellation",
+      "passed": true
+    },
+    {
+      "name": "Reapplying the migration preserves roles, periods and command history",
+      "passed": true
+    },
+    {
+      "name": "Revocation immediately denies new requests even with the same authenticated JWT",
+      "passed": true
+    },
+    {
+      "name": "Customer RLS still hides B period from A after administrative role changes",
+      "passed": true
+    }
+  ]
+}

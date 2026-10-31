@@ -1,0 +1,95 @@
+{
+  "passed": 22,
+  "failed": 0,
+  "scope": "Actual .NET with controlled HTTP, real AES-GCM test protector and filesystem; DPAPI source compiled but Windows DPAPI runtime and WPF UI are not verified",
+  "results": [
+    {
+      "name": "Valid grant, suspend and resume input passes without inventing a new request ID",
+      "passed": true
+    },
+    {
+      "name": "Invalid IDs, days, plan and blank or oversized reasons are rejected",
+      "passed": true
+    },
+    {
+      "name": "Ordinary customer admin-access response remains false",
+      "passed": true
+    },
+    {
+      "name": "Customer search encodes literal separators and uses only the NCS bearer token",
+      "passed": true
+    },
+    {
+      "name": "Malformed customer cursors and missing subscription state fail closed",
+      "passed": true
+    },
+    {
+      "name": "A grant sends the explicit target and request ID once without an editable actor ID",
+      "passed": true
+    },
+    {
+      "name": "A timed-out administrative POST is attempted once; manual retry keeps the same payload",
+      "passed": true
+    },
+    {
+      "name": "Recorded command lookup resolves a result without a mutation",
+      "passed": true
+    },
+    {
+      "name": "An inconsistent command lookup is rejected",
+      "passed": true
+    },
+    {
+      "name": "Cancellation uses the original payload and returns the durable cancellation result",
+      "passed": true
+    },
+    {
+      "name": "Permission denial is shown immediately without retrying the mutation",
+      "passed": true
+    },
+    {
+      "name": "Caller cancellation prevents any administrative mutation",
+      "passed": true
+    },
+    {
+      "name": "A recorded business rejection is a terminal result rather than an automatic retry",
+      "passed": true
+    },
+    {
+      "name": "Contradictory successful and rejected responses fail closed",
+      "passed": true
+    },
+    {
+      "name": "Encrypted pending operation survives a new journal instance",
+      "passed": true
+    },
+    {
+      "name": "Saving the same immutable operation is idempotent",
+      "passed": true
+    },
+    {
+      "name": "Another operation cannot overwrite an unresolved operation",
+      "passed": true
+    },
+    {
+      "name": "Clear requires the exact outstanding request ID",
+      "passed": true
+    },
+    {
+      "name": "A changed encrypted ciphertext fails closed without replacing the record",
+      "passed": true
+    },
+    {
+      "name": "Actor and server partition pending operations",
+      "passed": true
+    },
+    {
+      "name": "Copying ciphertext into a different account partition is rejected by its envelope",
+      "passed": true
+    },
+    {
+      "name": "A second process-style file lock blocks writes before changing the record",
+      "passed": true
+    }
+  ]
+}
