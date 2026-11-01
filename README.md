@@ -9,7 +9,8 @@ C#14/.NET10 WPF (English/简体中文), ASP.NET Core API and Supabase Auth/Postg
 - Signed raw-byte webhook verification, durable receipts/outbox, deduplication and last-dispatch subscription/window checks. Ambiguous external sends are not automatically repeated.
 - Server-authoritative subscriptions, administrative grants and suspension, prepaid activation keys and manual full-payment orders. UUID-based receipts and Windows DPAPI pending journals protect retries from duplicate grants. TEST orders are labelled separately from real transactions.
 - A/B live read isolation and Windows subscription/admin/key/order flows have operator acceptance through step 68. Source control and the accepted baseline are confirmed through step 79.
-- New on `feature/account-security`: TOTP setup/verification UI and a SQL006 gate for privileged administration. **The operator accepted Windows build, TOTP setup, SQL006 and direct API/RPC MFA read checks through step 87.** The checker passed 43 self-tests on Windows and 22 live controls. See [the MFA acceptance milestone](docs/MFA_ACCEPTANCE_20261101.vi.md); source integration into main is the next step.
+- TOTP setup/verification UI and a SQL006 gate for privileged administration. **The operator accepted Windows build, TOTP setup, SQL006 and direct API/RPC MFA read checks through step 87.** The checker passed 43 self-tests on Windows and 22 live controls. Steps 88–89 integrated this into main. See [the MFA acceptance milestone](docs/MFA_ACCEPTANCE_20261101.vi.md).
+- New on `feature/account-recovery`: an email-code password-reset dialog from sign-in, including eight-digit code support, a private recovery session, existing MFA verification and no automatic password-write retries. SMTP test delivery and the token email template are accepted through step 97; Windows build/UI and hosted password-change acceptance remain pending. See [password recovery](docs/ACCOUNT_RECOVERY_20261101.vi.md).
 
 The existing Meta App cannot currently be administered by the user and Graph checks returned `API access blocked`. Live authorized WhatsApp send/receive and public webhook acceptance remain unresolved. Saved connections and passing local tests do not prove that integration works.
 
@@ -27,7 +28,7 @@ Keep that window running. Open `NCS.Connect.sln` in Visual Studio and start `Ncs
 dotnet run --project "src\Ncs.Connect.Desktop\Ncs.Connect.Desktop.csproj"
 ```
 
-The operator accepted migrations 001–006, A's TOTP setup and the direct API/RPC MFA checks through step 87. Integrate the accepted source into main at steps 88–89. These source-control steps require no further migration.
+The operator accepted migrations 001–006, A's TOTP setup and the direct API/RPC MFA checks through step 87, then integrated the source at steps 88–89. The password-recovery feature requires no new migration. The current Resend development sender is restricted to the operator's account email; commercial delivery requires a verified sender/domain and separate acceptance.
 
 ## Validation
 
@@ -37,4 +38,4 @@ Console projects under `tests/` are executable test harnesses, run with `dotnet 
 
 ## Remaining commercial work
 
-Account recovery, deployment and public HTTPS, tested backup/restore including encryption-key recovery, monitoring and incident/support procedures, approved pricing and reconciliation rules, signing/update/rollback, capacity tests and a permitted Meta onboarding/send/receive path remain. Self-registration/reset-password UI, media, templates/campaigns, full CRM, automation, translation and AI are not implemented. No application has been deployed to the user's Ubuntu server in this workflow.
+Password-reset Windows/hosted acceptance, lost-authenticator recovery, deployment and public HTTPS, tested backup/restore including encryption-key recovery, monitoring and incident/support procedures, approved pricing and reconciliation rules, signing/update/rollback, capacity tests and a permitted Meta onboarding/send/receive path remain. Self-registration, media, templates/campaigns, full CRM, automation, translation and AI are not implemented. No application has been deployed to the user's Ubuntu server in this workflow.

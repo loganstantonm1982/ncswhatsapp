@@ -1,0 +1,12 @@
+{
+  "check": "XML parse and static resource key presence; not WPF layout validation",
+  "xml_files": 18,
+  "locale_keys": 286,
+  "duplicate_keys": [],
+  "missing_literal_keys": [],
+  "errors": [],
+  "dynamic_keys_checked": [
+    "mfa.factor.verified",
+    "mfa.factor.unverified"
+  ]
+}

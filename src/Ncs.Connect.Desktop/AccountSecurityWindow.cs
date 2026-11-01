@@ -9,7 +9,7 @@ namespace Ncs.Connect.Desktop;
 public sealed class AccountSecurityWindow : Window
 {
     private sealed record FactorItem(MfaFactor Value, string Label);
-    private readonly SupabaseSession _session;
+    private readonly IMfaSession _session;
     private readonly bool _required;
     private readonly CancellationTokenSource _stop = new();
     private readonly StackPanel _actions = new();
@@ -24,7 +24,7 @@ public sealed class AccountSecurityWindow : Window
     private Guid? _setupFactor;
     private bool _busy, _closed;
 
-    public AccountSecurityWindow(SupabaseSession session, bool requireVerification = false)
+    public AccountSecurityWindow(IMfaSession session, bool requireVerification = false, bool allowFactorManagement = true)
     {
         _session = session; _required = requireVerification;
         Title = Locale.T("AccountSecurity"); KeyUi.Size(this, 710, 720);
@@ -33,7 +33,7 @@ public sealed class AccountSecurityWindow : Window
         layout.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         var body = new StackPanel();
         body.Children.Add(new TextBlock { Text = Title, FontSize = 24, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap });
-        body.Children.Add(KeyUi.Text(_required ? "MfaAdminHelp" : "MfaHelp", true));
+        body.Children.Add(KeyUi.Text(!allowFactorManagement ? "RecoveryMfaHelp" : _required ? "MfaAdminHelp" : "MfaHelp", true));
         body.Children.Add(_level);
         _actions.Children.Add(KeyUi.Button("Refresh", async (_, _) => await RunAsync(RefreshAsync)));
         KeyUi.Field(_actions, "MfaFactor", _factors);
@@ -48,6 +48,7 @@ public sealed class AccountSecurityWindow : Window
         _actions.Children.Add(_verify);
         _discard = KeyUi.Button("MfaDiscard", async (_, _) => await RunAsync(DiscardAsync));
         _actions.Children.Add(_discard);
+        if (!allowFactorManagement) { _enroll.Visibility = Visibility.Collapsed; _discard.Visibility = Visibility.Collapsed; }
         _actions.Children.Add(KeyUi.Text("MfaRecoveryHelp", true));
         body.Children.Add(_actions);
         layout.Children.Add(new ScrollViewer { Content = body, VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
