@@ -1,0 +1,36 @@
+{
+  "scope": "CLI argument validation and redirected-input guards on Linux; no interactive/live calls",
+  "results": [
+    {
+      "arguments": [
+        "--live-mfa"
+      ],
+      "exit_code": 2,
+      "passed": true
+    },
+    {
+      "arguments": [
+        "--live-mfa",
+        "--show-password"
+      ],
+      "exit_code": 2,
+      "passed": true
+    },
+    {
+      "arguments": [
+        "--live-mfa",
+        "invalid-option"
+      ],
+      "exit_code": 2,
+      "passed": true
+    },
+    {
+      "arguments": [
+        "--self-test-mfa",
+        "--show-password"
+      ],
+      "exit_code": 2,
+      "passed": true
+    }
+  ]
+}

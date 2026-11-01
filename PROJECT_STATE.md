@@ -1,6 +1,6 @@
 # NCS Connect — PROJECT_STATE
 
-Updated 31 October 2026. Active project: NCS Connect, C#14/.NET10 WPF WhatsApp service, continuing the original 0.1.0 development foundation. NCS C# Learning Studio is paused and separate. This is not a commercial launch acceptance.
+Updated 1 November 2026. Active project: NCS Connect, C#14/.NET10 WPF WhatsApp service, continuing the original 0.1.0 development foundation. NCS C# Learning Studio is paused and separate. This is not a commercial launch acceptance.
 
 ## Workflow
 
@@ -33,16 +33,25 @@ Development accounts A/B are already created: A is trusted NCS platform admin an
 - 78: User confirms local/remote feature/account-security branch created from that baseline; independently verified remotely.
 - 79: User confirms annotated baseline-20261031 tag pushed. Assistant independently verified tag object 56b9a85de2ed07bfaaa00b41d3487bfc1dceed39 points to baseline commit 6d95b0e43747c8317144a47b65db5cc63f36e88b. User reports nothing to commit, working tree clean.
 
-## Current slice — administrator TOTP, staged rollout
+## Accepted administrator TOTP through step 85
 
-Source prepared for feature/account-security: authenticated factor listing, manual TOTP enrollment, challenge/verification, atomic replacement of access and refresh tokens, cleanup limited to unverified factors, Account security UI in English/Chinese and an AAL2 prompt before Administration. OTP mutations are never automatically replayed; late verification after local sign-out is discarded. Account recovery/verified-factor removal are not implemented.
+- 80–81: User confirms checkout 4503b0f, Windows solution build successful, Security 30/0 and Core 26/0.
+- 82–83: User confirms local API running, A TOTP setup/verification and Administration opens. This is operator-reported Windows and hosted Auth evidence.
+- 84–85: User confirms SQL006 applied with admin-mfa-v1/mfa_gate_ready=true. After a fresh password login, the MFA prompt is required; closing it without a code does not open Administration; valid TOTP permits reading A/B. These are readiness/UI results; the separate direct API/RPC acceptance below is still pending.
 
-SQL006 is included but NOT applied to hosted Supabase. It requires trusted platform role plus verified JWT AAL2 for every privileged subscription/key/order RPC, including lookup/replay; role discovery remains available at AAL1. Customer ownership isolation and restricted service RPCs stay in place. The API maps ADMIN_MFA_REQUIRED to 403. Merely pulling this commit does not apply the DB rule.
+SQL006 requires trusted platform role plus verified JWT AAL2 for every privileged subscription/key/order RPC, including lookup/replay. Role discovery remains available at AAL1. Customer ownership isolation and restricted service RPCs stay in place; the API maps ADMIN_MFA_REQUIRED to 403. Account recovery/verified-factor removal remain unimplemented.
 
-Local evidence: new C# 30/0; new SQL 26/0; actual ASP.NET Core/JWT/TLS fixture HTTP 49/0. Existing Core/Subscription/Admin/Key/Order C# suites pass (26/11/22/32/33); Key and Order each skip 2 native Windows DPAPI cases on Linux. Existing SQL001–005 suites pass (22/31/27/36/37). New WPF syntax/XML checked; full Windows build/UI and live TOTP are PENDING. See docs/ACCOUNT_SECURITY_20261031.vi.md and validation/account-security-20261031/ for exact scope. No new live API/Supabase or Meta mutations performed by assistant.
+Historical local MFA implementation evidence remains in validation/account-security-20261031: C# 30/0, SQL 26/0, actual ASP.NET/JWT/TLS fixture 49/0 and its recorded regressions. Subsequent Windows/operator evidence is listed above, not inferred from Linux tests.
 
-80 pending: stop WPF/API and fast-forward feature/account-security to the new commit.
-81 pending: Windows solution Release build, then new Security suite 30/0 and existing Core suite 26/0. Wait for operator acceptance before continuing to TOTP setup and SQL006 enforcement. No instruction to apply SQL006 yet.
+## Current slice — direct MFA API acceptance checker
+
+New --live-mfa mode in tools/Ncs.Connect.Checks creates fresh A/B sessions, confirms the existing role assignments and a verified A TOTP, checks six password-only read denials (API and direct Supabase RPC), then asks for exactly one current code. The same resources must read successfully at AAL2; the old password token, customer B and anonymous access remain denied. All22 probes and controls must complete. No business writes or Meta calls. Only the two tool-created sessions are signed out with scope=local. Reports omit credentials, OTPs, identities and response bodies; live reports are Git-ignored. --show-password is retained as the user's explicit console preference.
+
+Local checker evidence: self-tests 43/0, original isolation checker self-tests 14/0, CLI redirected-input/invalid-option checks pass. Console compilation on Linux succeeds. Windows/live acceptance for this checker has NOT occurred. No live Auth/Supabase/API mutation was performed by assistant; only fixture tests ran.
+
+86 pending: fast-forward feature/account-security, build the scoped Checks console project and run --self-test-mfa on Windows. Expect MFA SELFTEST TOTAL 43 passed; 0 failed.
+87 pending: keep local API running, run --live-mfa --show-password, supply A/B credentials interactively and A's TOTP when requested. Expect TOTAL 22 passed; 0 failed; COMPLETE=True and MFA API CHECK PASSED. Wait for both results. No further migration at 86–87.
+See docs/MFA_API_CHECK_20261101.vi.md for exact one-line CMD commands and completion criteria.
 
 ## Architecture preserved
 
@@ -61,7 +70,7 @@ User has NO Facebook account with access to the current Meta App; asking an owne
 
 ## Remaining commercial work
 
-Source control is accepted through 79. Next accept the new account-security build and Windows UI, complete live admin TOTP, then apply/test the prepared MFA gate and design account lifecycle/recovery. Remaining work includes operating backup/restore and encryption-key recovery, deployment/public HTTPS on Ubuntu, monitoring/retention/support, approved plan/price and payment reconciliation policies, refunds/invoices/gateway if selected, signing/update/rollback and capacity benchmark. CRM/media/automation/translation/AI and further platforms remain unfinished. Source versioning is not a database/secrets backup. No commercial-ready claim.
+Source control is accepted through 79 and administrator TOTP/UI/SQL006 through 85. Next accept the direct API MFA checker at 86–87, then design account lifecycle/recovery. Remaining work includes operating backup/restore and encryption-key recovery, deployment/public HTTPS on Ubuntu, monitoring/retention/support, approved plan/price and payment reconciliation policies, refunds/invoices/gateway if selected, signing/update/rollback and capacity benchmark. CRM/media/automation/translation/AI and further platforms remain unfinished. Source versioning is not a database/secrets backup. No commercial-ready claim.
 
 ## Recovery
 

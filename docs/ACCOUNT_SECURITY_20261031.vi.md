@@ -1,6 +1,6 @@
 # Xác thực hai bước cho quản trị viên NCS
 
-Trạng thái: mã nguồn trên nhánh `feature/account-security`. Giao diện WPF mới chưa được nghiệm thu trên Windows. Migration `202610310006_admin_mfa.sql` **chưa được áp dụng vào Supabase thật**. Đây là phần phát triển tiếp sau các bước 78–79, chưa phải bản thương mại.
+Trạng thái cập nhật 1/11/2026: người dùng đã xác nhận bước 80–85, gồm Windows build, Security 30/0, Core 26/0, TOTP của A, áp dụng SQL006 và kiểm tra đăng nhập mới. Các hướng dẫn 80–81 bên dưới là bản ghi đã hoàn thành. Kiểm tra API/RPC trực tiếp tiếp tục ở [bước 86–87](MFA_API_CHECK_20261101.vi.md). Chưa phải bản thương mại.
 
 ## Hành vi của bản cập nhật
 
@@ -18,9 +18,9 @@ Kiểm tra biên dịch và bộ kiểm tra mới trên Windows trước. Sau kh
 
 SQL006 thay cổng kiểm tra chung `ncs_private.require_platform_admin()`: yêu cầu đồng thời vai trò được cấp trong cơ sở dữ liệu và claim AAL2 trong JWT đã được Supabase xác minh. Tất cả RPC quản trị thuê bao/key/đơn hàng, gồm đọc lịch sử, tra cứu và phát lại yêu cầu cũ, đi qua cổng này. `ncs_platform_access()` vẫn cho phép đọc cờ vai trò ở AAL1 để ứng dụng có thể hướng dẫn thiết lập. Các RPC giới hạn cho worker/service giữ nguyên quyền cũ. Migration không tạo thời hạn hay giao dịch thanh toán.
 
-Bản mã nguồn trước SQL006 vẫn chưa có cổng MFA tại cơ sở dữ liệu. Đưa file SQL vào Git không đồng nghĩa đã bật quy tắc trên Supabase. JWT hợp lệ vẫn tuân theo vòng đời access token của Supabase; không có cam kết thu hồi tức thì mọi token đã phát hành.
+Bản mã nguồn trước SQL006 chưa có cổng MFA tại cơ sở dữ liệu; người dùng đã xác nhận áp dụng SQL006 ở bước 84. Đưa file SQL vào Git không đồng nghĩa đã bật quy tắc trên Supabase. JWT hợp lệ vẫn tuân theo vòng đời access token của Supabase; không có cam kết thu hồi tức thì mọi token đã phát hành.
 
-## Hai bước đang chờ người dùng
+## Hai bước 80–81 đã được người dùng xác nhận
 
 **80 — Tải mã nguồn về nhánh hiện có.** Đóng WPF và dừng API bằng Ctrl+C. Mở CMD và chạy một dòng:
 
@@ -36,7 +36,7 @@ cd /d "C:\Users\vdnyt\Downloads\NCS_Connect" && git switch feature/account-secur
 cd /d "C:\Users\vdnyt\Downloads\NCS_Connect" && dotnet build "NCS.Connect.sln" -c Release && dotnet run --project "tests\Ncs.Connect.Security.Tests\Ncs.Connect.Security.Tests.csproj" -c Release --no-build && dotnet run --project "tests\Ncs.Connect.Tests\Ncs.Connect.Tests.csproj" -c Release --no-build -- .
 ```
 
-Điều kiện đạt: `Build succeeded`, bộ mới `TOTAL 30 passed; 0 failed`, bộ Core `TOTAL 26 passed; 0 failed`. Đây là kiểm tra dùng dữ liệu giả lập, không yêu cầu mật khẩu A/B, không gọi Supabase/Meta thật. Dừng tại đây để xác nhận; chưa chạy SQL006 và chưa coi giao diện mới đã nghiệm thu.
+Điều kiện đạt: `Build succeeded`, bộ mới `TOTAL 30 passed; 0 failed`, bộ Core `TOTAL 26 passed; 0 failed`. Đây là kiểm tra dùng dữ liệu giả lập, không yêu cầu mật khẩu A/B, không gọi Supabase/Meta thật. Người dùng đã xác nhận hai bước này và sau đó hoàn thành thiết lập/giao diện/SQL006 ở 82–85.
 
 ## Bằng chứng kiểm tra trong môi trường phát triển
 

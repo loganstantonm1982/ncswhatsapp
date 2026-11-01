@@ -9,7 +9,7 @@ C#14/.NET10 WPF (English/简体中文), ASP.NET Core API and Supabase Auth/Postg
 - Signed raw-byte webhook verification, durable receipts/outbox, deduplication and last-dispatch subscription/window checks. Ambiguous external sends are not automatically repeated.
 - Server-authoritative subscriptions, administrative grants and suspension, prepaid activation keys and manual full-payment orders. UUID-based receipts and Windows DPAPI pending journals protect retries from duplicate grants. TEST orders are labelled separately from real transactions.
 - A/B live read isolation and Windows subscription/admin/key/order flows have operator acceptance through step 68. Source control and the accepted baseline are confirmed through step 79.
-- New on `feature/account-security`: TOTP setup/verification UI and a prepared SQL006 gate for privileged administration. **New WPF UI is not yet Windows-verified, and SQL006 is not yet applied to hosted Supabase.** Follow [the staged account-security instructions](docs/ACCOUNT_SECURITY_20261031.vi.md).
+- New on `feature/account-security`: TOTP setup/verification UI and a SQL006 gate for privileged administration. **The operator accepted Windows build, A TOTP setup, SQL006 and fresh-login UI checks through step 85.** The [direct API/RPC MFA checker](docs/MFA_API_CHECK_20261101.vi.md) is pending Windows/live acceptance at 86–87.
 
 The existing Meta App cannot currently be administered by the user and Graph checks returned `API access blocked`. Live authorized WhatsApp send/receive and public webhook acceptance remain unresolved. Saved connections and passing local tests do not prove that integration works.
 
@@ -27,7 +27,7 @@ Keep that window running. Open `NCS.Connect.sln` in Visual Studio and start `Ncs
 dotnet run --project "src\Ncs.Connect.Desktop\Ncs.Connect.Desktop.csproj"
 ```
 
-The current account-security rollout stops at source/build checks until the operator confirms them. Do not apply SQL006 before the updated desktop can enroll and verify A's TOTP. Prior accepted migrations are 001–005.
+The operator accepted migrations 001–006 and A's TOTP setup through step 85. Continue with the direct API/RPC checks at 86–87; there is no new migration in this checker update.
 
 ## Validation
 

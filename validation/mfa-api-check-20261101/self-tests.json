@@ -1,0 +1,179 @@
+{
+  "suite": "MFA checker self-tests using synthetic HttpMessageHandler responses; not live Supabase evidence",
+  "passed": 43,
+  "failed": 0,
+  "results": [
+    {
+      "name": "All 22 live controls complete with no business writes or Meta requests",
+      "passed": true
+    },
+    {
+      "name": "An unexpected authentication origin stops before passwords are submitted",
+      "passed": true
+    },
+    {
+      "name": "A server secret masquerading as a publishable key stops before login",
+      "passed": true
+    },
+    {
+      "name": "The same account entered twice is not A/B evidence",
+      "passed": true
+    },
+    {
+      "name": "Missing A admin role fails the positive identity control",
+      "passed": true
+    },
+    {
+      "name": "An administrator entered as B fails the non-admin control",
+      "passed": true
+    },
+    {
+      "name": "An already-elevated password response cannot stand in for an AAL1 test",
+      "passed": true
+    },
+    {
+      "name": "An unverified TOTP cannot be enrolled or verified by the checker",
+      "passed": true
+    },
+    {
+      "name": "Ambiguous TOTP selection stops without challenging an arbitrary factor",
+      "passed": true
+    },
+    {
+      "name": "An existing uniquely named NCS factor is selected among other factors",
+      "passed": true
+    },
+    {
+      "name": "Detects password-only privilege exposure: api-customer",
+      "passed": true
+    },
+    {
+      "name": "Detects password-only privilege exposure: api-keys",
+      "passed": true
+    },
+    {
+      "name": "Detects password-only privilege exposure: api-orders",
+      "passed": true
+    },
+    {
+      "name": "Detects password-only privilege exposure: db-customer",
+      "passed": true
+    },
+    {
+      "name": "Detects password-only privilege exposure: db-keys",
+      "passed": true
+    },
+    {
+      "name": "Detects password-only privilege exposure: db-orders",
+      "passed": true
+    },
+    {
+      "name": "An HTTP 401 cannot masquerade as the installed MFA gate",
+      "passed": true
+    },
+    {
+      "name": "An outage is not evidence that MFA authorization works",
+      "passed": true
+    },
+    {
+      "name": "A generic database permission failure cannot masquerade as ADMIN_MFA_REQUIRED",
+      "passed": true
+    },
+    {
+      "name": "Requires the matching positive AAL2 control: api-customer",
+      "passed": true
+    },
+    {
+      "name": "Requires the matching positive AAL2 control: api-keys",
+      "passed": true
+    },
+    {
+      "name": "Requires the matching positive AAL2 control: api-orders",
+      "passed": true
+    },
+    {
+      "name": "Requires the matching positive AAL2 control: db-customer",
+      "passed": true
+    },
+    {
+      "name": "Requires the matching positive AAL2 control: db-keys",
+      "passed": true
+    },
+    {
+      "name": "Requires the matching positive AAL2 control: db-orders",
+      "passed": true
+    },
+    {
+      "name": "A customer response with the wrong ID is rejected even with HTTP 200",
+      "passed": true
+    },
+    {
+      "name": "A malformed HTTP 200 page does not pass a successful-read control",
+      "passed": true
+    },
+    {
+      "name": "An old password token remains blocked after a different token is elevated",
+      "passed": true
+    },
+    {
+      "name": "A revoked old password token is also a valid denied-access result",
+      "passed": true
+    },
+    {
+      "name": "Detects non-admin or anonymous exposure: b-api",
+      "passed": true
+    },
+    {
+      "name": "Detects non-admin or anonymous exposure: b-db",
+      "passed": true
+    },
+    {
+      "name": "Detects non-admin or anonymous exposure: anon-api",
+      "passed": true
+    },
+    {
+      "name": "Detects non-admin or anonymous exposure: anon-db",
+      "passed": true
+    },
+    {
+      "name": "Invalid OTP input is rejected before creating a challenge",
+      "passed": true
+    },
+    {
+      "name": "A wrong six-digit code fails once without automatic resubmission",
+      "passed": true
+    },
+    {
+      "name": "A verification rate limit fails without resubmission",
+      "passed": true
+    },
+    {
+      "name": "A lost verification response is not blindly replayed",
+      "passed": true
+    },
+    {
+      "name": "A verification response still at AAL1 does not count as success",
+      "passed": true
+    },
+    {
+      "name": "Cancellation at the OTP prompt produces incomplete evidence and closes only local sessions",
+      "passed": true
+    },
+    {
+      "name": "Response bodies, credentials, IDs and factor secrets never enter a report",
+      "passed": true
+    },
+    {
+      "name": "Unexpected cleanup errors are sanitized and cannot escape as a successful result",
+      "passed": true
+    },
+    {
+      "name": "Missing or duplicate evidence cannot be marked successful",
+      "passed": true
+    },
+    {
+      "name": "Empty credentials stop before any HTTP login",
+      "passed": true
+    }
+  ]
+}
