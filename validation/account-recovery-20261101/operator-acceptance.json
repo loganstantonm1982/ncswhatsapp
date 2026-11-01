@@ -1,0 +1,65 @@
+{
+  "milestone": "Existing-account password recovery accepted through step 107",
+  "recorded_date": "2026-11-01",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "implementation_commit": "60b33ed2dcf7b56c1b7175325ce1464b68a227f6",
+  "evidence_source": "Operator confirmations in this conversation; not an assistant-run live test or raw-log archive",
+  "environment": "Operator Windows 10 WPF and configured hosted Supabase Auth; test account C",
+  "checks": [
+    {
+      "steps": [
+        98,
+        99
+      ],
+      "status": "accepted",
+      "result": "Windows solution build succeeded; Recovery 56/0, Security 30/0, Core 26/0"
+    },
+    {
+      "steps": [
+        100,
+        101
+      ],
+      "status": "accepted",
+      "result": "Email-code recovery changed C password; previous password rejected, new password accepted"
+    },
+    {
+      "steps": [
+        102,
+        103
+      ],
+      "status": "accepted",
+      "result": "Wrong code blocked; closing/reopening recovery cleared private state and inputs; existing password retained"
+    },
+    {
+      "steps": [
+        104,
+        105
+      ],
+      "status": "accepted",
+      "result": "C TOTP verified; cancelling required recovery MFA prevented password mutation"
+    },
+    {
+      "steps": [
+        106,
+        107
+      ],
+      "status": "accepted",
+      "result": "Recovery with existing MFA changed password; prior password rejected; verified factor persisted and reached AAL2 again; C had no Administration"
+    }
+  ],
+  "unchanged_scope": [
+    "No new SQL migration or API route",
+    "No Meta configuration change",
+    "No subscription, order, payment or role grant"
+  ],
+  "not_proven_by_these_checks": [
+    "Immediate invalidation of every existing access JWT",
+    "Lost-authenticator recovery or verified-factor removal",
+    "Production email delivery or commercial WhatsApp readiness"
+  ],
+  "next_steps": {
+    "108": "Operator reviews and merges feature/account-recovery into main",
+    "109": "Operator synchronizes local main and confirms matching hashes and clean working tree"
+  },
+  "sensitive_values_stored": false
+}

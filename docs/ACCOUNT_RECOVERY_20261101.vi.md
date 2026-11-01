@@ -1,6 +1,6 @@
 # Khôi phục mật khẩu bằng mã email — 1/11/2026
 
-Trạng thái: trên nhánh `feature/account-recovery`, bắt đầu từ main `3f67db43979d3e23e052ad83f302d9ee080868ba`. Chưa nghiệm thu giao diện Windows hoặc đổi mật khẩu trên Supabase thật. Không có migration mới.
+Trạng thái: trên nhánh `feature/account-recovery`, bắt đầu từ main `3f67db43979d3e23e052ad83f302d9ee080868ba`. Người vận hành đã xác nhận build Windows và các tình huống khôi phục trên Supabase thật qua bước 107. Chờ hợp nhất vào main tại bước 108–109. Không có migration mới.
 
 ## Những gì đã được xác nhận
 
@@ -20,7 +20,7 @@ Phiên khôi phục chỉ ở bộ nhớ, không trở thành phiên đăng nh�
 
 Không tự gửi lại yêu cầu xác minh mã hoặc đổi mật khẩu. Nếu phản hồi đổi mật khẩu bị mất/hỏng hoặc là lỗi máy chủ, kết quả được coi là chưa xác định: trở về đăng nhập thử mật khẩu mới, không bấm lặp lệnh cũ. Đóng cửa sổ hủy thao tác đang chờ và xóa phiên cục bộ; phản hồi muộn không phục hồi phiên. Sau phản hồi đổi mật khẩu đã xác nhận, ứng dụng yêu cầu đăng xuất toàn bộ phiên và báo riêng nếu yêu cầu đó không được xác nhận. Access JWT đã cấp có thể còn hiệu lực đến khi hết hạn.
 
-## Bước 98 — lấy bản cập nhật
+## Quy trình đã hoàn thành: bước 98 — lấy bản cập nhật
 
 Đóng NCS Connect WPF. Trong cửa sổ CMD đang chạy API, nhấn Ctrl+C và đợi trở lại dấu nhắc. Chạy một dòng CMD:
 
@@ -30,7 +30,7 @@ cd /d "C:\Users\vdnyt\Downloads\NCS_Connect" && git switch feature/account-recov
 
 Điều kiện đạt: đang ở feature/account-recovery; pull không báo lỗi; commit mới có thông điệp `Add isolated email-code password recovery`.
 
-## Bước 99 — build và kiểm tra trên Windows
+## Quy trình đã hoàn thành: bước 99 — build và kiểm tra trên Windows
 
 Trong CMD, chạy một dòng:
 
@@ -38,10 +38,10 @@ Trong CMD, chạy một dòng:
 cd /d "C:\Users\vdnyt\Downloads\NCS_Connect" && dotnet build "NCS.Connect.sln" -c Release && dotnet run --project "tests\Ncs.Connect.Recovery.Tests\Ncs.Connect.Recovery.Tests.csproj" -c Release --no-build && dotnet run --project "tests\Ncs.Connect.Security.Tests\Ncs.Connect.Security.Tests.csproj" -c Release --no-build && dotnet run --project "tests\Ncs.Connect.Tests\Ncs.Connect.Tests.csproj" -c Release --no-build -- .
 ```
 
-Điều kiện đạt, theo thứ tự: `Build succeeded`, Recovery `TOTAL 56 passed; 0 failed`, Security `TOTAL 30 passed; 0 failed`, Core `TOTAL 26 passed; 0 failed`. Các kiểm tra này dùng dữ liệu giả, không gửi email, không đổi mật khẩu thật và không gọi Meta. Dừng để xác nhận 98–99 trước khi hướng dẫn thử cửa sổ mới trên C bằng mã mới.
+Điều kiện đạt, theo thứ tự: `Build succeeded`, Recovery `TOTAL 56 passed; 0 failed`, Security `TOTAL 30 passed; 0 failed`, Core `TOTAL 26 passed; 0 failed`. Các kiểm tra này dùng dữ liệu giả, không gửi email, không đổi mật khẩu thật và không gọi Meta. Người vận hành đã xác nhận 98–99 đạt; sau đó hoàn thành thử nghiệm WPF/Supabase trên C qua bước 107. Xem [hồ sơ nghiệm thu](ACCOUNT_RECOVERY_ACCEPTANCE_20261101.vi.md).
 
 ## Phạm vi kiểm tra
 
-`validation/account-recovery-20261101/` chứa kiểm tra HTTP giả lập cho xác minh/đổi mật khẩu/MFA, các hồi quy console, kiểm tra cú pháp C#14 và XML/tài nguyên. Môi trường Linux không có Windows Desktop reference pack, vì vậy các báo cáo không phải bằng chứng build/chạy WPF trên Windows. Không thay đổi SQL, route API hoặc các quy trình thanh toán, key, thuê bao, webhook.
+`validation/account-recovery-20261101/` chứa kiểm tra HTTP giả lập cho xác minh/đổi mật khẩu/MFA, các hồi quy console, kiểm tra cú pháp C#14 và XML/tài nguyên. Các báo cáo tự động ban đầu dùng Linux, không có Windows Desktop reference pack, nên không phải bằng chứng build/chạy WPF trên Windows. Kết quả Windows và Supabase thật được người vận hành xác nhận riêng trong operator-acceptance.json, không suy ra từ các kiểm tra Linux. Không thay đổi SQL, route API hoặc các quy trình thanh toán, key, thuê bao, webhook.
 
 Khôi phục khi mất ứng dụng xác thực, xóa yếu tố MFA đã xác minh, tự đăng ký, gửi email thương mại và nghiệm thu WhatsApp thật vẫn chưa hoàn thành.
