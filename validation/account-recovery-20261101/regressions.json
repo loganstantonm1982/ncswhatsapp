@@ -1,0 +1,95 @@
+{
+  "environment": "Linux .NET 10.0.403; synthetic fixtures; no hosted Auth, email delivery or Windows UI calls",
+  "results": [
+    {
+      "suite": "recovery",
+      "exit_code": 0,
+      "totals": [
+        {
+          "passed": 56,
+          "failed": 0
+        }
+      ]
+    },
+    {
+      "suite": "security",
+      "exit_code": 0,
+      "totals": [
+        {
+          "passed": 30,
+          "failed": 0
+        }
+      ]
+    },
+    {
+      "suite": "core",
+      "exit_code": 0,
+      "totals": [
+        {
+          "passed": 26,
+          "failed": 0
+        }
+      ]
+    },
+    {
+      "suite": "subscriptions",
+      "exit_code": 0,
+      "totals": [
+        {
+          "passed": 11,
+          "failed": 0
+        }
+      ]
+    },
+    {
+      "suite": "admin",
+      "exit_code": 0,
+      "totals": [
+        {
+          "passed": 22,
+          "failed": 0
+        }
+      ]
+    },
+    {
+      "suite": "keys",
+      "exit_code": 0,
+      "totals": [
+        {
+          "passed": 32,
+          "failed": 0
+        }
+      ]
+    },
+    {
+      "suite": "orders",
+      "exit_code": 0,
+      "totals": [
+        {
+          "passed": 33,
+          "failed": 0
+        }
+      ]
+    },
+    {
+      "suite": "isolation-checker",
+      "exit_code": 0,
+      "totals": [
+        {
+          "passed": 14,
+          "failed": 0
+        }
+      ]
+    },
+    {
+      "suite": "mfa-checker",
+      "exit_code": 0,
+      "totals": [
+        {
+          "passed": 43,
+          "failed": 0
+        }
+      ]
+    }
+  ]
+}

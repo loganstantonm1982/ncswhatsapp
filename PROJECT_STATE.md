@@ -39,7 +39,7 @@ Development accounts A/B are already created: A is trusted NCS platform admin an
 - 82–83: User confirms local API running, A TOTP setup/verification and Administration opens. This is operator-reported Windows and hosted Auth evidence.
 - 84–85: User confirms SQL006 applied with admin-mfa-v1/mfa_gate_ready=true. After a fresh password login, the MFA prompt is required; closing it without a code does not open Administration; valid TOTP permits reading A/B. These are readiness/UI results; the separate direct API/RPC acceptance was subsequently confirmed at step 87.
 
-SQL006 requires trusted platform role plus verified JWT AAL2 for every privileged subscription/key/order RPC, including lookup/replay. Role discovery remains available at AAL1. Customer ownership isolation and restricted service RPCs stay in place; the API maps ADMIN_MFA_REQUIRED to 403. Account recovery/verified-factor removal remain unimplemented.
+SQL006 requires trusted platform role plus verified JWT AAL2 for every privileged subscription/key/order RPC, including lookup/replay. Role discovery remains available at AAL1. Customer ownership isolation and restricted service RPCs stay in place; the API maps ADMIN_MFA_REQUIRED to 403. Lost-authenticator recovery and verified-factor removal remain unimplemented.
 
 Historical local MFA implementation evidence remains in validation/account-security-20261031: C# 30/0, SQL 26/0, actual ASP.NET/JWT/TLS fixture 49/0 and its recorded regressions. Subsequent Windows/operator evidence is listed above, not inferred from Linux tests.
 
@@ -53,11 +53,36 @@ Local checker evidence: self-tests 43/0, original isolation checker self-tests 1
 87 accepted: user confirms live MFA read checks 22/0 passed. Password-only A was denied at API and direct RPC; AAL2 A read the same resources; the old password token, B and anonymous access stayed denied. These checks did not grant periods, create keys/orders, record payments or call Meta.
 See docs/MFA_API_CHECK_20261101.vi.md for the recorded procedure and docs/MFA_ACCEPTANCE_20261101.vi.md for the milestone and source-control closure.
 
-## Current slice — integrate the accepted MFA work
+## Accepted integration and recovery email — steps 88–97
 
-The accepted implementation is on feature/account-security; main is still the earlier baseline until the operator merges the pull request. The final commit in this slice updates acceptance documentation only.
-88 pending: review the prepared pull request from feature/account-security into main and merge it using a merge commit. Expect Merged.
-89 pending: use CMD to switch to main, fast-forward from origin/main and compare local HEAD with the remote main SHA. Expect matching SHAs and a clean working tree. Wait for confirmation before starting the next account-lifecycle/recovery slice. Git integration does not apply another migration or deploy a server.
+- 88–89 accepted: the operator merged PR #1 and confirmed a clean, synchronized main. The connector independently verified merge commit 3f67db43979d3e23e052ad83f302d9ee080868ba.
+- 90 accepted: the operator created and pushed feature/account-recovery from that main commit; independently verified remotely. This slice changes only that feature branch.
+- 91: SMTP was not configured. 92–93 accepted: Resend account and Supabase custom SMTP saved. The current development sender is onboarding@resend.dev; its permitted test recipient is the operator's Resend account email. A verified production sending domain and commercial delivery acceptance remain pending.
+- 94 accepted: confirmed test account C exists, slashxmr1@gmail.com. C was not granted administration or a subscription in this slice.
+- 95 accepted: a recovery email arrived. Its old link redirected to the default localhost:3000 where no reset page existed. Delivery succeeded; a password change was not accepted. Never reuse or record the shared recovery URL, access token or refresh token.
+- 96–97 accepted: Reset password email template saved using {{ .Token }} and a new email received. The screenshot shows an eight-digit code. The code itself is deliberately omitted. This milestone established email delivery; the later password-change acceptance is recorded below.
+
+## Password-reset implementation and accepted checks — steps 98–107
+
+Implementation on feature/account-recovery adds Forgot password? to WPF sign-in, an isolated in-memory recovery client and a dedicated dialog. It requests a code once, verifies type=recovery with 6–10 ASCII digits, checks the returned user/session consistency and permits a password update for ten minutes. Existing MFA remains required when a verified factor exists; recovery cannot enroll or remove factors. Successful reset returns to normal sign-in rather than opening the inbox automatically.
+
+Email requests have a 60-second minimum resend cooldown and honor longer provider Retry-After. Password writes and email-code verification are never automatically retried. An uncertain password response ends the flow and asks the operator to try normal sign-in with the new password. Closing cancels outstanding work and clears the private session; late responses cannot reopen it. Confirmed password change attempts global sign-out, reports a separate warning if that cannot be confirmed, and always clears the local recovery session. Already-issued access JWTs may remain valid until their expiration.
+
+Local synthetic evidence is recorded under validation/account-recovery-20261101. The following Windows/hosted results are operator-reported, not assistant-run live checks; their credential-free acceptance record is separate from the original Linux reports. No SQL migration, API route or Meta configuration changes in this slice. The manual scenarios changed only C's password and authenticator state, not business entitlements.
+
+- 98–99 accepted: operator confirms checkout 60b33ed, Windows solution build, Recovery 56/0, Security 30/0 and Core 26/0.
+- 100–101 accepted: C received a fresh email code, reset its password through WPF, old password was rejected and new password signed in successfully.
+- 102–103 accepted: a deliberately incorrect email code was rejected, password controls stayed disabled; a valid code enabled the controls. Closing/reopening recovery reset the private flow and cleared the code/password fields; the existing password still worked.
+- 104–105 accepted: C enrolled and verified its own TOTP factor. After email recovery, cancelling the required MFA dialog did not change the password; the proposed password failed and the existing password still signed in.
+- 106–107 accepted: existing TOTP verification allowed C's password reset. The prior password failed, the new password signed in, the verified factor remained and a fresh TOTP again reached AAL2. C still had no Administration.
+
+C's current password is the one chosen privately at step 106. Its authenticator remains configured; do not recreate either account or factor or request its setup key. Reports contain no password, OTP, recovery URL, setup key or token. See docs/ACCOUNT_RECOVERY_ACCEPTANCE_20261101.vi.md.
+
+## Current slice — integrate accepted password recovery
+
+Only acceptance documentation is added after implementation 60b33ed. No runtime behavior changes and no repeat code tests are required for this documentation commit.
+108 pending: review the feature/account-recovery pull request into main and merge it using a merge commit. Expect Merged.
+109 pending: switch the Windows checkout to main, fast-forward from origin/main, compare local/remote main hashes and confirm a clean working tree. Wait for confirmation before the next account-lifecycle slice. These steps do not apply a migration or deploy a server.
 
 ## Architecture preserved
 
@@ -76,7 +101,7 @@ User has NO Facebook account with access to the current Meta App; asking an owne
 
 ## Remaining commercial work
 
-Source control is accepted through 79 and administrator MFA/UI/SQL006/direct API read checks through 87. Next integrate the accepted feature into main at 88–89, then design account lifecycle/recovery. Remaining work includes operating backup/restore and encryption-key recovery, deployment/public HTTPS on Ubuntu, monitoring/retention/support, approved plan/price and payment reconciliation policies, refunds/invoices/gateway if selected, signing/update/rollback and capacity benchmark. CRM/media/automation/translation/AI and further platforms remain unfinished. Source versioning is not a database/secrets backup. No commercial-ready claim.
+Source control/MFA integration is accepted through 89 and the password-reset Windows/hosted scenarios on C through 107. Integrate this accepted feature into main at 108–109, then continue account lifecycle and production recovery/email readiness. Lost-authenticator recovery, self-registration and verified-factor removal remain pending. Remaining work includes operating backup/restore and encryption-key recovery, deployment/public HTTPS on Ubuntu, monitoring/retention/support, approved plan/price and payment reconciliation policies, refunds/invoices/gateway if selected, signing/update/rollback and capacity benchmark. CRM/media/automation/translation/AI and further platforms remain unfinished. Source versioning is not a database/secrets backup. No commercial-ready claim.
 
 ## Recovery
 

@@ -1,0 +1,231 @@
+{
+  "suite": "Email OTP recovery synthetic HTTP tests; not hosted or Windows acceptance",
+  "passed": 56,
+  "failed": 0,
+  "results": [
+    {
+      "name": "Reset email uses only the publishable key and does not establish a session",
+      "passed": true
+    },
+    {
+      "name": "Nonexistent-account responses remain indistinguishable from accepted reset requests",
+      "passed": true
+    },
+    {
+      "name": "Invalid email formats never reach the network",
+      "passed": true
+    },
+    {
+      "name": "Plaintext origins and server-secret configuration are rejected before recovery",
+      "passed": true
+    },
+    {
+      "name": "Concurrent send clicks create a single email request during cooldown",
+      "passed": true
+    },
+    {
+      "name": "A manual resend is allowed after the cooldown with the same address",
+      "passed": true
+    },
+    {
+      "name": "An address cannot be silently changed in an existing recovery flow",
+      "passed": true
+    },
+    {
+      "name": "A lost send response is attempted once and leaves an explicit email-code step",
+      "passed": true
+    },
+    {
+      "name": "Provider rate limits respect Retry-After without automatic resending",
+      "passed": true
+    },
+    {
+      "name": "Email delivery and CAPTCHA failures have safe actionable errors",
+      "passed": true
+    },
+    {
+      "name": "Email OTP length and leading zeros are preserved: 6 digits",
+      "passed": true
+    },
+    {
+      "name": "Email OTP length and leading zeros are preserved: 8 digits",
+      "passed": true
+    },
+    {
+      "name": "Email OTP length and leading zeros are preserved: 10 digits",
+      "passed": true
+    },
+    {
+      "name": "Email OTP length and leading zeros are preserved: leading zeros",
+      "passed": true
+    },
+    {
+      "name": "Malformed OTP input does not reach the verification endpoint",
+      "passed": true
+    },
+    {
+      "name": "Verification is unavailable before requesting an email",
+      "passed": true
+    },
+    {
+      "name": "A rejected or expired code stays in the code-entry stage",
+      "passed": true
+    },
+    {
+      "name": "Verification is not automatically repeated after a transport failure",
+      "passed": true
+    },
+    {
+      "name": "Invalid recovery-session response is rejected: wrong-email",
+      "passed": true
+    },
+    {
+      "name": "Invalid recovery-session response is rejected: wrong-user",
+      "passed": true
+    },
+    {
+      "name": "Invalid recovery-session response is rejected: wrong-sub",
+      "passed": true
+    },
+    {
+      "name": "Invalid recovery-session response is rejected: wrong-issuer",
+      "passed": true
+    },
+    {
+      "name": "Invalid recovery-session response is rejected: wrong-audience",
+      "passed": true
+    },
+    {
+      "name": "Invalid recovery-session response is rejected: service-role",
+      "passed": true
+    },
+    {
+      "name": "Invalid recovery-session response is rejected: no-otp-proof",
+      "passed": true
+    },
+    {
+      "name": "Invalid recovery-session response is rejected: expired-proof",
+      "passed": true
+    },
+    {
+      "name": "Invalid recovery-session response is rejected: opaque-token",
+      "passed": true
+    },
+    {
+      "name": "Invalid recovery-session response is rejected: empty-refresh",
+      "passed": true
+    },
+    {
+      "name": "Invalid recovery-session response is rejected: bad-expiry",
+      "passed": true
+    },
+    {
+      "name": "Password mutation requires a verified recovery session",
+      "passed": true
+    },
+    {
+      "name": "Blank or mismatching new passwords are rejected without mutation",
+      "passed": true
+    },
+    {
+      "name": "The update sends only a password, using the recovered user\u0027s token",
+      "passed": true
+    },
+    {
+      "name": "A completed flow cannot change the password a second time",
+      "passed": true
+    },
+    {
+      "name": "Accounts with verified MFA cannot change a password at AAL1",
+      "passed": true
+    },
+    {
+      "name": "Email recovery plus the existing TOTP permits the password change at AAL2",
+      "passed": true
+    },
+    {
+      "name": "Recovery cannot enroll or remove authenticator factors",
+      "passed": true
+    },
+    {
+      "name": "Recovery does not expose a normal login session or bearer-token API",
+      "passed": true
+    },
+    {
+      "name": "Expiring the short recovery window prevents mutation even with a longer JWT lifetime",
+      "passed": true
+    },
+    {
+      "name": "MFA reads fail closed before any password mutation on network failure",
+      "passed": true
+    },
+    {
+      "name": "Explicit rejected updates preserve a controlled retry: weak_password",
+      "passed": true
+    },
+    {
+      "name": "Explicit rejected updates preserve a controlled retry: same_password",
+      "passed": true
+    },
+    {
+      "name": "Explicit rejected updates preserve a controlled retry: insufficient_aal",
+      "passed": true
+    },
+    {
+      "name": "A password rate limit prevents an immediate second PUT",
+      "passed": true
+    },
+    {
+      "name": "An uncertain update is attempted once and cannot be blindly retried: network",
+      "passed": true
+    },
+    {
+      "name": "An uncertain update is attempted once and cannot be blindly retried: timeout",
+      "passed": true
+    },
+    {
+      "name": "An uncertain update is attempted once and cannot be blindly retried: server-error",
+      "passed": true
+    },
+    {
+      "name": "An uncertain update is attempted once and cannot be blindly retried: bad-json",
+      "passed": true
+    },
+    {
+      "name": "An uncertain update is attempted once and cannot be blindly retried: wrong-user",
+      "passed": true
+    },
+    {
+      "name": "An uncertain update is attempted once and cannot be blindly retried: missing-user",
+      "passed": true
+    },
+    {
+      "name": "A logout failure cannot turn a confirmed password change into a failed password update",
+      "passed": true
+    },
+    {
+      "name": "Concurrent change clicks result in one password mutation",
+      "passed": true
+    },
+    {
+      "name": "Closing before any action prevents network requests",
+      "passed": true
+    },
+    {
+      "name": "Closing during verification cannot recreate a recovery session",
+      "passed": true
+    },
+    {
+      "name": "Closing an in-flight update does not resurrect the flow or claim certainty",
+      "passed": true
+    },
+    {
+      "name": "A second-factor read requires email verification first",
+      "passed": true
+    },
+    {
+      "name": "Provider messages and response credentials do not enter controlled errors or string formatting",
+      "passed": true
+    }
+  ]
+}

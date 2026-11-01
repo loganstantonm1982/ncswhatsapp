@@ -1,0 +1,7 @@
+{
+  "check": "Prospective Git source scan; not an exhaustive secret audit",
+  "candidate_files": 188,
+  "findings": [],
+  "result": "PASS",
+  "scope": "Recovery branch source, docs and non-secret fixture validation; runtime/live files excluded"
+}

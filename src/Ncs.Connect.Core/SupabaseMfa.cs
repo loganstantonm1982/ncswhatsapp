@@ -15,7 +15,16 @@ public sealed record TotpEnrollment(Guid Id, string Secret)
 }
 public sealed record TotpChallenge(Guid Id, Guid FactorId, DateTimeOffset ExpiresAt);
 
-public sealed partial class SupabaseSession
+public interface IMfaSession
+{
+    Task<MfaStatus> MfaStatusAsync(CancellationToken ct = default);
+    Task<TotpEnrollment> EnrollTotpAsync(CancellationToken ct = default);
+    Task<TotpChallenge> ChallengeTotpAsync(Guid factor, CancellationToken ct = default);
+    Task VerifyTotpAsync(TotpChallenge challenge, string code, CancellationToken ct = default);
+    Task RemoveUnverifiedTotpAsync(Guid factor, CancellationToken ct = default);
+}
+
+public sealed partial class SupabaseSession : IMfaSession
 {
     private sealed record MfaUser(Guid Id, MfaFactor[]? Factors);
     private sealed record TotpDetails(string Secret);

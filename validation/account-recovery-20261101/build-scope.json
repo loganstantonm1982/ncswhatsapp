@@ -1,0 +1,25 @@
+{
+  "slice": "Password recovery by email OTP; steps 96-97 accepted, 98-99 pending",
+  "base_commit": "3f67db43979d3e23e052ad83f302d9ee080868ba",
+  "branch": "feature/account-recovery",
+  "environment": {
+    "os": "Linux",
+    "sdk": "10.0.403",
+    "target": "net10.0",
+    "console_build_override": "EnableWindowsTargeting=false (Linux validation only; not in operator Windows commands)"
+  },
+  "verified": [
+    "Recovery console build and 56 synthetic HTTP/state tests",
+    "Core 26, Security 30, Subscription 11, Admin 22, Key 32, Order 33, isolation checker 14, MFA checker 43 synthetic regression cases",
+    "Roslyn C#14 syntax; XML and static locale resource checks",
+    "Prospective-source secret/runtime scan"
+  ],
+  "scope_limits": [
+    "Windows Desktop reference pack is unavailable here; full solution/WPF build and UI acceptance pending on Windows",
+    "Two native Windows DPAPI cases in each of Key and Order suites are not executed on Linux",
+    "No hosted Supabase Auth call, SMTP send or real password change in automated checks",
+    "No new migration, API route or Meta configuration changes",
+    "Lost-authenticator recovery and verified-factor removal not implemented",
+    "Production email/domain and commercial delivery acceptance pending"
+  ]
+}
