@@ -30,6 +30,24 @@ Kết quả cần báo:
 
 Đây là kiểm kê hiện trạng. Giữ nguyên SMTP/mẫu thư đang hoạt động; chưa thực hiện mua tên miền hoặc sửa DNS trong lượt này. Nếu chưa có tên miền, báo đúng kết quả đó để quyết định bước tiếp theo. Không gửi API key, mật khẩu hoặc mã xác thực.
 
+## Kết quả đã nhận và hai bước tiếp theo
+
+110 được người vận hành xác nhận đạt. 111: danh sách Domains trong Resend trống; tên miền sở hữu ở nơi khác và quyền sửa DNS chưa được xác nhận.
+
+### Bước 112 — lưu mẫu xác minh đăng ký
+
+Trong project WhatsApp, mở lại Email Templates như bước 96 và chọn **Confirm sign up**. Subject: `NCS Connect - Email verification code`. Body dùng [mẫu HTML đã lưu](email-templates/confirm-signup.html), chứa `{{ .Token }}`, rồi Save.
+
+Điều kiện đạt: lưu mẫu thành công, mở lại vẫn đúng subject và biến Token. Đây là chuẩn bị mẫu thư; chưa phải kiểm tra tạo tài khoản hay nhận thư xác minh thật. Mẫu Reset password đã nghiệm thu được giữ riêng.
+
+### Bước 113 — xác định tên miền đang sở hữu
+
+Nếu từng mua/đăng ký tên miền, kiểm tra tài khoản ở nơi quản lý để lấy tên miền, nhà cung cấp DNS và quyền sửa bản ghi. Nếu chưa có tên miền, chỉ cần báo **Chưa có tên miền riêng**. Danh sách trống trong Resend chỉ mô tả cấu hình của Resend; nó không xác định quyền sở hữu tên miền ở nơi khác. Lượt này không yêu cầu mua tên miền hoặc thay DNS.
+
+Điều kiện đạt: có câu trả lời rõ đã có tên miền nào và quyền DNS, hoặc chưa có tên miền. Sau đó mới chọn hướng cấu hình gửi email phù hợp.
+
+Mẫu Token được đối chiếu với [tài liệu Email Templates của Supabase](https://supabase.com/docs/guides/auth/auth-email-templates). Độ dài mã được quyết định bởi cấu hình Auth; không hardcode sáu chữ số từ ví dụ tài liệu.
+
 ## Điều kiện cho phần đăng ký tiếp theo
 
 Khách tự đăng ký/xác minh email sẽ không tự có quyền quản trị hoặc thời hạn trả phí. Chính sách trial chưa được chốt; không tự tạo trial hoặc gia hạn. Khôi phục mật khẩu đã nghiệm thu phải tiếp tục hoạt động. Đăng ký cần được thử bằng địa chỉ email mới do người vận hành kiểm soát sau khi xác lập cách gửi thư phù hợp.

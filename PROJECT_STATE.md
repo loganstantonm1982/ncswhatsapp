@@ -86,8 +86,10 @@ The operator confirms PR #2 merged and the Windows main checkout synchronized wi
 
 Preparation branch: feature/account-registration, based on accepted main 7c1372d. Password recovery is accepted; customer self-registration is still not implemented. Before hosted signup acceptance with a new customer address, establish the actual sending-domain status. The development sender onboarding@resend.dev only sends to the Resend account email; Resend requires a verified owned domain and a matching From address for other recipients. The domain name, DNS provider and DNS access have not been supplied and must not be invented.
 
-110 pending: fetch and switch the Windows checkout to feature/account-registration, fast-forward and confirm the preparation commit.
-111 pending: open the actual Resend Domains page, report existing domain names/statuses and whether the operator owns a domain with DNS access. An empty list or no owned domain is a valid inventory result, not a verified production setup. Keep the working SMTP and email templates intact during this inventory. No domain purchase or DNS mutation is part of these steps.
+110 accepted: the operator confirms the preparation branch checkout passed (implementation-free preparation commit 6ad524a).
+111 inventory received: the operator reports that Resend Domains is empty. Ownership of a domain outside Resend, its DNS provider and DNS access are still unknown; do not infer that the operator has no domain or ask them to buy one before establishing this fact. No domain or SMTP configuration change is accepted.
+112 pending: save the Confirm sign up email template with subject NCS Connect - Email verification code and the reviewed {{ .Token }} HTML in docs/email-templates/confirm-signup.html. This prepares an email template; signup UI/hosted signup acceptance remain pending.
+113 pending: establish whether the operator already owns a domain and can edit its DNS; accept an explicit no-domain answer. DNS/provider-specific instructions depend on that result. No domain purchase or DNS mutation is part of these steps.
 
 See docs/REGISTRATION_READINESS_20261101.vi.md. The preparation commit updates status and documentation only; do not repeat already accepted code tests.
 
