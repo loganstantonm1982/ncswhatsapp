@@ -10,9 +10,13 @@ C#14/.NET10 WPF (English/简体中文), ASP.NET Core API and Supabase Auth/Postg
 - Server-authoritative subscriptions, administrative grants and suspension, prepaid activation keys and manual full-payment orders. UUID-based receipts and Windows DPAPI pending journals protect retries from duplicate grants. TEST orders are labelled separately from real transactions.
 - A/B live read isolation and Windows subscription/admin/key/order flows have operator acceptance through step 68. Source control and the accepted baseline are confirmed through step 79.
 - TOTP setup/verification UI and a SQL006 gate for privileged administration. **The operator accepted Windows build, TOTP setup, SQL006 and direct API/RPC MFA read checks through step 87.** The checker passed 43 self-tests on Windows and 22 live controls. Steps 88–89 integrated this into main. See [the MFA acceptance milestone](docs/MFA_ACCEPTANCE_20261101.vi.md).
-- New on `feature/account-recovery`: an email-code password-reset dialog from sign-in, including eight-digit code support, a private recovery session, existing MFA verification and no automatic password-write retries. The operator accepted Windows build/tests and hosted password resets on C, wrong-code rejection, session clearing, MFA cancellation and successful MFA recovery through step 107. See [the recovery acceptance milestone](docs/ACCOUNT_RECOVERY_ACCEPTANCE_20261101.vi.md). Integration into main is next at 108–109.
+- Integrated through PR #2 at steps 108–109: an email-code password-reset dialog from sign-in, including eight-digit code support, a private recovery session, existing MFA verification and no automatic password-write retries. The operator accepted Windows build/tests and hosted password resets on C, wrong-code rejection, session clearing, MFA cancellation and successful MFA recovery through step 107. See [the recovery acceptance milestone](docs/ACCOUNT_RECOVERY_ACCEPTANCE_20261101.vi.md). Main integration and a clean synchronized Windows checkout are accepted through step 109.
 
 The existing Meta App cannot currently be administered by the user and Graph checks returned `API access blocked`. Live authorized WhatsApp send/receive and public webhook acceptance remain unresolved. Saved connections and passing local tests do not prove that integration works.
+
+## Current preparation
+
+Customer signup and email readiness are being prepared on `feature/account-registration`, based on accepted main `7c1372d`. The next operator check establishes the actual Resend domain/DNS situation before configuring delivery to customer addresses. See [registration readiness](docs/REGISTRATION_READINESS_20261101.vi.md).
 
 ## Local development on Windows
 

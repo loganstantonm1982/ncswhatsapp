@@ -78,11 +78,18 @@ Local synthetic evidence is recorded under validation/account-recovery-20261101.
 
 C's current password is the one chosen privately at step 106. Its authenticator remains configured; do not recreate either account or factor or request its setup key. Reports contain no password, OTP, recovery URL, setup key or token. See docs/ACCOUNT_RECOVERY_ACCEPTANCE_20261101.vi.md.
 
-## Current slice — integrate accepted password recovery
+## Accepted password-recovery integration — steps 108–109
 
-Only acceptance documentation is added after implementation 60b33ed. No runtime behavior changes and no repeat code tests are required for this documentation commit.
-108 pending: review the feature/account-recovery pull request into main and merge it using a merge commit. Expect Merged.
-109 pending: switch the Windows checkout to main, fast-forward from origin/main, compare local/remote main hashes and confirm a clean working tree. Wait for confirmation before the next account-lifecycle slice. These steps do not apply a migration or deploy a server.
+The operator confirms PR #2 merged and the Windows main checkout synchronized with matching local/remote hashes and a clean working tree. The connector independently verified merged PR #2 and main commit 7c1372d5d47a6ae73fa96cb61f68d04fd357d6d1. Implementation 60b33ed and acceptance documentation 9d2e21a are included. No new migration or deployment was performed in these integration steps.
+
+## Current slice — customer registration and email readiness
+
+Preparation branch: feature/account-registration, based on accepted main 7c1372d. Password recovery is accepted; customer self-registration is still not implemented. Before hosted signup acceptance with a new customer address, establish the actual sending-domain status. The development sender onboarding@resend.dev only sends to the Resend account email; Resend requires a verified owned domain and a matching From address for other recipients. The domain name, DNS provider and DNS access have not been supplied and must not be invented.
+
+110 pending: fetch and switch the Windows checkout to feature/account-registration, fast-forward and confirm the preparation commit.
+111 pending: open the actual Resend Domains page, report existing domain names/statuses and whether the operator owns a domain with DNS access. An empty list or no owned domain is a valid inventory result, not a verified production setup. Keep the working SMTP and email templates intact during this inventory. No domain purchase or DNS mutation is part of these steps.
+
+See docs/REGISTRATION_READINESS_20261101.vi.md. The preparation commit updates status and documentation only; do not repeat already accepted code tests.
 
 ## Architecture preserved
 
@@ -101,7 +108,7 @@ User has NO Facebook account with access to the current Meta App; asking an owne
 
 ## Remaining commercial work
 
-Source control/MFA integration is accepted through 89 and the password-reset Windows/hosted scenarios on C through 107. Integrate this accepted feature into main at 108–109, then continue account lifecycle and production recovery/email readiness. Lost-authenticator recovery, self-registration and verified-factor removal remain pending. Remaining work includes operating backup/restore and encryption-key recovery, deployment/public HTTPS on Ubuntu, monitoring/retention/support, approved plan/price and payment reconciliation policies, refunds/invoices/gateway if selected, signing/update/rollback and capacity benchmark. CRM/media/automation/translation/AI and further platforms remain unfinished. Source versioning is not a database/secrets backup. No commercial-ready claim.
+Source control/MFA integration is accepted through 89 and the password-reset Windows/hosted scenarios on C through 107. Integration into main is accepted through 109. Continue customer registration and production recovery/email readiness on feature/account-registration. Lost-authenticator recovery, self-registration and verified-factor removal remain pending. Remaining work includes operating backup/restore and encryption-key recovery, deployment/public HTTPS on Ubuntu, monitoring/retention/support, approved plan/price and payment reconciliation policies, refunds/invoices/gateway if selected, signing/update/rollback and capacity benchmark. CRM/media/automation/translation/AI and further platforms remain unfinished. Source versioning is not a database/secrets backup. No commercial-ready claim.
 
 ## Recovery
 
