@@ -1,6 +1,6 @@
 # Kiểm tra MFA trực tiếp tại API và Supabase
 
-Trạng thái đến bước 85: người dùng đã xác nhận Windows build, Security 30/0, Core 26/0, thiết lập TOTP của A, áp dụng SQL006 với mfa_gate_ready=true và luồng đăng nhập mới yêu cầu mã trước khi mở Administration. Bản này bổ sung kiểm tra độc lập bằng Console; nghiệm thu trực tiếp chờ bước 87.
+Trạng thái cập nhật 1/11/2026: người dùng đã xác nhận bước 86–87 đạt, gồm biên dịch công cụ trên Windows, tự kiểm tra 43/0 và kiểm tra trực tiếp 22/0 với COMPLETE=True / MFA API CHECK PASSED. Trước đó, Windows build, Security 30/0, Core 26/0, TOTP của A, SQL006 và luồng đăng nhập mới đã được xác nhận ở bước 80–85. Các lệnh bên dưới là bản ghi quy trình đã hoàn thành, không phải yêu cầu chạy lại.
 
 ## Mục đích
 
@@ -48,6 +48,6 @@ Nếu gặp FAIL, giữ đúng tên mục lỗi. Công cụ dừng ở điều k
 - 43 tự kiểm tra bằng HttpMessageHandler giả lập: trường hợp đúng; mở sai quyền ở từng API/RPC; thiếu đối chứng AAL2; cùng tài khoản; nhầm vai trò; sai/giới hạn mã; mất phản hồi; hủy; bảo mật báo cáo; lỗi dọn phiên. Không phải kết quả trên Supabase thật.
 - 14 tự kiểm tra của chế độ --live cũ vẫn đạt.
 - Kiểm tra CLI từ chối đầu vào chuyển hướng và tùy chọn không hợp lệ; không nhận mật khẩu từ tệp/pipe.
-- Console build .NET10 trên Linux không lỗi. Windows và thao tác nhập thật của bản công cụ mới chờ bước 86–87. Core/API/WPF và SQL006 dùng bản đã nghiệm thu; không có migration mới trong bản này.
+- Console build .NET10 trên Linux không lỗi. Người dùng đã xác nhận Windows và thao tác nhập thật của công cụ ở bước 86–87. Core/API/WPF và SQL006 dùng bản đã nghiệm thu; không có migration mới trong bản này.
 
 Vượt qua kiểm tra này chỉ nghiệm thu phạm vi phân quyền MFA đọc. Quy trình khôi phục tài khoản, vận hành/backup, triển khai, ký/cập nhật, kiểm thử tải và đường tích hợp Meta hợp lệ vẫn cần hoàn thành trước khi cung cấp dịch vụ thật.

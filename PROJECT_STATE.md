@@ -33,25 +33,31 @@ Development accounts A/B are already created: A is trusted NCS platform admin an
 - 78: User confirms local/remote feature/account-security branch created from that baseline; independently verified remotely.
 - 79: User confirms annotated baseline-20261031 tag pushed. Assistant independently verified tag object 56b9a85de2ed07bfaaa00b41d3487bfc1dceed39 points to baseline commit 6d95b0e43747c8317144a47b65db5cc63f36e88b. User reports nothing to commit, working tree clean.
 
-## Accepted administrator TOTP through step 85
+## Accepted administrator MFA through step 87
 
 - 80–81: User confirms checkout 4503b0f, Windows solution build successful, Security 30/0 and Core 26/0.
 - 82–83: User confirms local API running, A TOTP setup/verification and Administration opens. This is operator-reported Windows and hosted Auth evidence.
-- 84–85: User confirms SQL006 applied with admin-mfa-v1/mfa_gate_ready=true. After a fresh password login, the MFA prompt is required; closing it without a code does not open Administration; valid TOTP permits reading A/B. These are readiness/UI results; the separate direct API/RPC acceptance below is still pending.
+- 84–85: User confirms SQL006 applied with admin-mfa-v1/mfa_gate_ready=true. After a fresh password login, the MFA prompt is required; closing it without a code does not open Administration; valid TOTP permits reading A/B. These are readiness/UI results; the separate direct API/RPC acceptance was subsequently confirmed at step 87.
 
 SQL006 requires trusted platform role plus verified JWT AAL2 for every privileged subscription/key/order RPC, including lookup/replay. Role discovery remains available at AAL1. Customer ownership isolation and restricted service RPCs stay in place; the API maps ADMIN_MFA_REQUIRED to 403. Account recovery/verified-factor removal remain unimplemented.
 
 Historical local MFA implementation evidence remains in validation/account-security-20261031: C# 30/0, SQL 26/0, actual ASP.NET/JWT/TLS fixture 49/0 and its recorded regressions. Subsequent Windows/operator evidence is listed above, not inferred from Linux tests.
 
-## Current slice — direct MFA API acceptance checker
+## Accepted direct MFA API checks — steps 86–87
 
-New --live-mfa mode in tools/Ncs.Connect.Checks creates fresh A/B sessions, confirms the existing role assignments and a verified A TOTP, checks six password-only read denials (API and direct Supabase RPC), then asks for exactly one current code. The same resources must read successfully at AAL2; the old password token, customer B and anonymous access remain denied. All22 probes and controls must complete. No business writes or Meta calls. Only the two tool-created sessions are signed out with scope=local. Reports omit credentials, OTPs, identities and response bodies; live reports are Git-ignored. --show-password is retained as the user's explicit console preference.
+New --live-mfa mode in tools/Ncs.Connect.Checks creates fresh A/B sessions, confirms the existing role assignments and a verified A TOTP, checks six password-only read denials (API and direct Supabase RPC), then asks for exactly one current code. The same resources must read successfully at AAL2; the old password token, customer B and anonymous access remain denied. All 22 probes and controls must complete. No business writes or Meta calls. Only the two tool-created sessions are signed out with scope=local. Reports omit credentials, OTPs, identities and response bodies; live reports are Git-ignored. --show-password is retained as the user's explicit console preference.
 
-Local checker evidence: self-tests 43/0, original isolation checker self-tests 14/0, CLI redirected-input/invalid-option checks pass. Console compilation on Linux succeeds. Windows/live acceptance for this checker has NOT occurred. No live Auth/Supabase/API mutation was performed by assistant; only fixture tests ran.
+Local checker evidence: self-tests 43/0, original isolation checker self-tests 14/0, CLI redirected-input/invalid-option checks pass. Console compilation on Linux succeeds. The user subsequently confirmed steps 86–87 passed: Windows scoped build/self-tests 43/0 and live 22/0 with COMPLETE=True / MFA API CHECK PASSED. This is operator-reported acceptance, not an assistant rerun. The raw live report remains local and Git-ignored; no credentials, OTPs or tokens are added to this record.
 
-86 pending: fast-forward feature/account-security, build the scoped Checks console project and run --self-test-mfa on Windows. Expect MFA SELFTEST TOTAL 43 passed; 0 failed.
-87 pending: keep local API running, run --live-mfa --show-password, supply A/B credentials interactively and A's TOTP when requested. Expect TOTAL 22 passed; 0 failed; COMPLETE=True and MFA API CHECK PASSED. Wait for both results. No further migration at 86–87.
-See docs/MFA_API_CHECK_20261101.vi.md for exact one-line CMD commands and completion criteria.
+86 accepted: user confirms the new checker downloaded, built on Windows and self-tests 43/0 passed.
+87 accepted: user confirms live MFA read checks 22/0 passed. Password-only A was denied at API and direct RPC; AAL2 A read the same resources; the old password token, B and anonymous access stayed denied. These checks did not grant periods, create keys/orders, record payments or call Meta.
+See docs/MFA_API_CHECK_20261101.vi.md for the recorded procedure and docs/MFA_ACCEPTANCE_20261101.vi.md for the milestone and source-control closure.
+
+## Current slice — integrate the accepted MFA work
+
+The accepted implementation is on feature/account-security; main is still the earlier baseline until the operator merges the pull request. The final commit in this slice updates acceptance documentation only.
+88 pending: review the prepared pull request from feature/account-security into main and merge it using a merge commit. Expect Merged.
+89 pending: use CMD to switch to main, fast-forward from origin/main and compare local HEAD with the remote main SHA. Expect matching SHAs and a clean working tree. Wait for confirmation before starting the next account-lifecycle/recovery slice. Git integration does not apply another migration or deploy a server.
 
 ## Architecture preserved
 
@@ -70,7 +76,7 @@ User has NO Facebook account with access to the current Meta App; asking an owne
 
 ## Remaining commercial work
 
-Source control is accepted through 79 and administrator TOTP/UI/SQL006 through 85. Next accept the direct API MFA checker at 86–87, then design account lifecycle/recovery. Remaining work includes operating backup/restore and encryption-key recovery, deployment/public HTTPS on Ubuntu, monitoring/retention/support, approved plan/price and payment reconciliation policies, refunds/invoices/gateway if selected, signing/update/rollback and capacity benchmark. CRM/media/automation/translation/AI and further platforms remain unfinished. Source versioning is not a database/secrets backup. No commercial-ready claim.
+Source control is accepted through 79 and administrator MFA/UI/SQL006/direct API read checks through 87. Next integrate the accepted feature into main at 88–89, then design account lifecycle/recovery. Remaining work includes operating backup/restore and encryption-key recovery, deployment/public HTTPS on Ubuntu, monitoring/retention/support, approved plan/price and payment reconciliation policies, refunds/invoices/gateway if selected, signing/update/rollback and capacity benchmark. CRM/media/automation/translation/AI and further platforms remain unfinished. Source versioning is not a database/secrets backup. No commercial-ready claim.
 
 ## Recovery
 
