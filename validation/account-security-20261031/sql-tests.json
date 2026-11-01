@@ -1,0 +1,112 @@
+{
+  "suite": "admin-mfa-database",
+  "engine": "PGlite PostgreSQL with fixture auth claims (not a live Supabase acceptance)",
+  "passed": 26,
+  "failed": 0,
+  "results": [
+    {
+      "name": "Migration is repeatable and preserves existing subscription, key and order state",
+      "passed": true
+    },
+    {
+      "name": "Role discovery stays available at AAL1 so the admin can set up MFA",
+      "passed": true
+    },
+    {
+      "name": "A password-only administrator is denied customer-list",
+      "passed": true
+    },
+    {
+      "name": "A password-only administrator is denied customer-detail",
+      "passed": true
+    },
+    {
+      "name": "A password-only administrator is denied customer-history",
+      "passed": true
+    },
+    {
+      "name": "A password-only administrator is denied subscription-lookup",
+      "passed": true
+    },
+    {
+      "name": "A password-only administrator is denied subscription-change",
+      "passed": true
+    },
+    {
+      "name": "A password-only administrator is denied key-issue",
+      "passed": true
+    },
+    {
+      "name": "A password-only administrator is denied key-list",
+      "passed": true
+    },
+    {
+      "name": "A password-only administrator is denied key-revoke",
+      "passed": true
+    },
+    {
+      "name": "A password-only administrator is denied order-list",
+      "passed": true
+    },
+    {
+      "name": "A password-only administrator is denied order-detail",
+      "passed": true
+    },
+    {
+      "name": "A password-only administrator is denied order-history",
+      "passed": true
+    },
+    {
+      "name": "A password-only administrator is denied order-command-lookup",
+      "passed": true
+    },
+    {
+      "name": "A password-only administrator is denied order-command",
+      "passed": true
+    },
+    {
+      "name": "Missing, invalid and elevated-looking AAL strings cannot satisfy the gate",
+      "passed": true
+    },
+    {
+      "name": "AAL2 never makes an ordinary customer a platform administrator",
+      "passed": true
+    },
+    {
+      "name": "Editable metadata cannot replace the signed AAL claim",
+      "passed": true
+    },
+    {
+      "name": "AAL1 cannot replay a previously accepted subscription, key or order command",
+      "passed": true
+    },
+    {
+      "name": "AAL2 administrator reads existing data and replay remains idempotent",
+      "passed": true
+    },
+    {
+      "name": "Payment and fulfillment still grant exactly once under AAL2",
+      "passed": true
+    },
+    {
+      "name": "Customer reads remain owner-isolated without requiring admin MFA",
+      "passed": true
+    },
+    {
+      "name": "Direct private helpers and tables remain denied at AAL2",
+      "passed": true
+    },
+    {
+      "name": "Anonymous and service-role callers cannot use user administration RPCs",
+      "passed": true
+    },
+    {
+      "name": "Existing restricted service grants still work while customers cannot call them",
+      "passed": true
+    },
+    {
+      "name": "Disabling an administrator revokes access even for an AAL2 session",
+      "passed": true
+    }
+  ]
+}

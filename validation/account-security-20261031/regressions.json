@@ -1,0 +1,42 @@
+{
+  "environment": "Linux .NET10; native Windows DPAPI remains user-verified separately",
+  "results": [
+    {
+      "suite": "Ncs.Connect.Tests",
+      "exit_code": 0,
+      "result_lines": [
+        "TOTAL 26 passed; 0 failed"
+      ]
+    },
+    {
+      "suite": "Ncs.Connect.Subscription.Tests",
+      "exit_code": 0,
+      "result_lines": [
+        "TOTAL 11 passed; 0 failed"
+      ]
+    },
+    {
+      "suite": "Ncs.Connect.Admin.Tests",
+      "exit_code": 0,
+      "result_lines": [
+        "TOTAL 22 passed; 0 failed"
+      ]
+    },
+    {
+      "suite": "Ncs.Connect.Key.Tests",
+      "exit_code": 0,
+      "result_lines": [
+        "SKIP 2 native Windows DPAPI checks (requires Windows)",
+        "TOTAL 32 passed; 0 failed"
+      ]
+    },
+    {
+      "suite": "Ncs.Connect.Order.Tests",
+      "exit_code": 0,
+      "result_lines": [
+        "SKIP 2 native Windows DPAPI checks (requires Windows)",
+        "TOTAL 33 passed; 0 failed"
+      ]
+    }
+  ]
+}

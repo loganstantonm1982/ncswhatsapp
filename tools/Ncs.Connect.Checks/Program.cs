@@ -3,11 +3,13 @@ using System.Text.Json;
 using Ncs.Connect.Checks;
 
 Console.OutputEncoding = Encoding.UTF8;
+if (args is ["--self-test-mfa"]) return await MfaLiveSelfTests.RunAsync();
+if (args is ["--live-mfa"] or ["--live-mfa", "--show-password"]) return await MfaLiveCli.RunAsync(args.Length == 2);
 if (args.Length == 1 && args[0] == "--self-test") return await SelfTests.RunAsync();
 bool showPassword = args is ["--live", "--show-password"];
 if (args is not ["--live"] && !showPassword)
 {
-    Console.WriteLine("NCS Connect - kiem tra quyen doc A/B. Dung --live, --live --show-password hoac --self-test.");
+    Console.WriteLine("NCS Connect - kiem tra quyen doc A/B. Dung --live, --live --show-password hoac --self-test. MFA: --live-mfa [--show-password] hoac --self-test-mfa.");
     return 2;
 }
 if (Console.IsInputRedirected)

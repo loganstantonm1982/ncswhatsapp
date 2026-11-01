@@ -1,0 +1,38 @@
+{
+  "slice": "Live MFA read authorization checker",
+  "date": "2026-11-01",
+  "baseline_commit": "4503b0fe3900ad3bbb295eac3269ba1577d772aa",
+  "branch": "feature/account-security",
+  "sdk": "10.0.403",
+  "environment": "Linux; no live credentials or hosted requests used",
+  "new_checker_self_tests": {
+    "passed": 43,
+    "failed": 0
+  },
+  "legacy_checker_regression": {
+    "passed": 14,
+    "failed": 0
+  },
+  "cli_guards": {
+    "passed": 4,
+    "failed": 0
+  },
+  "operator_evidence": {
+    "accepted_through": 85,
+    "windows_build_accepted": true,
+    "totp_setup_accepted": true,
+    "migration006_accepted": true,
+    "fresh_login_ui_accepted": true
+  },
+  "pending": {
+    "step86": "Windows scoped build and new self-tests43/0",
+    "step87": "Live 22/0 API and direct RPC checks with TOTP step-up"
+  },
+  "boundaries": {
+    "business_mutations": false,
+    "meta_requests": false,
+    "new_sql_migration": false,
+    "commercial_acceptance_complete": false
+  },
+  "reports": "Run reports omit credentials, email, OTP, user IDs and response bodies; live reports are ignored by Git."
+}

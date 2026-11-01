@@ -155,6 +155,8 @@ public partial class MainWindow:Window
     private async void MoreChatsClicked(object sender,RoutedEventArgs e)=>await RunAsync(()=>ChatsAsync(false));
     private void SubscriptionClicked(object sender,RoutedEventArgs e) =>
         new SubscriptionWindow(new SubscriptionClient(Network.Http,_server,_session),new ActivationKeyClient(Network.Http,_server,_session),_server,_session.User?.Id,new OrdersClient(Network.Http,_server,_session)){Owner=this}.ShowDialog();
+    private void AccountSecurityClicked(object sender,RoutedEventArgs e) =>
+        new AccountSecurityWindow(_session){Owner=this}.ShowDialog();
     private async Task LoadAdminAccessAsync()
     {
         AdministrationButton.Visibility=Visibility.Collapsed;
@@ -165,6 +167,7 @@ public partial class MainWindow:Window
     {
         var client=new AdministrationClient(Network.Http,_server,_session);
         if(!(await client.AccessAsync(_stop.Token)).IsAdmin)throw new ConnectException("ADMIN_REQUIRED",403);
+        if(new AccountSecurityWindow(_session,requireVerification:true){Owner=this}.ShowDialog()!=true)return;
         new AdministrationWindow(client,_server,_session.User?.Id??throw new ConnectException("AUTH_REQUIRED",401),new ActivationKeyClient(Network.Http,_server,_session),new OrdersClient(Network.Http,_server,_session)){Owner=this}.ShowDialog();
         await LoadAdminAccessAsync();
     });

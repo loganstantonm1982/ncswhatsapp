@@ -1,0 +1,6 @@
+{
+  "check": "Roslyn C#14 syntax and XML only; not a WPF build or Windows UI acceptance",
+  "source_files": 42,
+  "xml_files": 8,
+  "errors": []
+}

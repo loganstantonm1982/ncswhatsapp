@@ -62,3 +62,4 @@ backups/
 /NCS_Connect_Refresh_Test_Fix_*/
 /cd
 *.bak
+/validation/live-mfa/

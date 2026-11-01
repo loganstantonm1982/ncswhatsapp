@@ -1,0 +1,40 @@
+{
+  "scope": "Existing 001-005 business-rule regression suites; MFA 006 is tested separately",
+  "results": [
+    {
+      "suite": "test.mjs",
+      "exit_code": 0,
+      "result_lines": [
+        "TOTAL 22 passed; 0 failed"
+      ]
+    },
+    {
+      "suite": "subscriptions.mjs",
+      "exit_code": 0,
+      "result_lines": [
+        "TOTAL 31 passed; 0 failed"
+      ]
+    },
+    {
+      "suite": "platform-admin.mjs",
+      "exit_code": 0,
+      "result_lines": [
+        "TOTAL 27 passed; 0 failed"
+      ]
+    },
+    {
+      "suite": "activation-keys.mjs",
+      "exit_code": 0,
+      "result_lines": [
+        "TOTAL 36 passed; 0 failed"
+      ]
+    },
+    {
+      "suite": "manual-orders.mjs",
+      "exit_code": 0,
+      "result_lines": [
+        "TOTAL 37 passed; 0 failed"
+      ]
+    }
+  ]
+}

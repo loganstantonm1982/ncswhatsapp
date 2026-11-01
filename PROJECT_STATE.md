@@ -1,6 +1,6 @@
 # NCS Connect — PROJECT_STATE
 
-Updated 31 October 2026. Active project: NCS Connect, C#14/.NET10 WPF WhatsApp service, continuing the original 0.1.0 development foundation. NCS C# Learning Studio is paused and separate. This is not a commercial launch acceptance.
+Updated 1 November 2026. Active project: NCS Connect, C#14/.NET10 WPF WhatsApp service, continuing the original 0.1.0 development foundation. NCS C# Learning Studio is paused and separate. This is not a commercial launch acceptance.
 
 ## Workflow
 
@@ -22,18 +22,42 @@ Development accounts A/B are already created: A is trusted NCS platform admin an
 - 63–64: Second B TEST order USD2.00, description Development TEST cancellation B - step 63. Order cancelled, Not granted; history shows Cancel order, reason Cancel unpaid TEST order - step 63 and Applied. Existing paid order unchanged. B sees own rows; A's personal My orders does not show B rows, while A Administration can see them. Screenshot confirms the history in the right-hand Recent administrative history area.
 - 65–66: Third B TEST order USD3.00, development/1 day, description Development TEST suspended B - step 65. B suspended; receipt saved while activation remains pending, expiration unchanged. The required internal reason was initially empty and validation correctly rejected the incomplete form. After filling it, user confirmed pass.
 - 67–68: Resume alone did not fulfill the held order. Explicit Fulfil paid order once granted 24h, order became Payment recorded / Granted; B Active. User confirmed both steps and supplied expiration screenshot. End state: USD1 paid/granted; USD2 cancelled/not granted; USD3 paid/granted. No real money was transferred in these scenarios.
-- 69–70: User confirms Git installed and Private repository created; actual provided URL is https://github.com/loganstantonm1982/ncswhatsapp.git (use this name, not the earlier suggested ncs-connect). GitHub connector returns 404 and installed-repository search does not return it. Private visibility, default branch and content not independently verified from connector. No assistant GitHub write or push occurred.
+- 69–70: User confirms Git installed and Private repository created; actual provided URL is https://github.com/loganstantonm1982/ncswhatsapp.git (use this name, not the earlier suggested ncs-connect). At that stage the connector returned 404. Access was subsequently resolved at step 77; current verification is recorded below.
 
-## Current slice — source-control preparation
+## Accepted source control through step 79
 
-New independent Console project tools/Ncs.Connect.SourceCheck targets net10.0 without new packages. --prepare backs up and appends .gitignore rules without replacing user rules, audits prospective Git files and writes a local ignored hash/findings report. It blocks already-staged state, tracked runtime/secret paths, known key formats, suspicious credential literals and incomplete file inspection. It never stages/commits/pushes the user's project. Self-tests only stage files in an isolated generated fixture.
+- 71–72: SourceCheck installed; user confirms Windows 26/0 and preflight PASS with zero findings.
+- 73–74: Operator Git identity configured with the confirmed GitHub noreply address; repository read access succeeds. Cached authentication required no new login popup.
+- 75–76: Extracted patch folders and accidental/backup files excluded from staging. Initial source committed/pushed; local and remote main both 6d95b0e43747c8317144a47b65db5cc63f36e88b. Working tree clean.
+- 77: Official ChatGPT Codex Connector installed for ncswhatsapp. Assistant verified private repository metadata and all 155 baseline blob hashes through the connector.
+- 78: User confirms local/remote feature/account-security branch created from that baseline; independently verified remotely.
+- 79: User confirms annotated baseline-20261031 tag pushed. Assistant independently verified tag object 56b9a85de2ed07bfaaa00b41d3487bfc1dceed39 points to baseline commit 6d95b0e43747c8317144a47b65db5cc63f36e88b. User reports nothing to commit, working tree clean.
 
-Installer backs up every overwritten payload file first, then installs tool/docs/this state. Existing Core/API/WPF source, csproj/UserSecretsId, DesktopClient network fixes, Core test fixes, SQL, settings and secrets are preserved. .gitignore is changed only by the explicit --prepare run; backed up first. No existing business or entitlement state is changed.
+## Accepted administrator MFA through step 87
 
-71 pending: extract NCS_Connect_Git_Preflight_20261031.zip and call Install.cmd with the actual project root. Expect SOURCE CONTROL PREP COMPLETE.
-72 pending: git init -b main, run SourceCheck --self-test, then SourceCheck --prepare . in the same project using CMD. Expect zero self-test failures and PREFLIGHT=PASS, FINDINGS=0, STAGED/COMMITTED/PUSHED=False. If blocked, read the file/rule findings without exposing credential values; do not auto-clear the index or force-add ignored files.
+- 80–81: User confirms checkout 4503b0f, Windows solution build successful, Security 30/0 and Core 26/0.
+- 82–83: User confirms local API running, A TOTP setup/verification and Administration opens. This is operator-reported Windows and hosted Auth evidence.
+- 84–85: User confirms SQL006 applied with admin-mfa-v1/mfa_gate_ready=true. After a fresh password login, the MFA prompt is required; closing it without a code does not open Administration; valid TOTP permits reading A/B. These are readiness/UI results; the separate direct API/RPC acceptance was subsequently confirmed at step 87.
 
-The new tool is build/tested on .NET/Git on Linux; Windows tool and CMD installer acceptance await 71–72. No old Windows suite was rerun or counted as new proof for this slice. Exact source-prep results are in validation/source-prep-20261031.
+SQL006 requires trusted platform role plus verified JWT AAL2 for every privileged subscription/key/order RPC, including lookup/replay. Role discovery remains available at AAL1. Customer ownership isolation and restricted service RPCs stay in place; the API maps ADMIN_MFA_REQUIRED to 403. Account recovery/verified-factor removal remain unimplemented.
+
+Historical local MFA implementation evidence remains in validation/account-security-20261031: C# 30/0, SQL 26/0, actual ASP.NET/JWT/TLS fixture 49/0 and its recorded regressions. Subsequent Windows/operator evidence is listed above, not inferred from Linux tests.
+
+## Accepted direct MFA API checks — steps 86–87
+
+New --live-mfa mode in tools/Ncs.Connect.Checks creates fresh A/B sessions, confirms the existing role assignments and a verified A TOTP, checks six password-only read denials (API and direct Supabase RPC), then asks for exactly one current code. The same resources must read successfully at AAL2; the old password token, customer B and anonymous access remain denied. All 22 probes and controls must complete. No business writes or Meta calls. Only the two tool-created sessions are signed out with scope=local. Reports omit credentials, OTPs, identities and response bodies; live reports are Git-ignored. --show-password is retained as the user's explicit console preference.
+
+Local checker evidence: self-tests 43/0, original isolation checker self-tests 14/0, CLI redirected-input/invalid-option checks pass. Console compilation on Linux succeeds. The user subsequently confirmed steps 86–87 passed: Windows scoped build/self-tests 43/0 and live 22/0 with COMPLETE=True / MFA API CHECK PASSED. This is operator-reported acceptance, not an assistant rerun. The raw live report remains local and Git-ignored; no credentials, OTPs or tokens are added to this record.
+
+86 accepted: user confirms the new checker downloaded, built on Windows and self-tests 43/0 passed.
+87 accepted: user confirms live MFA read checks 22/0 passed. Password-only A was denied at API and direct RPC; AAL2 A read the same resources; the old password token, B and anonymous access stayed denied. These checks did not grant periods, create keys/orders, record payments or call Meta.
+See docs/MFA_API_CHECK_20261101.vi.md for the recorded procedure and docs/MFA_ACCEPTANCE_20261101.vi.md for the milestone and source-control closure.
+
+## Current slice — integrate the accepted MFA work
+
+The accepted implementation is on feature/account-security; main is still the earlier baseline until the operator merges the pull request. The final commit in this slice updates acceptance documentation only.
+88 pending: review the prepared pull request from feature/account-security into main and merge it using a merge commit. Expect Merged.
+89 pending: use CMD to switch to main, fast-forward from origin/main and compare local HEAD with the remote main SHA. Expect matching SHAs and a clean working tree. Wait for confirmation before starting the next account-lifecycle/recovery slice. Git integration does not apply another migration or deploy a server.
 
 ## Architecture preserved
 
@@ -52,7 +76,7 @@ User has NO Facebook account with access to the current Meta App; asking an owne
 
 ## Remaining commercial work
 
-After 71–72: repository access/authentication and author identity, reviewed file staging, initial commit/push, verify actual remote source; do not assume Supabase/GitHub linking backs up source. Then prioritize admin MFA/account lifecycle and actual API authorization checks, operating backup/restore and encryption-key recovery, deployment/public HTTPS on Ubuntu, monitoring/retention/support, approved plan/price and payment reconciliation policies, refunds/invoices/gateway if selected, signing/update/rollback and capacity benchmark. CRM/media/automation/translation/AI and further platforms remain unfinished. Source versioning is not a database/secrets backup. No commercial-ready claim.
+Source control is accepted through 79 and administrator MFA/UI/SQL006/direct API read checks through 87. Next integrate the accepted feature into main at 88–89, then design account lifecycle/recovery. Remaining work includes operating backup/restore and encryption-key recovery, deployment/public HTTPS on Ubuntu, monitoring/retention/support, approved plan/price and payment reconciliation policies, refunds/invoices/gateway if selected, signing/update/rollback and capacity benchmark. CRM/media/automation/translation/AI and further platforms remain unfinished. Source versioning is not a database/secrets backup. No commercial-ready claim.
 
 ## Recovery
 
