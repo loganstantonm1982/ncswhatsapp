@@ -1,6 +1,6 @@
 # Đăng ký tài khoản NCS Connect — 2/11/2026
 
-Trên nhánh `feature/account-registration`, đã bổ sung **Create account** vào màn hình đăng nhập WPF, có tiếng Anh và tiếng Trung giản thể. Mã nguồn chưa nhập vào main và chưa được nghiệm thu giao diện Windows hoặc đăng ký thật trên Supabase.
+Trên nhánh `feature/account-registration`, đã bổ sung **Create account** vào màn hình đăng nhập WPF, có tiếng Anh và tiếng Trung giản thể. Mã nguồn chưa nhập vào main. Người vận hành xác nhận Windows build và các bộ kiểm tra đạt tại 122; giao diện đăng ký và đăng ký thật trên Supabase vẫn chờ nghiệm thu.
 
 ## Luồng đã triển khai
 
@@ -23,7 +23,8 @@ Không thêm migration, API route, dependency NuGet hoặc thao tác tài khoả
 | MFA | 30 passed; 0 failed |
 | Core | 26 passed; 0 failed |
 | C#14 syntax / XML XAML / kiểm tra tài nguyên bản dịch có phạm vi | Đạt; không thay cho biên dịch WPF |
-| Windows build/UI và Supabase signup thật | Chưa thực hiện |
+| Windows build / bốn bộ kiểm tra | Người vận hành xác nhận bước 122 đạt; mục tiêu 50/0, 56/0, 30/0, 26/0 |
+| Windows signup UI / Supabase signup thật | Chưa nghiệm thu |
 
 SDK kiểm tra: .NET 10.0.403 trên Linux. Khi chạy console tại Linux, dùng override EnableWindowsTargeting=false; không dùng override này cho Windows. Báo cáo: `validation/customer-registration-20261102/`.
 
@@ -61,3 +62,29 @@ Người vận hành xác nhận Resend verified `auth.neasrforname.site`, From 
 - [Resend HTTP implementation](https://github.com/supabase/auth/blob/master/internal/api/resend.go)
 
 Các hợp đồng HTTP đã đối chiếu mã nguồn upstream ngày 2/11/2026; khả năng tương thích phiên bản Auth đang hosted vẫn cần lượt nghiệm thu thật. Luồng HTTP dùng type signup có phạm vi hẹp; không tự đổi sang type email chung cho cả mã đăng ký và mã đăng nhập/khôi phục.
+
+## Kết quả 122–123 và hai bước tiếp theo
+
+Người vận hành báo **122 123 ok** ngày 2/11/2026: Windows build/bốn bộ kiểm tra đạt và ba tùy chọn đăng ký đều ON. Đây là xác nhận người vận hành; chưa có log đầy đủ trong lượt này. Không cần chạy lại các bộ kiểm tra chỉ vì cập nhật hồ sơ này.
+
+### Bước 124 — mở API và ứng dụng
+
+Nếu API đã hiện Now listening on: https://localhost:5081 thì giữ cửa sổ đó. Nếu chưa chạy, mở CMD và dùng một dòng:
+
+```cmd
+cd /d "C:\Users\vdnyt\Downloads\NCS_Connect" && set "ASPNETCORE_ENVIRONMENT=Development" && set "DOTNET_ENVIRONMENT=Development" && dotnet run --project "src\Ncs.Connect.Api\Ncs.Connect.Api.csproj" -c Release --no-build --no-launch-profile -- --urls "https://localhost:5081"
+```
+
+Giữ API chạy. Trong một cửa sổ CMD khác, mở ứng dụng:
+
+```cmd
+cd /d "C:\Users\vdnyt\Downloads\NCS_Connect" && dotnet run --project "src\Ncs.Connect.Desktop\Ncs.Connect.Desktop.csproj" -c Release --no-build
+```
+
+Điều kiện đạt: API lắng nghe đúng 5081; màn hình đăng nhập hiện Create account; Server URL là https://localhost:5081. Không cần nhập tài khoản A/B/C.
+
+### Bước 125 — tạo D và nhận mã, giữ trạng thái chưa xác minh
+
+Chọn một email mới do người vận hành kiểm soát, chưa có trong Supabase, khác A/B/C; gọi là D. Nhấn Create account, điền email, mật khẩu riêng và Confirm password; nhấn Create account once đúng một lần. Kiểm tra thư đến (gồm Spam/Junk): thư mới nhất có tiêu đề NCS Connect - Email verification code, From noreply@auth.neasrforname.site và mã 6–10 chữ số.
+
+Điều kiện đạt: không báo lỗi; nhận được thư đăng ký của D; cửa sổ cho nhập mã. Giữ chính cửa sổ đăng ký đang mở, chưa nhập mã/chưa Verify. Đây là tiền điều kiện để kiểm tra đăng nhập bị chặn khi chưa xác minh ở lượt sau, rồi tiếp tục xác minh trên cùng luồng mà không tạo lại tài khoản. Chỉ báo kết quả và email D nếu cần đối chiếu; không gửi mật khẩu, OTP hay token. Nếu báo lỗi hoặc thư chưa tới, ghi nhận đúng kết quả và dừng trước xác minh.

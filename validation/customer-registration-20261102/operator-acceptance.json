@@ -1,0 +1,27 @@
+{
+  "as_of": "2026-11-02",
+  "source": "Operator message: 122 123 ok",
+  "implemented_commit": "9f5773c829515937b33734afec4c1e1808768eaf",
+  "branch": "feature/account-registration",
+  "windows_build": "operator-confirmed passed",
+  "suites_acceptance_targets": {
+    "registration": 50,
+    "recovery": 56,
+    "mfa": 30,
+    "core": 26,
+    "failed_each": 0
+  },
+  "full_console_output_received": false,
+  "settings": {
+    "allow_signup": "operator-confirmed ON",
+    "email_provider": "operator-confirmed ON",
+    "confirm_email": "operator-confirmed ON"
+  },
+  "windows_signup_ui": "pending",
+  "hosted_signup": "pending",
+  "next_steps": [
+    124,
+    125
+  ],
+  "no_hosted_writes_by_assistant": true
+}
