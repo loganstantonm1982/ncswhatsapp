@@ -16,7 +16,7 @@ The existing Meta App cannot currently be administered by the user and Graph che
 
 ## Current feature branch
 
-Customer signup is implemented on `feature/account-registration`, based on accepted main `7c1372d`, and awaits Windows/hosted acceptance. The sign-in dialog offers Create account, email-code verification and return to normal sign-in; signup grants no subscription or administrator role. Local synthetic checks: registration 50/0, recovery 56/0, MFA 30/0 and Core 26/0. See [customer registration](docs/CUSTOMER_REGISTRATION_20261102.vi.md).
+Customer signup is implemented on `feature/account-registration`, based on accepted main `7c1372d`. The operator accepted the Windows build and guided hosted signup checks through step 129; integration into main is pending. The sign-in dialog offers Create account, email-code verification and return to normal sign-in; signup grants no subscription or administrator role. Local synthetic checks: registration 50/0, recovery 56/0, MFA 30/0 and Core 26/0, also accepted on Windows at step 122. Hosted D checks cover pre-confirmation login rejection, signup verification, normal sign-in, no automatic entitlement/admin access, nine A/D read-isolation controls and duplicate-signup password preservation. See [the acceptance milestone](docs/CUSTOMER_REGISTRATION_ACCEPTANCE_20261102.vi.md) and [the operator guide](docs/CUSTOMER_REGISTRATION_20261102.vi.md).
 
 ## Local development on Windows
 
@@ -42,4 +42,4 @@ Console projects under `tests/` are executable test harnesses, run with `dotnet 
 
 ## Remaining commercial work
 
-Hosted signup acceptance, lost-authenticator recovery, verified-factor removal, email capacity/abuse handling, deployment and public HTTPS, tested backup/restore including encryption-key recovery, monitoring and incident/support procedures, approved pricing and reconciliation rules, signing/update/rollback, capacity tests and a permitted Meta onboarding/send/receive path remain. Registration Windows UI and hosted confirmation still need acceptance. Media, templates/campaigns, full CRM, automation, translation and AI are not implemented. No application has been deployed to the user's Ubuntu server in this workflow.
+Main integration of the accepted signup slice, broader signup fault/abuse acceptance, lost-authenticator recovery, verified-factor removal, email capacity/abuse handling, deployment and public HTTPS, tested backup/restore including encryption-key recovery, monitoring and incident/support procedures, approved pricing and reconciliation rules, signing/update/rollback, capacity tests and a permitted Meta onboarding/send/receive path remain. The guided registration flows through step 129 are accepted; this does not certify all fault, capacity, localization or session scenarios. Media, templates/campaigns, full CRM, automation, translation and AI are not implemented. No application has been deployed to the user's Ubuntu server in this workflow.

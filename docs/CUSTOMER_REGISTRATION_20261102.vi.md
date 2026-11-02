@@ -1,6 +1,6 @@
 # Đăng ký tài khoản NCS Connect — 2/11/2026
 
-Trên nhánh `feature/account-registration`, đã bổ sung **Create account** vào màn hình đăng nhập WPF, có tiếng Anh và tiếng Trung giản thể. Mã nguồn chưa nhập vào main. Người vận hành xác nhận Windows build và các bộ kiểm tra đạt tại 122; luồng cơ bản đăng ký/xác minh/đăng nhập và trạng thái khách hàng mới đã được người vận hành xác nhận tới bước 127. Kiểm tra phân quyền API/RLS cho D và đăng ký trùng vẫn chờ nghiệm thu.
+Trên nhánh `feature/account-registration`, đã bổ sung **Create account** vào màn hình đăng nhập WPF, có tiếng Anh và tiếng Trung giản thể. Mã nguồn chưa nhập vào main. Người vận hành xác nhận Windows build và các bộ kiểm tra đạt tại 122; luồng cơ bản đăng ký/xác minh/đăng nhập và trạng thái khách hàng mới đã được người vận hành xác nhận tới bước 127. Kiểm tra phân quyền API/RLS cho D và đăng ký trùng đã được người vận hành xác nhận ở 128–129; hợp nhất vào main còn chờ.
 
 ## Luồng đã triển khai
 
@@ -25,7 +25,7 @@ Không thêm migration, API route, dependency NuGet hoặc thao tác tài khoả
 | C#14 syntax / XML XAML / kiểm tra tài nguyên bản dịch có phạm vi | Đạt; không thay cho biên dịch WPF |
 | Windows build / bốn bộ kiểm tra | Người vận hành xác nhận bước 122 đạt; mục tiêu 50/0, 56/0, 30/0, 26/0 |
 | Windows signup UI / Supabase signup cơ bản | Người vận hành xác nhận 124–127 đạt: nhận mã, chặn đăng nhập trước xác minh, xác minh và đăng nhập sau đó; D trống, Not activated, không Administration |
-| API/RLS với D / đăng ký trùng email | Chưa nghiệm thu |
+| API/RLS với D / đăng ký trùng email | Người vận hành xác nhận 128–129 đạt: 9/0 COMPLETE=True, mật khẩu thử bị từ chối, mật khẩu gốc còn dùng được, D vẫn Not activated |
 
 SDK kiểm tra: .NET 10.0.403 trên Linux. Khi chạy console tại Linux, dùng override EnableWindowsTargeting=false; không dùng override này cho Windows. Báo cáo: `validation/customer-registration-20261102/`.
 
@@ -133,3 +133,17 @@ Trong WPF đang đăng nhập D, Sign out. Mở Create account, nhập lại ema
 Thử Sign in bằng email D + mật khẩu thử: yêu cầu thất bại. Sau đó dùng email D + mật khẩu gốc ở 125/127: yêu cầu vào được giao diện chính. Mở Subscription: vẫn Not activated. Nếu mật khẩu thử đăng nhập được hoặc mật khẩu gốc không còn dùng được, dừng và báo nguyên thông báo, không dùng Forgot password để làm mất dấu kết quả.
 
 Supabase có thể trả về phản hồi đăng ký chung hoặc từ chối đăng ký trùng tùy cấu hình; tiêu chí của bước này là danh tính/mật khẩu gốc không bị ghi đè và không cấp thời hạn, không phải bắt buộc nhận thư mới. Đã đối chiếu signup.go upstream ngày 2/11: đường xử lý tài khoản email đã xác nhận dừng ở UserExistsError trước nhánh tạo/cập nhật; hành vi phiên bản hosted vẫn cần kết quả người vận hành. Không coi kết quả chờ này là đạt.
+
+## Kết quả 128–129 và chuyển sang tích hợp
+
+Người vận hành báo **128 129 ok** ngày 2/11/2026, xác nhận các điều kiện của hai bước trên. Hồ sơ nghiệm thu tổng hợp: [CUSTOMER_REGISTRATION_ACCEPTANCE_20261102.vi.md](CUSTOMER_REGISTRATION_ACCEPTANCE_20261102.vi.md). Không nhận được console/JSON đầy đủ hoặc thông tin đăng nhập D trong lượt này. Những mô tả 'chưa đạt/chờ' trong từng hướng dẫn cũ là tiền điều kiện của thời điểm đó; kết quả được xác nhận ở cuối mục này.
+
+130: mở PR đăng ký đã chuẩn bị, base main / compare feature/account-registration, kiểm tra không có xung đột hoặc required check thất bại, dùng Create a merge commit / Merge pull request rồi Confirm merge; chỉ coi đạt khi GitHub hiện Merged. Giữ nhánh feature tới khi đồng bộ main xong.
+
+131: đóng ứng dụng WPF và dừng API bằng Ctrl+C nếu đang chạy. Mở CMD, chạy một dòng:
+
+```cmd
+cd /d "C:\Users\vdnyt\Downloads\NCS_Connect" && git switch main && git pull --ff-only origin main && git merge-base --is-ancestor 9f5773c829515937b33734afec4c1e1808768eaf HEAD && git merge-base --is-ancestor 7c1372d5d47a6ae73fa96cb61f68d04fd357d6d1 HEAD && git status --short --branch && git rev-parse HEAD && git ls-remote origin refs/heads/main
+```
+
+Điều kiện đạt: hai lệnh ancestry kết thúc thành công để dòng lệnh tiếp tục tới status/hash; status chỉ có dòng nhánh main/up-to-date, không có file sửa/thêm/xóa; hai SHA local/remote trùng nhau. Nếu có thay đổi cục bộ làm Git dừng, giữ thay đổi và báo output, không reset/xóa. Chỉ tích hợp mã và hồ sơ, không đổi runtime sau các kiểm tra đã đạt, nên không yêu cầu chạy lại toàn bộ bộ kiểm tra ở bước này. Sau khi 130–131 được xác nhận mới ghi nhận main tích hợp xong; quy trình thương mại vẫn tiếp tục.

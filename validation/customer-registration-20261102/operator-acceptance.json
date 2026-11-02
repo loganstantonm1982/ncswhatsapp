@@ -1,6 +1,6 @@
 {
   "as_of": "2026-11-02",
-  "source": "Operator confirmations: 122 123 ok; 124 125 Ok; 126 127 ok",
+  "source": "Operator confirmations: 122 123 ok; 124 125 Ok; 126 127 ok; 128 129 ok",
   "implemented_commit": "9f5773c829515937b33734afec4c1e1808768eaf",
   "branch": "feature/account-registration",
   "windows_build": "operator-confirmed passed",
@@ -25,13 +25,14 @@
     "unconfirmed_password_login": "operator-confirmed rejected",
     "normal_password_login": "operator-confirmed passed with same original password",
     "entitlement_and_admin_baseline": "operator-confirmed empty connections, Not activated, no Administration",
-    "api_rls_isolation_for_D": "pending",
-    "duplicate_confirmed_email_password_preservation": "pending"
+    "api_rls_isolation_for_D": "operator-confirmed 9 passed, 0 failed, COMPLETE=True; D supplied at tool's B prompt",
+    "duplicate_confirmed_email_password_preservation": "operator-confirmed proposed password rejected, original password succeeds, Subscription remains Not activated"
   },
   "next_steps": [
-    128,
-    129
+    130,
+    131
   ],
   "no_hosted_writes_by_assistant": true,
-  "accepted_through": 127
+  "accepted_through": 129,
+  "guided_slice_status": "accepted on feature branch; main integration pending"
 }
