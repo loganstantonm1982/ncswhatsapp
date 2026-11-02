@@ -6,7 +6,7 @@ Main đã nghiệm thu: `7c1372d5d47a6ae73fa96cb61f68d04fd357d6d1`. PR #2 đã M
 
 Xác định tên miền gửi email hiện có để tiếp tục làm đăng ký tài khoản cho khách hàng. Đăng nhập, khôi phục mật khẩu và MFA đã có các bằng chứng riêng; giao diện khách tự đăng ký còn cần triển khai.
 
-Sender thử `onboarding@resend.dev` chỉ gửi đến email gắn với tài khoản Resend. Để gửi đến địa chỉ khách khác, cần xác minh tên miền do người vận hành sở hữu và dùng From cùng tên miền đó. Kiểm tra tên miền hiện tại trước; tên miền/DNS chưa được người vận hành cung cấp. Gmail/Yahoo không phải tên miền riêng của NCS.
+Sender thử `onboarding@resend.dev` chỉ gửi đến email gắn với tài khoản Resend. Để gửi đến địa chỉ khách khác, cần xác minh tên miền do người vận hành sở hữu và dùng From cùng tên miền đó. Ngày 2/11, người vận hành đã cung cấp neasrforname.site, Namecheap, Namecheap BasicDNS; phần thiết lập được tiếp tục tại [hướng dẫn tên miền gửi](SENDING_DOMAIN_SETUP_20261102.vi.md). Gmail/Yahoo không phải tên miền riêng của NCS.
 
 ## Bước 110 — lấy nhánh chuẩn bị
 
@@ -32,7 +32,7 @@ Kết quả cần báo:
 
 ## Kết quả đã nhận và hai bước tiếp theo
 
-110 được người vận hành xác nhận đạt. 111: danh sách Domains trong Resend trống; tên miền sở hữu ở nơi khác và quyền sửa DNS chưa được xác nhận.
+110 được người vận hành xác nhận đạt. 111: danh sách Domains trong Resend trống trước khi thêm tên miền. Ngày 2/11, 112 được xác nhận đã lưu mẫu; 113 xác nhận tên miền neasrforname.site tại Namecheap, dùng Namecheap BasicDNS. Các bước 112–113 dưới đây được giữ làm lịch sử hướng dẫn; bước tiếp theo là 114–115.
 
 ### Bước 112 — lưu mẫu xác minh đăng ký
 

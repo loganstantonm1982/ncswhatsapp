@@ -1,6 +1,6 @@
 # NCS Connect — PROJECT_STATE
 
-Updated 1 November 2026. Active project: NCS Connect, C#14/.NET10 WPF WhatsApp service, continuing the original 0.1.0 development foundation. NCS C# Learning Studio is paused and separate. This is not a commercial launch acceptance.
+Updated 2 November 2026. Active project: NCS Connect, C#14/.NET10 WPF WhatsApp service, continuing the original 0.1.0 development foundation. NCS C# Learning Studio is paused and separate. This is not a commercial launch acceptance.
 
 ## Workflow
 
@@ -84,12 +84,16 @@ The operator confirms PR #2 merged and the Windows main checkout synchronized wi
 
 ## Current slice — customer registration and email readiness
 
-Preparation branch: feature/account-registration, based on accepted main 7c1372d. Password recovery is accepted; customer self-registration is still not implemented. Before hosted signup acceptance with a new customer address, establish the actual sending-domain status. The development sender onboarding@resend.dev only sends to the Resend account email; Resend requires a verified owned domain and a matching From address for other recipients. The domain name, DNS provider and DNS access have not been supplied and must not be invented.
+Preparation branch: feature/account-registration, based on accepted main 7c1372d. Password recovery is accepted; customer self-registration is still not implemented. Before hosted signup acceptance with a new customer address, establish the actual sending-domain status. The development sender onboarding@resend.dev only sends to the Resend account email; Resend requires a verified owned domain and a matching From address for other recipients. The operator supplied the owned root domain neasrforname.site, registrar Namecheap and nameserver service Namecheap BasicDNS at step 113. Actual DNS records and the editable panel have not yet been inspected. Planned sending subdomain: auth.neasrforname.site; planned From: noreply@auth.neasrforname.site, only after sending verification. These are planned values, not accepted live SMTP configuration.
 
 110 accepted: the operator confirms the preparation branch checkout passed (implementation-free preparation commit 6ad524a).
-111 inventory received: the operator reports that Resend Domains is empty. Ownership of a domain outside Resend, its DNS provider and DNS access are still unknown; do not infer that the operator has no domain or ask them to buy one before establishing this fact. No domain or SMTP configuration change is accepted.
-112 pending: save the Confirm sign up email template with subject NCS Connect - Email verification code and the reviewed {{ .Token }} HTML in docs/email-templates/confirm-signup.html. This prepares an email template; signup UI/hosted signup acceptance remain pending.
-113 pending: establish whether the operator already owns a domain and can edit its DNS; accept an explicit no-domain answer. DNS/provider-specific instructions depend on that result. No domain purchase or DNS mutation is part of these steps.
+111 inventory received: the operator reported an empty Resend Domains list before domain setup. No DNS/SMTP change was accepted at that point.
+112 accepted on 2 November: operator confirms the Confirm sign up token template was saved. This is template readiness, not hosted signup acceptance.
+113 accepted on 2 November: operator supplied neasrforname.site / Namecheap / Namecheap BasicDNS. Do not ask again whether a domain exists, change its spelling or request registrar credentials.
+114 pending: add auth.neasrforname.site to Resend, retain default region/Return-Path for this guided setup and open its generated Records table. Sending-domain verification is not yet accepted.
+115 pending: open Namecheap Domain List -> Manage neasrforname.site -> Advanced DNS; collect the Resend record table and existing Host Records/Mail Settings. Preserve current DNS/Mail Settings until exact record mapping is established. DNS mutation and SMTP From changes are not part of this pair of steps.
+
+Use the exact record types/names/values supplied by the current Resend dashboard; new domains can use CNAME-based sending records rather than the older TXT/MX combination. Never invent a DKIM key or hardcode a regional mail host. See docs/SENDING_DOMAIN_SETUP_20261102.vi.md.
 
 See docs/REGISTRATION_READINESS_20261101.vi.md. The preparation commit updates status and documentation only; do not repeat already accepted code tests.
 
