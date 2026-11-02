@@ -1,6 +1,6 @@
 # NCS Connect — PROJECT_STATE
 
-Updated 1 November 2026. Active project: NCS Connect, C#14/.NET10 WPF WhatsApp service, continuing the original 0.1.0 development foundation. NCS C# Learning Studio is paused and separate. This is not a commercial launch acceptance.
+Updated 2 November 2026. Active project: NCS Connect, C#14/.NET10 WPF WhatsApp service, continuing the original 0.1.0 development foundation. NCS C# Learning Studio is paused and separate. This is not a commercial launch acceptance.
 
 ## Workflow
 
@@ -78,11 +78,41 @@ Local synthetic evidence is recorded under validation/account-recovery-20261101.
 
 C's current password is the one chosen privately at step 106. Its authenticator remains configured; do not recreate either account or factor or request its setup key. Reports contain no password, OTP, recovery URL, setup key or token. See docs/ACCOUNT_RECOVERY_ACCEPTANCE_20261101.vi.md.
 
-## Current slice — integrate accepted password recovery
+## Accepted password-recovery integration — steps 108–109
 
-Only acceptance documentation is added after implementation 60b33ed. No runtime behavior changes and no repeat code tests are required for this documentation commit.
-108 pending: review the feature/account-recovery pull request into main and merge it using a merge commit. Expect Merged.
-109 pending: switch the Windows checkout to main, fast-forward from origin/main, compare local/remote main hashes and confirm a clean working tree. Wait for confirmation before the next account-lifecycle slice. These steps do not apply a migration or deploy a server.
+The operator confirms PR #2 merged and the Windows main checkout synchronized with matching local/remote hashes and a clean working tree. The connector independently verified merged PR #2 and main commit 7c1372d5d47a6ae73fa96cb61f68d04fd357d6d1. Implementation 60b33ed and acceptance documentation 9d2e21a are included. No new migration or deployment was performed in these integration steps.
+
+## Current slice — customer registration and email readiness
+
+Working branch: feature/account-registration, based on accepted main 7c1372d. Password recovery is accepted. Customer self-registration is now implemented on this feature branch; The operator later accepted Windows build and the guided hosted signup slice through 129; main integration remains pending. Before hosted signup acceptance with a new customer address, establish the actual sending-domain status. The development sender onboarding@resend.dev only sends to the Resend account email; Resend requires a verified owned domain and a matching From address for other recipients. The operator supplied the owned root domain neasrforname.site, registrar Namecheap and nameserver service Namecheap BasicDNS at step 113. Sending DNS for auth.neasrforname.site is verified through step 117. Supabase From noreply@auth.neasrforname.site and delivery to B/Yahoo are operator-accepted through 119. The existing Namecheap root MX remains protected. This is scoped email-delivery acceptance, not completed signup or overall commercial readiness.
+
+110 accepted: the operator confirms the preparation branch checkout passed (implementation-free preparation commit 6ad524a).
+111 inventory received: the operator reported an empty Resend Domains list before domain setup. No DNS/SMTP change was accepted at that point.
+112 accepted on 2 November: operator confirms the Confirm sign up token template was saved. This is template readiness, not hosted signup acceptance.
+113 accepted on 2 November: operator supplied neasrforname.site / Namecheap / Namecheap BasicDNS. Do not ask again whether a domain exists, change its spelling or request registrar credentials.
+114–115 accepted from operator screenshots on 2 November: Resend has auth.neasrforname.site and generated one TXT DKIM row plus two sending CNAME rows, Host rsend.auth and send.auth. Sending is enabled; Receiving is disabled. The full DKIM Host/key and CNAME targets are visually abbreviated, so copy full values from Resend rather than reconstructing them.
+Namecheap Advanced DNS is accessible. Existing Host Records shown: www CNAME -> parkingpage.namecheap.com and @ URL Redirect -> http://www.neasrforname.site/. Mail Settings is already Custom MX, with @ -> mail.unlimitmail.com, priority 10. Preserve these rows and Mail Settings; Resend's current setup does not require another MX.
+116–117 accepted on 2 November: operator confirms the three records were saved; the attached Resend screenshot independently shows all three Verified. TXT Host is resend._domainkey.auth (key remains abbreviated); CNAME rsend.auth -> rsend-apne1.forge.rmta.net and send.auth -> send.forge.rmta.net. Sending is enabled. Root MX preservation is part of the operator's accepted step 116; the Resend screenshot itself proves the three sending records only.
+118–119 accepted: operator confirms the saved Supabase sender noreply@auth.neasrforname.site / NCS Connect, delivery of the recovery-code message to B/Yahoo and matching Delivered status in Resend. These are operator confirmations, not assistant-run mail tests. B's password remains unchanged. Retain the working SMTP host/port/user/password and do not request, print or rotate the existing API key.
+120–121 accepted on 2 November: the operator confirms TXT _dmarc.auth -> v=DMARC1; p=none; resolves and a NEW recovery email to C/Gmail passes SPF, DKIM and DMARC with the custom sending domain. C's password and MFA remain unchanged. This is operator evidence, not an assistant-run mail test. The initial DMARC policy is permissive and has no aggregate-report endpoint.
+
+Registration implementation on this branch: Sign-in now opens Create account; a separate Core client checks Auth settings (email enabled, signup enabled, email confirmation required), submits email/password once, supports manual signup-code resend with a minimum 60-second cooldown and longer Retry-After, and verifies 6–10 ASCII digits. Verification uses the signup-specific OTP type so recovery/magic-link codes cannot authorize this step. The temporary response is checked against Auth /user, then local-scope sign-out is attempted and the UI returns to normal password sign-in. No temporary session is passed to the inbox, persisted or exposed. No subscription, trial or platform role is granted. Unknown mutation outcomes are not automatically replayed; close cancels and clears dialog state. EN / Simplified Chinese resources are included.
+
+Local validation on .NET 10.0.403 / Linux: registration 50/0; recovery 56/0; MFA 30/0; Core 26/0. C#14 syntax, XAML XML and scoped localization checks pass; this does not compile/run WPF. See validation/customer-registration-20261102 and docs/CUSTOMER_REGISTRATION_20261102.vi.md. No hosted signup, outbound email or account change was performed by these fixtures. No SQL migration, API route, new NuGet dependency or deployment was added. SourceCheck preflight passed with zero findings before pushing.
+
+122–123 accepted on 2 November: the operator reports the Windows pull/build and four suites completed successfully (acceptance targets registration 50/0, recovery 56/0, MFA 30/0, Core 26/0), and confirms Allow new users to sign up, Enable Email provider and Confirm Email are ON after saving/reloading. This is operator confirmation, not an assistant-run Windows/hosted test; full console output was not supplied in this reply. WPF build is accepted; subsequent guided signup UI/hosted results are recorded through 129 below. Registration has not been merged into main.
+
+124–125 accepted on 2 November: the operator reports API/Desktop startup and the first hosted signup request for a new controlled D succeeded, D received the signup-code email, and the original signup dialog remains open before verification. D's actual email/ID/password/code were not provided or requested. No hosted Auth action was performed by the assistant.
+
+126–127 accepted on 2 November: the operator reports D's normal password sign-in was rejected before confirmation, the signup code verified in the retained original dialog, and the same D email/password signed in afterwards. D's UI shows no WhatsApp connections, Subscription = Not activated and no Administration button. This is operator confirmation of the stated criteria; no screenshot/full log or D identity/credentials were supplied. No hosted Auth write was made by the assistant. A/B/C remain unchanged.
+
+128–129 accepted on 2 November: the operator reports all nine read-isolation controls passed with A as owner and self-registered D in the tool's second-user/B input, COMPLETE=True. A duplicate signup using confirmed D's email and a different private password did not replace D's password: the proposed password failed, the original password signed in and Subscription remained Not activated. These are operator confirmations of the instructed criteria; full live JSON/console output and D identity/credentials were not provided. The guided signup slice through 129 is accepted on the feature branch. See docs/CUSTOMER_REGISTRATION_ACCEPTANCE_20261102.vi.md.
+
+130–131 pending: merge the prepared customer-registration PR into main using GitHub's normal merge flow, then synchronize the Windows main checkout and confirm it contains registration implementation 9f5773c plus accepted main 7c1372d, with a clean working tree and matching local/remote main hashes. No new runtime changes occurred after the Windows/hosted acceptance, only documentation/evidence. No new migration or repeated test run is required for the merge-only step. Integration into main is not yet accepted.
+
+Use the exact record types/names/values supplied by the current Resend dashboard; new domains can use CNAME-based sending records rather than the older TXT/MX combination. Never invent a DKIM key or hardcode a regional mail host. See docs/SENDING_DOMAIN_SETUP_20261102.vi.md.
+
+See docs/REGISTRATION_READINESS_20261101.vi.md for preparation history and docs/CUSTOMER_REGISTRATION_20261102.vi.md for the implementation and next acceptance steps. New registration code justifies the current scoped regression run.
 
 ## Architecture preserved
 
@@ -101,7 +131,7 @@ User has NO Facebook account with access to the current Meta App; asking an owne
 
 ## Remaining commercial work
 
-Source control/MFA integration is accepted through 89 and the password-reset Windows/hosted scenarios on C through 107. Integrate this accepted feature into main at 108–109, then continue account lifecycle and production recovery/email readiness. Lost-authenticator recovery, self-registration and verified-factor removal remain pending. Remaining work includes operating backup/restore and encryption-key recovery, deployment/public HTTPS on Ubuntu, monitoring/retention/support, approved plan/price and payment reconciliation policies, refunds/invoices/gateway if selected, signing/update/rollback and capacity benchmark. CRM/media/automation/translation/AI and further platforms remain unfinished. Source versioning is not a database/secrets backup. No commercial-ready claim.
+Source control/MFA integration is accepted through 89 and the password-reset Windows/hosted scenarios on C through 107. Integration into main is accepted through 109. The guided self-registration slice is accepted through 129 on feature/account-registration; main integration is pending. Lost-authenticator recovery, verified-factor removal and production recovery/email operations remain pending. Remaining work includes operating backup/restore and encryption-key recovery, deployment/public HTTPS on Ubuntu, monitoring/retention/support, approved plan/price and payment reconciliation policies, refunds/invoices/gateway if selected, signing/update/rollback and capacity benchmark. CRM/media/automation/translation/AI and further platforms remain unfinished. Source versioning is not a database/secrets backup. No commercial-ready claim.
 
 ## Recovery
 

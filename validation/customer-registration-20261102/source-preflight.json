@@ -1,0 +1,7 @@
+{
+  "result": "PASS",
+  "findings": 0,
+  "candidate_files": 202,
+  "scope": "Prospective Git files, known secret patterns, runtime paths, encoding and file limits. Not an exhaustive secret audit.",
+  "scope_note": "Before adding this summary; final changed-file scan repeated before commit. Not an exhaustive audit."
+}

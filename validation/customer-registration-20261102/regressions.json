@@ -1,0 +1,35 @@
+[
+  {
+    "suite": "recovery",
+    "exit_code": 0,
+    "totals": [
+      [
+        "56",
+        "0"
+      ]
+    ],
+    "scope": "Linux .NET 10.0.403; synthetic tests; no hosted writes or Windows UI"
+  },
+  {
+    "suite": "mfa",
+    "exit_code": 0,
+    "totals": [
+      [
+        "30",
+        "0"
+      ]
+    ],
+    "scope": "Linux .NET 10.0.403; synthetic tests; no hosted writes or Windows UI"
+  },
+  {
+    "suite": "core",
+    "exit_code": 0,
+    "totals": [
+      [
+        "26",
+        "0"
+      ]
+    ],
+    "scope": "Linux .NET 10.0.403; synthetic tests; no hosted writes or Windows UI"
+  }
+]

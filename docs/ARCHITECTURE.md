@@ -1,4 +1,6 @@
-# Architecture and trust boundaries — 0.1.0
+# Architecture and trust boundaries — development foundation
+
+Account, administration and commercial-layer status updated 1 November 2026 through operator acceptance step 109. The remaining sections retain their scoped implementation description; no production-capacity acceptance is implied.
 
 ## Components
 
@@ -40,9 +42,13 @@ AES-GCM uses a server-side 256-bit key, random nonce and authenticated associate
 
 Keys must be backed up separately from encrypted DB records. Automated key rotation/version management, secret-manager integration and recovery tooling remain future work. Records containing credentials have redacted `ToString`; do not enable HTTP body/header logging, dump configuration or attach real payloads to public issues.
 
-## Commercial layer to add
+## Commercial layer — development acceptance
 
-Before charging, create server-owned customer/admin roles, subscription entitlements, prepaid redemptions and verified payment records. Enforce entitlement in every privileged paid API/RPC and again at dispatch. Never trust WPF expiry checks, client-supplied plan fields or editable Auth user metadata for admin status. Current source has **no paid entitlement enforcement**.
+Server-owned subscriptions, trusted platform-admin roles, prepaid activation keys and manual full-payment orders are implemented with guided Windows/hosted acceptance through steps 68 and 87. API/RPC checks enforce paid entitlements and worker dispatch checks them again; privileged administration additionally requires AAL2. UUID receipt ledgers and Windows DPAPI pending journals support controlled retry without duplicate grants. Never trust WPF expiry checks, client-supplied plan fields or editable Auth user metadata for admin status.
+
+Email-code password recovery with the existing authenticator is accepted through step 107 and integrated into main through 109. Recovery uses a separate in-memory client/session and returns to normal sign-in. Closing clears its private state. Self-registration is implemented on feature/account-registration; the operator accepted the Windows build and guided hosted signup, confirmation, sign-in, A/D read isolation and duplicate-signup password controls through 129. Main integration remains pending. Its isolated client requires email confirmation, verifies a signup-specific code, checks the resulting user through Auth, attempts local-scope sign-out and returns to password sign-in. It never calls entitlement/admin APIs. Unknown signup or verification results are not blindly replayed. Lost-authenticator recovery and verified-factor removal remain pending. Operator email-delivery samples to B/Yahoo and C/Gmail (SPF/DKIM/DMARC PASS) are accepted through 121, without establishing email capacity or overall commercial readiness.
+
+Only labelled TEST-order/payment scenarios have operator acceptance; this is not real-money reconciliation, refund/invoice/gateway acceptance or overall commercial readiness. See PROJECT_STATE.md and docs/REQUIREMENTS.md for scoped evidence.
 
 The current data boundary is owner ID, not a workforce collaboration model. No employee seats, assignment or shared inbox permissions are being added without a request. CRM contacts are a separate future feature from NCS paying-customer management.
 

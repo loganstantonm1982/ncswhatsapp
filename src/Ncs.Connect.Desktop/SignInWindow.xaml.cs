@@ -22,7 +22,7 @@ public partial class SignInWindow : Window
     { if(Languages is not null) Locale.Apply(Languages.SelectedIndex==1?"zh-CN":"en"); }
     private async void SignInClicked(object sender,RoutedEventArgs e)
     {
-        SignInButton.IsEnabled=ForgotPasswordButton.IsEnabled=false; Status.Text=Locale.T("Working");
+        SignInButton.IsEnabled=ForgotPasswordButton.IsEnabled=CreateAccountButton.IsEnabled=false; Status.Text=Locale.T("Working");
         try
         {
             Uri server=InboxClient.ValidateServer(ServerBox.Text);
@@ -36,11 +36,11 @@ public partial class SignInWindow : Window
         }
         catch(OperationCanceledException) when(_stop.IsCancellationRequested){ }
         catch(Exception ex){Status.Text=Locale.Error(ex);}
-        finally{SignInButton.IsEnabled=ForgotPasswordButton.IsEnabled=true;}
+        finally{SignInButton.IsEnabled=ForgotPasswordButton.IsEnabled=CreateAccountButton.IsEnabled=true;}
     }
     private async void ForgotPasswordClicked(object sender, RoutedEventArgs e)
     {
-        SignInButton.IsEnabled=ForgotPasswordButton.IsEnabled=false; Status.Text=Locale.T("Working");
+        SignInButton.IsEnabled=ForgotPasswordButton.IsEnabled=CreateAccountButton.IsEnabled=false; Status.Text=Locale.T("Working");
         try
         {
             Uri server=InboxClient.ValidateServer(ServerBox.Text);
@@ -52,7 +52,22 @@ public partial class SignInWindow : Window
         }
         catch(OperationCanceledException) when(_stop.IsCancellationRequested){}
         catch(Exception error){Status.Text=Locale.Error(error);}
-        finally{SignInButton.IsEnabled=ForgotPasswordButton.IsEnabled=true;}
+        finally{SignInButton.IsEnabled=ForgotPasswordButton.IsEnabled=CreateAccountButton.IsEnabled=true;}
     }
-
+    private async void CreateAccountClicked(object sender, RoutedEventArgs e)
+    {
+        SignInButton.IsEnabled=ForgotPasswordButton.IsEnabled=CreateAccountButton.IsEnabled=false; Status.Text=Locale.T("Working");
+        try
+        {
+            Uri server=InboxClient.ValidateServer(ServerBox.Text);
+            var config=await InboxClient.ConfigurationAsync(Network.Http,server,_stop.Token);
+            var dialog=new RegistrationWindow(new RegistrationClient(Network.Http,config),EmailBox.Text.Trim()){Owner=this};
+            dialog.ShowDialog();
+            EmailBox.Text=dialog.Email; PasswordBox.Clear();
+            Status.Text=dialog.EmailVerified?Locale.T("RegistrationVerified"):"";
+        }
+        catch(OperationCanceledException) when(_stop.IsCancellationRequested){}
+        catch(Exception error){Status.Text=Locale.Error(error);}
+        finally{SignInButton.IsEnabled=ForgotPasswordButton.IsEnabled=CreateAccountButton.IsEnabled=true;}
+    }
 }

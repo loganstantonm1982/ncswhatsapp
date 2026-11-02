@@ -10,9 +10,13 @@ C#14/.NET10 WPF (English/简体中文), ASP.NET Core API and Supabase Auth/Postg
 - Server-authoritative subscriptions, administrative grants and suspension, prepaid activation keys and manual full-payment orders. UUID-based receipts and Windows DPAPI pending journals protect retries from duplicate grants. TEST orders are labelled separately from real transactions.
 - A/B live read isolation and Windows subscription/admin/key/order flows have operator acceptance through step 68. Source control and the accepted baseline are confirmed through step 79.
 - TOTP setup/verification UI and a SQL006 gate for privileged administration. **The operator accepted Windows build, TOTP setup, SQL006 and direct API/RPC MFA read checks through step 87.** The checker passed 43 self-tests on Windows and 22 live controls. Steps 88–89 integrated this into main. See [the MFA acceptance milestone](docs/MFA_ACCEPTANCE_20261101.vi.md).
-- New on `feature/account-recovery`: an email-code password-reset dialog from sign-in, including eight-digit code support, a private recovery session, existing MFA verification and no automatic password-write retries. The operator accepted Windows build/tests and hosted password resets on C, wrong-code rejection, session clearing, MFA cancellation and successful MFA recovery through step 107. See [the recovery acceptance milestone](docs/ACCOUNT_RECOVERY_ACCEPTANCE_20261101.vi.md). Integration into main is next at 108–109.
+- Integrated through PR #2 at steps 108–109: an email-code password-reset dialog from sign-in, including eight-digit code support, a private recovery session, existing MFA verification and no automatic password-write retries. The operator accepted Windows build/tests and hosted password resets on C, wrong-code rejection, session clearing, MFA cancellation and successful MFA recovery through step 107. See [the recovery acceptance milestone](docs/ACCOUNT_RECOVERY_ACCEPTANCE_20261101.vi.md). Main integration and a clean synchronized Windows checkout are accepted through step 109.
 
 The existing Meta App cannot currently be administered by the user and Graph checks returned `API access blocked`. Live authorized WhatsApp send/receive and public webhook acceptance remain unresolved. Saved connections and passing local tests do not prove that integration works.
+
+## Current feature branch
+
+Customer signup is implemented on `feature/account-registration`, based on accepted main `7c1372d`. The operator accepted the Windows build and guided hosted signup checks through step 129; integration into main is pending. The sign-in dialog offers Create account, email-code verification and return to normal sign-in; signup grants no subscription or administrator role. Local synthetic checks: registration 50/0, recovery 56/0, MFA 30/0 and Core 26/0, also accepted on Windows at step 122. Hosted D checks cover pre-confirmation login rejection, signup verification, normal sign-in, no automatic entitlement/admin access, nine A/D read-isolation controls and duplicate-signup password preservation. See [the acceptance milestone](docs/CUSTOMER_REGISTRATION_ACCEPTANCE_20261102.vi.md) and [the operator guide](docs/CUSTOMER_REGISTRATION_20261102.vi.md).
 
 ## Local development on Windows
 
@@ -28,7 +32,7 @@ Keep that window running. Open `NCS.Connect.sln` in Visual Studio and start `Ncs
 dotnet run --project "src\Ncs.Connect.Desktop\Ncs.Connect.Desktop.csproj"
 ```
 
-The operator accepted migrations 001–006, A's TOTP setup and the direct API/RPC MFA checks through step 87, then integrated the source at steps 88–89. The password-recovery feature requires no new migration. The current Resend development sender is restricted to the operator's account email; commercial delivery requires a verified sender/domain and separate acceptance.
+The operator accepted migrations 001–006, A's TOTP setup and the direct API/RPC MFA checks through step 87, then integrated the source at steps 88–89. The password-recovery feature requires no new migration. The operator has verified the sending domain auth.neasrforname.site, changed the Supabase sender to noreply@auth.neasrforname.site and accepted delivery to B/Yahoo and SPF/DKIM/DMARC PASS on a new C/Gmail message through step 121. These samples are scoped delivery evidence; capacity and commercial operations remain pending. Signup also requires no new migration.
 
 ## Validation
 
@@ -38,4 +42,4 @@ Console projects under `tests/` are executable test harnesses, run with `dotnet 
 
 ## Remaining commercial work
 
-Lost-authenticator recovery, verified-factor removal, production email readiness, deployment and public HTTPS, tested backup/restore including encryption-key recovery, monitoring and incident/support procedures, approved pricing and reconciliation rules, signing/update/rollback, capacity tests and a permitted Meta onboarding/send/receive path remain. Self-registration, media, templates/campaigns, full CRM, automation, translation and AI are not implemented. No application has been deployed to the user's Ubuntu server in this workflow.
+Main integration of the accepted signup slice, broader signup fault/abuse acceptance, lost-authenticator recovery, verified-factor removal, email capacity/abuse handling, deployment and public HTTPS, tested backup/restore including encryption-key recovery, monitoring and incident/support procedures, approved pricing and reconciliation rules, signing/update/rollback, capacity tests and a permitted Meta onboarding/send/receive path remain. The guided registration flows through step 129 are accepted; this does not certify all fault, capacity, localization or session scenarios. Media, templates/campaigns, full CRM, automation, translation and AI are not implemented. No application has been deployed to the user's Ubuntu server in this workflow.
