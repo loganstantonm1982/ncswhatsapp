@@ -90,8 +90,10 @@ Preparation branch: feature/account-registration, based on accepted main 7c1372d
 111 inventory received: the operator reported an empty Resend Domains list before domain setup. No DNS/SMTP change was accepted at that point.
 112 accepted on 2 November: operator confirms the Confirm sign up token template was saved. This is template readiness, not hosted signup acceptance.
 113 accepted on 2 November: operator supplied neasrforname.site / Namecheap / Namecheap BasicDNS. Do not ask again whether a domain exists, change its spelling or request registrar credentials.
-114 pending: add auth.neasrforname.site to Resend, retain default region/Return-Path for this guided setup and open its generated Records table. Sending-domain verification is not yet accepted.
-115 pending: open Namecheap Domain List -> Manage neasrforname.site -> Advanced DNS; collect the Resend record table and existing Host Records/Mail Settings. Preserve current DNS/Mail Settings until exact record mapping is established. DNS mutation and SMTP From changes are not part of this pair of steps.
+114–115 accepted from operator screenshots on 2 November: Resend has auth.neasrforname.site and generated one TXT DKIM row plus two sending CNAME rows, Host rsend.auth and send.auth. Sending is enabled; Receiving is disabled. The full DKIM Host/key and CNAME targets are visually abbreviated, so copy full values from Resend rather than reconstructing them.
+Namecheap Advanced DNS is accessible. Existing Host Records shown: www CNAME -> parkingpage.namecheap.com and @ URL Redirect -> http://www.neasrforname.site/. Mail Settings is already Custom MX, with @ -> mail.unlimitmail.com, priority 10. Preserve these rows and Mail Settings; Resend's current setup does not require another MX.
+116 pending: add exactly three new Host Records (one TXT, two CNAME) using complete copied Resend values, root-relative Hosts retaining auth, and Automatic TTL. Do not infer the clipped DKIM selector or regional targets. Optional DMARC remains for a later step after sending verification.
+117 pending: trigger/recheck Resend DNS verification; require DKIM and both sending CNAMEs verified. DNS/From migration and customer signup acceptance are not yet complete. Keep existing SMTP until sending verification passes.
 
 Use the exact record types/names/values supplied by the current Resend dashboard; new domains can use CNAME-based sending records rather than the older TXT/MX combination. Never invent a DKIM key or hardcode a regional mail host. See docs/SENDING_DOMAIN_SETUP_20261102.vi.md.
 

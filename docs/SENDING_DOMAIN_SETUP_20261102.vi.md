@@ -23,6 +23,32 @@ Gửi ảnh bảng **Records** của Resend và phần **Host Records/Mail Setti
 
 Điều kiện đạt: có bảng bản ghi thật do Resend sinh và xác định được vùng DNS chỉnh sửa. Giữ nguyên các bản ghi/Mail Settings hiện có trong lượt này; hướng dẫn thêm sẽ dựa trên đúng loại bản ghi được cấp.
 
+## Ảnh đối chiếu đã nhận — bước 114–115 đạt
+
+Resend đã tạo **auth.neasrforname.site**. Sending bật, Receiving tắt. Các bản ghi bắt buộc trong ảnh là một TXT ở DKIM và hai CNAME có Host **rsend.auth**, **send.auth**. Host/Value DKIM và các đích CNAME bị rút gọn; lấy toàn bộ bằng Copy trong Resend.
+
+Namecheap hiện có www CNAME tới parkingpage.namecheap.com và URL Redirect @. Mail Settings đang là Custom MX, @ tới mail.unlimitmail.com, priority 10. Giữ nguyên các dòng này.
+
+## Bước 116 — thêm ba Host Records
+
+Trong Host Records, chọn **Add New Record** để tạo từng dòng:
+
+| Type trong Namecheap | Host | Value | TTL |
+| --- | --- | --- | --- |
+| TXT Record | Copy đầy đủ Host của dòng DKIM trong Resend | Copy đầy đủ Value của cùng dòng DKIM | Automatic |
+| CNAME Record | rsend.auth | Copy đầy đủ Value dòng rsend.auth | Automatic |
+| CNAME Record | send.auth | Copy đầy đủ Value dòng send.auth | Automatic |
+
+Namecheap tự nối neasrforname.site vào Host. Nếu chuỗi Host được Copy có đuôi .neasrforname.site thì bỏ đúng phần đuôi đó, giữ phần auth. Value được Copy nguyên vẹn. Không nhập dấu […] của ảnh.
+
+Lưu từng dòng bằng dấu kiểm hoặc Save All Changes. Điều kiện đạt: ba dòng mới tồn tại sau tải lại trang, các dòng cũ/MX vẫn giữ nguyên. DMARC Optional được xử lý ở lượt sau xác minh.
+
+## Bước 117 — xác minh DNS trên Resend
+
+Mở lại tên miền trong Resend, dùng nút **Verify DNS Records** hoặc **I've added the records** nếu giao diện hiển thị, rồi kiểm tra trạng thái.
+
+Điều kiện đạt: DKIM và hai CNAME gửi đều được xác minh, tên miền Sending đạt Verified. Nếu còn Pending, giữ các bản ghi và kiểm tra lại sau 15–30 phút; gửi ảnh trạng thái còn lỗi để đối chiếu. Đây là thời điểm kiểm tra lại, không phải cam kết DNS sẽ hoàn tất trong khoảng đó. SMTP/Sender được giữ nguyên trong lượt này.
+
 ## Nguyên tắc cho lượt thêm bản ghi tiếp theo
 
 Resend có thể cấp CNAME hoặc bộ TXT/MX tùy cấu hình; lấy nguyên loại/tên/giá trị từ Records. Không tạo giá trị DKIM hoặc địa chỉ máy chủ theo phỏng đoán. Namecheap tự nối tên miền gốc vào Host; khi ánh xạ phải bảo toàn phần auth của tên miền con. Cần kiểm tra Mail Settings hiện có trước khi hướng dẫn thay đổi chế độ MX.
