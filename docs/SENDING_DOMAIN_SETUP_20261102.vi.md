@@ -7,7 +7,7 @@
 - Domains trong Resend được báo trống trước lượt thêm tên miền này.
 - Nhánh làm việc: `feature/account-registration`. Signup UI chưa được triển khai; chưa có nghiệm thu DNS/SMTP thương mại.
 
-Tên miền gửi dự kiến: **auth.neasrforname.site**. Địa chỉ From dự kiến sau xác minh: **noreply@auth.neasrforname.site**. SMTP đang hoạt động chỉ được đổi sau khi xác minh Sending đạt.
+Tên miền gửi **auth.neasrforname.site** đã xác minh qua bước 117. Địa chỉ From **noreply@auth.neasrforname.site** và nhận thư tại B/Yahoo đã được người vận hành xác nhận qua bước 119. Các hướng dẫn phía dưới được giữ làm lịch sử và các bước tiếp theo được đánh số riêng.
 
 ## Bước 114 — thêm tên miền gửi trong Resend
 
@@ -65,13 +65,45 @@ Mở [Authentication Users](https://supabase.com/dashboard/project/tpmagrnqjvfjk
 
 Điều kiện đạt: B nhận thư mã khôi phục từ **noreply@auth.neasrforname.site**; bản ghi Resend tương ứng là Delivered. Giữ nguyên mật khẩu B. Chỉ báo kết quả và From, không gửi OTP. Thao tác trên Dashboard không cần khởi chạy API/WPF cục bộ.
 
-Đây là nghiệm thu gửi thư tới địa chỉ B khác email tài khoản Resend C; chưa phải nghiệm thu signup. DMARC vẫn còn trong danh sách việc cần cấu hình.
+Người vận hành đã xác nhận bước 118–119 đạt: sender mới lưu được, B nhận thư từ địa chỉ trên và Resend Delivered. Đây là nghiệm thu gửi thư tới địa chỉ B khác email tài khoản Resend C; chưa phải nghiệm thu signup.
+
+## Bước 120 — DMARC khởi đầu cho tên miền auth
+
+Trong Namecheap Host Records của neasrforname.site, thêm một **TXT Record**:
+
+| Trường | Giá trị |
+| --- | --- |
+| Host | _dmarc.auth |
+| Value | v=DMARC1; p=none; |
+| TTL | Automatic |
+
+Lưu bản ghi. Mỗi Host DMARC chỉ có một bản ghi chính sách; giữ nguyên root DNS/MX. Tên đầy đủ là _dmarc.auth.neasrforname.site. p=none là chính sách khởi đầu, chưa yêu cầu từ chối thư khi xác thực DMARC lỗi. Bản ghi này không tự tạo hệ thống nhận báo cáo tổng hợp.
+
+Chạy một dòng CMD:
+
+```cmd
+nslookup -type=TXT _dmarc.auth.neasrforname.site 1.1.1.1
+```
+
+Điều kiện đạt: kết quả trả về v=DMARC1; p=none;. Chỉ làm bước 121 khi bản ghi mới đã thấy qua DNS.
+
+## Bước 121 — kiểm tra trên một thư mới tới Gmail C
+
+Trong Supabase Authentication -> Users, chọn **slashxmr1@gmail.com**, nhấn **Send password recovery** một lần sau khi bước 120 đạt. Mở thư mới nhất trong Gmail của C, chọn dấu ba chấm cạnh Reply -> **Show original** (Xem thư gốc).
+
+Điều kiện đạt: SPF PASS, DKIM PASS và DMARC PASS cho thư từ noreply@auth.neasrforname.site; chữ ký dùng tên miền gửi của NCS. Chỉ báo ba kết quả xác thực, không gửi mã email hoặc toàn bộ nguồn thư. Mật khẩu và MFA của C giữ nguyên.
+
+Thư B ở bước 119 được nhận trước bản ghi DMARC mới nên không dùng nó để chứng minh chính sách vừa thêm. Nếu kết quả chưa PASS, báo đúng trạng thái để đối chiếu DNS và header, không tự suy ra lỗi ứng dụng. Việc kiểm tra một mẫu không thay kiểm thử vận hành email thương mại.
 
 ## Nguyên tắc cho lượt thêm bản ghi tiếp theo
 
 Resend có thể cấp CNAME hoặc bộ TXT/MX tùy cấu hình; lấy nguyên loại/tên/giá trị từ Records. Không tạo giá trị DKIM hoặc địa chỉ máy chủ theo phỏng đoán. Namecheap tự nối tên miền gốc vào Host; khi ánh xạ phải bảo toàn phần auth của tên miền con. Cần kiểm tra Mail Settings hiện có trước khi hướng dẫn thay đổi chế độ MX.
 
 ## Nguồn chính thức
+
+- [Resend: DMARC khởi đầu](https://resend.com/docs/dashboard/domains/dmarc)
+- [Resend: chính sách cho tên miền con](https://resend.com/blog/how-dmarc-applies-to-subdomains)
+- [Gmail: Show original](https://support.google.com/mail/answer/29436?hl=en)
 
 - [Resend: Supabase SMTP](https://resend.com/docs/send-with-supabase-smtp)
 - [Supabase: custom SMTP](https://supabase.com/docs/guides/auth/auth-smtp)
