@@ -14,6 +14,12 @@ df -hT /
 section 'Listening TCP ports (read-only)'
 if command -v ss >/dev/null; then ss -lnt; fi
 section 'Docker/Compose availability'
-if command -v docker >/dev/null; then docker --version; docker compose version; else printf '%s\n' 'Docker CLI not installed'; fi
+if command -v docker >/dev/null; then
+    docker --version
+    docker compose version
+    docker version --format 'Server: {{.Server.Version}}'
+else
+    printf '%s\n' 'Docker CLI not installed'
+fi
 section '.NET availability'
-if command -v dotnet >/dev/null; then dotnet --info; else printf '%s\n' '.NET CLI not installed on host (container compatibility still needs testing)'; fi
+if command -v dotnet >/dev/null; then dotnet --list-sdks; dotnet --list-runtimes; else printf '%s\n' '.NET CLI not installed on host (container compatibility still needs testing)'; fi

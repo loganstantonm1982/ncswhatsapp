@@ -1,6 +1,6 @@
 # Nghiệm thu đăng ký khách hàng — 2/11/2026
 
-Phạm vi: nhánh feature/account-registration từ main 7c1372d, triển khai 9f5773c. Người vận hành xác nhận đạt tới bước 129. Hợp nhất main chưa được xác nhận; đây không phải bản phát hành thương mại.
+Phạm vi: nhánh feature/account-registration từ main 7c1372d, triển khai 9f5773c. Người vận hành xác nhận đạt tới bước 129. PR #3 đã hợp nhất vào main 475d5a06eec18684a5c59963710074ff96989093 và người vận hành xác nhận đồng bộ Windows sạch tại bước 131; đây không phải bản phát hành thương mại.
 
 ## Kết quả đã xác nhận
 
@@ -27,4 +27,4 @@ Public HTTPS/deployment Ubuntu, backup/restore gồm khóa mã hóa, monitoring/
 
 ## Điểm tích hợp tiếp theo
 
-130: người vận hành hợp nhất PR theo Create a merge commit. 131: đồng bộ Windows main, xác nhận main chứa cả đăng ký 9f5773c và baseline 7c1372d, working tree sạch và local/remote SHA khớp. Chưa đánh dấu hai bước này là đạt.
+130–131 đã đạt theo xác nhận người vận hành. Connector kiểm tra độc lập PR #3 merged, merge commit 475d5a06eec18684a5c59963710074ff96989093 đang là main; hai parent giữ baseline 7c1372d và nhánh đăng ký c28b702. Người vận hành xác nhận ancestry checks, working tree sạch và local/remote SHA khớp. Không triển khai server, đổi SQL hoặc chạy lại toàn bộ kiểm tra chỉ cho lượt hợp nhất này. Chuyển sang feature/deployment-readiness và kiểm tra SSH/inventory tại 132–133.

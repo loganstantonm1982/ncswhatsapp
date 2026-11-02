@@ -1,0 +1,19 @@
+{
+  "created_on": "2026-11-02",
+  "base_main": "475d5a06eec18684a5c59963710074ff96989093",
+  "registration_pr": 3,
+  "registration_integrated": true,
+  "branch": "feature/deployment-readiness",
+  "operator_accepted_through": 131,
+  "next_steps": [
+    132,
+    133
+  ],
+  "shell_syntax": {
+    "exit_code": 0,
+    "scope": "bash -n only; not run against the user's Ubuntu host"
+  },
+  "host_inventory": "pending operator SSH run",
+  "deployment_performed": false,
+  "credentials_included": false
+}

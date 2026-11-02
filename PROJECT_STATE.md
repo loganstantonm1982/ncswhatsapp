@@ -82,9 +82,9 @@ C's current password is the one chosen privately at step 106. Its authenticator 
 
 The operator confirms PR #2 merged and the Windows main checkout synchronized with matching local/remote hashes and a clean working tree. The connector independently verified merged PR #2 and main commit 7c1372d5d47a6ae73fa96cb61f68d04fd357d6d1. Implementation 60b33ed and acceptance documentation 9d2e21a are included. No new migration or deployment was performed in these integration steps.
 
-## Current slice — customer registration and email readiness
+## Accepted customer registration and email readiness
 
-Working branch: feature/account-registration, based on accepted main 7c1372d. Password recovery is accepted. Customer self-registration is now implemented on this feature branch; The operator later accepted Windows build and the guided hosted signup slice through 129; main integration remains pending. Before hosted signup acceptance with a new customer address, establish the actual sending-domain status. The development sender onboarding@resend.dev only sends to the Resend account email; Resend requires a verified owned domain and a matching From address for other recipients. The operator supplied the owned root domain neasrforname.site, registrar Namecheap and nameserver service Namecheap BasicDNS at step 113. Sending DNS for auth.neasrforname.site is verified through step 117. Supabase From noreply@auth.neasrforname.site and delivery to B/Yahoo are operator-accepted through 119. The existing Namecheap root MX remains protected. This is scoped email-delivery acceptance, not completed signup or overall commercial readiness.
+Customer signup implementation 9f5773c and the operator acceptance through 129 were integrated by PR #3 into main 475d5a06eec18684a5c59963710074ff96989093. Windows main sync/ancestry/clean-tree checks are accepted through 131. Password recovery and administrator MFA remain integrated. The verified sender auth.neasrforname.site and From noreply@auth.neasrforname.site have sampled delivery/authentication acceptance through 121. Existing root DNS/MX are preserved. These are scoped development milestones, not commercial-release or server-deployment acceptance.
 
 110 accepted: the operator confirms the preparation branch checkout passed (implementation-free preparation commit 6ad524a).
 111 inventory received: the operator reported an empty Resend Domains list before domain setup. No DNS/SMTP change was accepted at that point.
@@ -108,11 +108,19 @@ Local validation on .NET 10.0.403 / Linux: registration 50/0; recovery 56/0; MFA
 
 128–129 accepted on 2 November: the operator reports all nine read-isolation controls passed with A as owner and self-registered D in the tool's second-user/B input, COMPLETE=True. A duplicate signup using confirmed D's email and a different private password did not replace D's password: the proposed password failed, the original password signed in and Subscription remained Not activated. These are operator confirmations of the instructed criteria; full live JSON/console output and D identity/credentials were not provided. The guided signup slice through 129 is accepted on the feature branch. See docs/CUSTOMER_REGISTRATION_ACCEPTANCE_20261102.vi.md.
 
-130–131 pending: merge the prepared customer-registration PR into main using GitHub's normal merge flow, then synchronize the Windows main checkout and confirm it contains registration implementation 9f5773c plus accepted main 7c1372d, with a clean working tree and matching local/remote main hashes. No new runtime changes occurred after the Windows/hosted acceptance, only documentation/evidence. No new migration or repeated test run is required for the merge-only step. Integration into main is not yet accepted.
+130–131 accepted on 2 November: the operator confirms PR #3 merged and the Windows main checkout synchronized, ancestry checks passed, the working tree is clean and local/remote main hashes match. The connector independently verified PR #3 merged with merge commit 475d5a06eec18684a5c59963710074ff96989093; main points to that commit, whose parents preserve baseline 7c1372d and feature head c28b702. No deployment, migration or new runtime change occurred in these integration steps.
 
 Use the exact record types/names/values supplied by the current Resend dashboard; new domains can use CNAME-based sending records rather than the older TXT/MX combination. Never invent a DKIM key or hardcode a regional mail host. See docs/SENDING_DOMAIN_SETUP_20261102.vi.md.
 
 See docs/REGISTRATION_READINESS_20261101.vi.md for preparation history and docs/CUSTOMER_REGISTRATION_20261102.vi.md for the implementation and next acceptance steps. New registration code justifies the current scoped regression run.
+
+## Current slice — Ubuntu deployment readiness
+
+Branch feature/deployment-readiness starts exactly from accepted main 475d5a06eec18684a5c59963710074ff96989093. No application has been deployed to the user's Ubuntu server. Prior user-supplied hardware/OS context exists, but the current SSH target/user/port, Docker daemon access, occupied TCP ports and host runtime compatibility have not been verified; do not invent them. The next commands prompt for SSH user@IP and port locally on Windows, never for credentials in chat.
+
+132–133 pending: fetch/switch the prepared branch, verify Windows SSH client availability and set NCS_SSH_TARGET / NCS_SSH_PORT in the same CMD window; pipe the checked-in LF shell inventory script to ssh bash -s. The script reads OS/CPU/memory/root filesystem/ports and Docker/.NET versions, including Docker daemon access. It prints no configuration/env/credential dump and installs/starts/stops nothing. Missing Docker or .NET is an inventory result, not successful deployment. Shell syntax passes bash -n locally; no user-host inventory, SSH login or runtime test has been performed by the assistant. Keep SSH host verification enabled. See docs/DEPLOYMENT_READINESS_20261102.vi.md.
+
+After the inventory, choose the deployment and isolated backup/restore approach from actual host capability and port ownership, then prepare secrets outside Git, public HTTPS and operational acceptance. Existing DNS/MX and any services on 80/443 must be accounted for before changes. No commercial-ready claim, no Meta configuration change and no new account grant.
 
 ## Architecture preserved
 
@@ -131,7 +139,7 @@ User has NO Facebook account with access to the current Meta App; asking an owne
 
 ## Remaining commercial work
 
-Source control/MFA integration is accepted through 89 and the password-reset Windows/hosted scenarios on C through 107. Integration into main is accepted through 109. The guided self-registration slice is accepted through 129 on feature/account-registration; main integration is pending. Lost-authenticator recovery, verified-factor removal and production recovery/email operations remain pending. Remaining work includes operating backup/restore and encryption-key recovery, deployment/public HTTPS on Ubuntu, monitoring/retention/support, approved plan/price and payment reconciliation policies, refunds/invoices/gateway if selected, signing/update/rollback and capacity benchmark. CRM/media/automation/translation/AI and further platforms remain unfinished. Source versioning is not a database/secrets backup. No commercial-ready claim.
+Source control/MFA integration is accepted through 89 and the password-reset Windows/hosted scenarios on C through 107. Integration into main is accepted through 109. The guided self-registration slice is accepted through 129 and integrated into main through 131. Continue Ubuntu readiness on feature/deployment-readiness. Lost-authenticator recovery, verified-factor removal and production recovery/email operations remain pending. Remaining work includes operating backup/restore and encryption-key recovery, deployment/public HTTPS on Ubuntu, monitoring/retention/support, approved plan/price and payment reconciliation policies, refunds/invoices/gateway if selected, signing/update/rollback and capacity benchmark. CRM/media/automation/translation/AI and further platforms remain unfinished. Source versioning is not a database/secrets backup. No commercial-ready claim.
 
 ## Recovery
 

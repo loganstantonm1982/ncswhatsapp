@@ -1,6 +1,6 @@
 {
   "as_of": "2026-11-02",
-  "source": "Operator confirmations: 122 123 ok; 124 125 Ok; 126 127 ok; 128 129 ok",
+  "source": "Operator confirmations: 122 123 ok; 124 125 Ok; 126 127 ok; 128 129 ok; 130 131 đạt",
   "implemented_commit": "9f5773c829515937b33734afec4c1e1808768eaf",
   "branch": "feature/account-registration",
   "windows_build": "operator-confirmed passed",
@@ -29,10 +29,17 @@
     "duplicate_confirmed_email_password_preservation": "operator-confirmed proposed password rejected, original password succeeds, Subscription remains Not activated"
   },
   "next_steps": [
-    130,
-    131
+    132,
+    133
   ],
   "no_hosted_writes_by_assistant": true,
-  "accepted_through": 129,
-  "guided_slice_status": "accepted on feature branch; main integration pending"
+  "accepted_through": 131,
+  "guided_slice_status": "accepted and integrated into main",
+  "integration": {
+    "pr": 3,
+    "merged": true,
+    "merge_commit": "475d5a06eec18684a5c59963710074ff96989093",
+    "connector_verified": true,
+    "windows_main_sync": "operator-confirmed clean, ancestry checks passed and local/remote SHA matched"
+  }
 }
