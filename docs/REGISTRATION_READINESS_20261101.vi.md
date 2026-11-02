@@ -1,5 +1,7 @@
 # Chuẩn bị đăng ký khách hàng và email — 1/11/2026
 
+Trạng thái cập nhật 2/11: chuẩn bị email/DNS đã được người vận hành xác nhận tới bước 121. Luồng đăng ký đã được triển khai trên nhánh feature/account-registration, kiểm tra cục bộ 50/0; chưa nghiệm thu Windows/đăng ký thật. Xem [hướng dẫn hiện tại](CUSTOMER_REGISTRATION_20261102.vi.md). Các bước 110–113 phía dưới là lịch sử.
+
 Main đã nghiệm thu: `7c1372d5d47a6ae73fa96cb61f68d04fd357d6d1`. PR #2 đã Merged; người vận hành xác nhận bước 108–109 đạt và mã trên Windows sạch, đồng bộ. Nhánh chuẩn bị mới: `feature/account-registration`.
 
 ## Mục đích lượt này

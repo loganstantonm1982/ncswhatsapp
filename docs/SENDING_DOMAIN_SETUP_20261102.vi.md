@@ -5,9 +5,9 @@
 - Bước 112: người vận hành đã lưu mẫu Confirm sign up dùng `{{ .Token }}`.
 - Bước 113: tên miền riêng **neasrforname.site**, nhà đăng ký **Namecheap**, dịch vụ nameserver **Namecheap BasicDNS**.
 - Domains trong Resend được báo trống trước lượt thêm tên miền này.
-- Nhánh làm việc: `feature/account-registration`. Signup UI chưa được triển khai; chưa có nghiệm thu DNS/SMTP thương mại.
+- Nhánh làm việc: `feature/account-registration`. Signup UI đã triển khai trên nhánh, chờ nghiệm thu Windows/đăng ký thật. DNS và các mẫu thư đã được xác nhận tới bước 121; chưa nghiệm thu năng lực vận hành thương mại.
 
-Tên miền gửi **auth.neasrforname.site** đã xác minh qua bước 117. Địa chỉ From **noreply@auth.neasrforname.site** và nhận thư tại B/Yahoo đã được người vận hành xác nhận qua bước 119. Các hướng dẫn phía dưới được giữ làm lịch sử và các bước tiếp theo được đánh số riêng.
+Tên miền gửi **auth.neasrforname.site** đã xác minh qua bước 117. Địa chỉ From **noreply@auth.neasrforname.site** và nhận thư tại B/Yahoo đã được người vận hành xác nhận qua bước 119. Bước 120–121 cũng đã đạt: DMARC TXT của auth phân giải được; thư mới tới C/Gmail đạt SPF/DKIM/DMARC PASS. Mật khẩu/MFA của C giữ nguyên. Các hướng dẫn phía dưới được giữ làm lịch sử; xem CUSTOMER_REGISTRATION_20261102.vi.md cho bước tiếp theo.
 
 ## Bước 114 — thêm tên miền gửi trong Resend
 

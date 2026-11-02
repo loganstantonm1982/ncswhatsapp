@@ -14,9 +14,9 @@ C#14/.NET10 WPF (English/简体中文), ASP.NET Core API and Supabase Auth/Postg
 
 The existing Meta App cannot currently be administered by the user and Graph checks returned `API access blocked`. Live authorized WhatsApp send/receive and public webhook acceptance remain unresolved. Saved connections and passing local tests do not prove that integration works.
 
-## Current preparation
+## Current feature branch
 
-Customer signup and email readiness are being prepared on `feature/account-registration`, based on accepted main `7c1372d`. The next operator check establishes the actual Resend domain/DNS situation before configuring delivery to customer addresses. See [registration readiness](docs/REGISTRATION_READINESS_20261101.vi.md).
+Customer signup is implemented on `feature/account-registration`, based on accepted main `7c1372d`, and awaits Windows/hosted acceptance. The sign-in dialog offers Create account, email-code verification and return to normal sign-in; signup grants no subscription or administrator role. Local synthetic checks: registration 50/0, recovery 56/0, MFA 30/0 and Core 26/0. See [customer registration](docs/CUSTOMER_REGISTRATION_20261102.vi.md).
 
 ## Local development on Windows
 
@@ -32,7 +32,7 @@ Keep that window running. Open `NCS.Connect.sln` in Visual Studio and start `Ncs
 dotnet run --project "src\Ncs.Connect.Desktop\Ncs.Connect.Desktop.csproj"
 ```
 
-The operator accepted migrations 001–006, A's TOTP setup and the direct API/RPC MFA checks through step 87, then integrated the source at steps 88–89. The password-recovery feature requires no new migration. The current Resend development sender is restricted to the operator's account email; commercial delivery requires a verified sender/domain and separate acceptance.
+The operator accepted migrations 001–006, A's TOTP setup and the direct API/RPC MFA checks through step 87, then integrated the source at steps 88–89. The password-recovery feature requires no new migration. The operator has verified the sending domain auth.neasrforname.site, changed the Supabase sender to noreply@auth.neasrforname.site and accepted delivery to B/Yahoo and SPF/DKIM/DMARC PASS on a new C/Gmail message through step 121. These samples are scoped delivery evidence; capacity and commercial operations remain pending. Signup also requires no new migration.
 
 ## Validation
 
@@ -42,4 +42,4 @@ Console projects under `tests/` are executable test harnesses, run with `dotnet 
 
 ## Remaining commercial work
 
-Lost-authenticator recovery, verified-factor removal, production email readiness, deployment and public HTTPS, tested backup/restore including encryption-key recovery, monitoring and incident/support procedures, approved pricing and reconciliation rules, signing/update/rollback, capacity tests and a permitted Meta onboarding/send/receive path remain. Self-registration, media, templates/campaigns, full CRM, automation, translation and AI are not implemented. No application has been deployed to the user's Ubuntu server in this workflow.
+Hosted signup acceptance, lost-authenticator recovery, verified-factor removal, email capacity/abuse handling, deployment and public HTTPS, tested backup/restore including encryption-key recovery, monitoring and incident/support procedures, approved pricing and reconciliation rules, signing/update/rollback, capacity tests and a permitted Meta onboarding/send/receive path remain. Registration Windows UI and hosted confirmation still need acceptance. Media, templates/campaigns, full CRM, automation, translation and AI are not implemented. No application has been deployed to the user's Ubuntu server in this workflow.

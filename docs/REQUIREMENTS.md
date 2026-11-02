@@ -1,12 +1,12 @@
-# Requirement status — 1 November 2026
+# Requirement status — 2 November 2026
 
-`Local` means implementation/fixture evidence only. Operator-confirmed Windows or hosted results are labelled separately and recorded in PROJECT_STATE.md; they do not imply commercial completion. Updated rows below reflect acceptance through step 109. Other rows retain their original scoped assessment; no Not Started/Partial item counts as delivered functionality.
+`Local` means implementation/fixture evidence only. Operator-confirmed Windows or hosted results are labelled separately and recorded in PROJECT_STATE.md; they do not imply commercial completion. Updated authentication rows reflect operator acceptance through step 121 and the separately labelled local registration implementation. Other rows retain their original scoped assessment; no Not Started/Partial item counts as delivered functionality.
 
 | ID | Requirement | Status | Source / evidence | Acceptance still needed |
 |---|---|---|---|---|
 | NC-01 | WPF, English/Chinese, Windows x64 | Windows development build and guided flows accepted through 107; release acceptance partial | Desktop XAML/Locale; operator Windows confirmations | Full resizing/language/input matrix, installation, signing and portable release acceptance |
 | NC-02 | Auth login/logout | Hosted guided sign-in/password/MFA/reset flows accepted through 107 | Core/DesktopClient, API JWT validation; operator checks and MFA live read 22/0 | Dedicated session expiry/revocation, reconnect and fault acceptance; production email delivery |
-| NC-03 | Customer registration/recovery | Password recovery accepted through 107; self-registration and lost-authenticator recovery pending | Recovery 56/0 on Windows; hosted C reset, wrong-code, close-state and MFA controls | Signup UI and hosted confirmation; production sender; trusted lost-factor recovery |
+| NC-03 | Customer registration/recovery | Recovery accepted through 107 and integrated through 109; signup implemented on feature branch, not yet Windows/hosted accepted; lost-factor recovery pending | Registration fixtures 50/0; recovery 56/0, MFA 30/0, Core 26/0; sending-domain and sampled delivery accepted through 121 | Windows registration build/UI; hosted unconfirmed-user/code/normal-sign-in/isolation checks; email capacity/abuse handling; trusted lost-factor recovery |
 | NC-04 | Connect multiple owned WhatsApp Apps/phones, no product count cap | Local; live unverified | MetaGraphClient; API connections; SQL owner tests | Real token/resource grants, many-channel paging, reconnection |
 | NC-05 | Incoming text/history | Local; live unverified | WebhookReader, InboxWorker, SQL apply; core/SQL tests | Real signed callback to public HTTPS, reopened WPF |
 | NC-06 | Reply text / delivery state | Local; live unverified | Outbox, MetaGraphClient, SQL state tests | Consent-based real recipient send and receipts |

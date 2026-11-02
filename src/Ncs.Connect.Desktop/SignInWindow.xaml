@@ -12,6 +12,7 @@
    <TextBlock Text="{DynamicResource Password}"/><PasswordBox x:Name="PasswordBox"/>
    <Button x:Name="SignInButton" Content="{DynamicResource SignIn}" Click="SignInClicked" HorizontalAlignment="Stretch" Margin="0,8,0,12"/>
    <Button x:Name="ForgotPasswordButton" Content="{DynamicResource ForgotPassword}" Click="ForgotPasswordClicked" Background="#536974" HorizontalAlignment="Stretch" Margin="0,0,0,12"/>
+   <Button x:Name="CreateAccountButton" Content="{DynamicResource CreateAccount}" Click="CreateAccountClicked" Background="#536974" HorizontalAlignment="Stretch" Margin="0,0,0,12"/>
    <TextBlock x:Name="Status" TextWrapping="Wrap" Foreground="#9B2539" MinHeight="40"/>
   </StackPanel>
  </Grid></ScrollViewer>

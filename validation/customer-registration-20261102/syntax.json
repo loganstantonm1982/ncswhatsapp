@@ -1,0 +1,6 @@
+{
+  "csharp_files": 51,
+  "xaml_files": 5,
+  "errors": [],
+  "scope": "C#14 syntax, XAML XML, duplicate locale keys, registration locale strings and sign-in dynamic-resource keys only; WPF compile and Windows UI pending"
+}

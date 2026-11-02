@@ -1,0 +1,207 @@
+{
+  "passed": 50,
+  "failed": 0,
+  "scope": "Synthetic HTTP fixtures; no hosted Auth writes or emails; no Windows UI acceptance",
+  "tests": [
+    {
+      "name": "Signup sends only email and password with a publishable key",
+      "passed": true
+    },
+    {
+      "name": "Invalid emails and mismatched or empty passwords never reach the network",
+      "passed": true
+    },
+    {
+      "name": "Only HTTPS auth origins and publishable keys are accepted",
+      "passed": true
+    },
+    {
+      "name": "Unsafe or incomplete auth settings block account creation: 4",
+      "passed": true
+    },
+    {
+      "name": "Unsafe or incomplete auth settings block account creation: 5",
+      "passed": true
+    },
+    {
+      "name": "Unsafe or incomplete auth settings block account creation: 6",
+      "passed": true
+    },
+    {
+      "name": "Unsafe or incomplete auth settings block account creation: 7",
+      "passed": true
+    },
+    {
+      "name": "Unsafe or incomplete auth settings block account creation: 8",
+      "passed": true
+    },
+    {
+      "name": "Unsafe or incomplete auth settings block account creation: 9",
+      "passed": true
+    },
+    {
+      "name": "Unsafe or incomplete auth settings block account creation: 10",
+      "passed": true
+    },
+    {
+      "name": "Settings transport failure cannot create an account",
+      "passed": true
+    },
+    {
+      "name": "An existing-account sanitized response stays generic",
+      "passed": true
+    },
+    {
+      "name": "Unexpected auto-confirm sessions are never adopted",
+      "passed": true
+    },
+    {
+      "name": "Already-confirmed signup user is blocked",
+      "passed": true
+    },
+    {
+      "name": "Concurrent create calls issue one signup request",
+      "passed": true
+    },
+    {
+      "name": "Lost signup response is attempted once and leaves code entry available",
+      "passed": true
+    },
+    {
+      "name": "A signup timeout is not retried",
+      "passed": true
+    },
+    {
+      "name": "Provider rate limit honors a longer Retry-After",
+      "passed": true
+    },
+    {
+      "name": "Resending uses the signup resend endpoint and no password",
+      "passed": true
+    },
+    {
+      "name": "A failed resend is not replayed automatically",
+      "passed": true
+    },
+    {
+      "name": "Weak password rejection allows correction after the cooldown",
+      "passed": true
+    },
+    {
+      "name": "Provider errors are sanitized: captcha_failed",
+      "passed": true
+    },
+    {
+      "name": "Provider errors are sanitized: email_address_not_authorized",
+      "passed": true
+    },
+    {
+      "name": "Provider errors are sanitized: signup_disabled",
+      "passed": true
+    },
+    {
+      "name": "Provider errors are sanitized: unexpected_provider_message",
+      "passed": true
+    },
+    {
+      "name": "Verification preserves OTP digits: 6",
+      "passed": true
+    },
+    {
+      "name": "Verification preserves OTP digits: 8",
+      "passed": true
+    },
+    {
+      "name": "Verification preserves OTP digits: 10",
+      "passed": true
+    },
+    {
+      "name": "Verification preserves OTP digits: leading zeros",
+      "passed": true
+    },
+    {
+      "name": "Non-ASCII, short and long codes are rejected locally",
+      "passed": true
+    },
+    {
+      "name": "Invalid OTP can be corrected without recreating the account",
+      "passed": true
+    },
+    {
+      "name": "Verification rate limits block early repeated code checks",
+      "passed": true
+    },
+    {
+      "name": "Uncertain verification stops blind retries: network",
+      "passed": true
+    },
+    {
+      "name": "Uncertain verification stops blind retries: server",
+      "passed": true
+    },
+    {
+      "name": "Uncertain verification stops blind retries: malformed",
+      "passed": true
+    },
+    {
+      "name": "Uncertain verification stops blind retries: wrong-email",
+      "passed": true
+    },
+    {
+      "name": "Uncertain verification stops blind retries: empty-access",
+      "passed": true
+    },
+    {
+      "name": "Uncertain verification stops blind retries: missing-user",
+      "passed": true
+    },
+    {
+      "name": "Verified session identity is checked at the Auth user endpoint: id",
+      "passed": true
+    },
+    {
+      "name": "Verified session identity is checked at the Auth user endpoint: email",
+      "passed": true
+    },
+    {
+      "name": "Verified session identity is checked at the Auth user endpoint: unconfirmed",
+      "passed": true
+    },
+    {
+      "name": "Verified session identity is checked at the Auth user endpoint: transport",
+      "passed": true
+    },
+    {
+      "name": "Logout failure preserves the already confirmed verification result",
+      "passed": true
+    },
+    {
+      "name": "Concurrent verification consumes the code only once",
+      "passed": true
+    },
+    {
+      "name": "Closing during account creation discards a late response",
+      "passed": true
+    },
+    {
+      "name": "Closing during verification cannot resurrect a confirmed local flow",
+      "passed": true
+    },
+    {
+      "name": "Pre-cancelled requests never reach the network",
+      "passed": true
+    },
+    {
+      "name": "A closed client rejects further signup operations",
+      "passed": true
+    },
+    {
+      "name": "Signup exposes no access token, refresh token, password or inbox session",
+      "passed": true
+    },
+    {
+      "name": "Registration never calls entitlement, role, database or password-update routes",
+      "passed": true
+    }
+  ]
+}
