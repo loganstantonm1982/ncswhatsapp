@@ -1,6 +1,6 @@
 {
   "as_of": "2026-11-02",
-  "source": "Operator message: 122 123 ok",
+  "source": "Operator confirmations: 122 123 ok; 124 125 Ok",
   "implemented_commit": "9f5773c829515937b33734afec4c1e1808768eaf",
   "branch": "feature/account-registration",
   "windows_build": "operator-confirmed passed",
@@ -17,11 +17,19 @@
     "email_provider": "operator-confirmed ON",
     "confirm_email": "operator-confirmed ON"
   },
-  "windows_signup_ui": "pending",
-  "hosted_signup": "pending",
+  "windows_signup_ui": "operator-confirmed initial Create account request and code-entry stage",
+  "hosted_signup": {
+    "request": "operator-confirmed passed",
+    "email_delivery": "operator-confirmed received by new D",
+    "verification": "pending",
+    "unconfirmed_password_login": "pending",
+    "normal_password_login": "pending",
+    "entitlement_and_admin_baseline": "pending"
+  },
   "next_steps": [
-    124,
-    125
+    126,
+    127
   ],
-  "no_hosted_writes_by_assistant": true
+  "no_hosted_writes_by_assistant": true,
+  "accepted_through": 125
 }

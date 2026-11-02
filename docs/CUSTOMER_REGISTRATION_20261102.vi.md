@@ -88,3 +88,23 @@ cd /d "C:\Users\vdnyt\Downloads\NCS_Connect" && dotnet run --project "src\Ncs.Co
 Chọn một email mới do người vận hành kiểm soát, chưa có trong Supabase, khác A/B/C; gọi là D. Nhấn Create account, điền email, mật khẩu riêng và Confirm password; nhấn Create account once đúng một lần. Kiểm tra thư đến (gồm Spam/Junk): thư mới nhất có tiêu đề NCS Connect - Email verification code, From noreply@auth.neasrforname.site và mã 6–10 chữ số.
 
 Điều kiện đạt: không báo lỗi; nhận được thư đăng ký của D; cửa sổ cho nhập mã. Giữ chính cửa sổ đăng ký đang mở, chưa nhập mã/chưa Verify. Đây là tiền điều kiện để kiểm tra đăng nhập bị chặn khi chưa xác minh ở lượt sau, rồi tiếp tục xác minh trên cùng luồng mà không tạo lại tài khoản. Chỉ báo kết quả và email D nếu cần đối chiếu; không gửi mật khẩu, OTP hay token. Nếu báo lỗi hoặc thư chưa tới, ghi nhận đúng kết quả và dừng trước xác minh.
+
+## Kết quả 124–125 và bước 126–127
+
+Người vận hành báo **124 125 Ok** ngày 2/11/2026: API và Desktop chạy, D mới nhận được thư đăng ký; cửa sổ đăng ký đầu tiên vẫn mở và chưa xác minh. Đây là xác nhận người vận hành. Email/ID/mật khẩu/mã D chưa được cung cấp. Không tạo lại tài khoản hoặc chạy lại bộ kiểm tra trong lượt này.
+
+### Bước 126 — thử đăng nhập trước xác minh
+
+Giữ API và cửa sổ Create account đầu tiên. Mở CMD mới và chạy một dòng để mở ứng dụng thứ hai:
+
+```cmd
+cd /d "C:\Users\vdnyt\Downloads\NCS_Connect" && dotnet run --project "src\Ncs.Connect.Desktop\Ncs.Connect.Desktop.csproj" -c Release --no-build
+```
+
+Trong ứng dụng thứ hai, nhập Server URL https://localhost:5081 và đúng email/mật khẩu D đã dùng ở 125, rồi Sign in. Điều kiện đạt: vẫn ở màn hình đăng nhập, hiện Sign-in failed. Check your email, password and verification status., không vào màn hình chính. Dùng cùng thông tin ở bước sau để đối chiếu việc chặn trước xác minh. Nếu vào được màn hình chính ngay lúc này, dừng và báo kết quả, chưa thực hiện 127. Khi kiểm tra bị từ chối đã đạt, đóng riêng ứng dụng thứ hai; giữ nguyên Create account đầu tiên.
+
+### Bước 127 — xác minh rồi đăng nhập bình thường
+
+Quay về cửa sổ Create account đầu tiên. Nhập mã từ thư đăng ký mới nhất và nhấn Verify email code một lần. Yêu cầu hiện Email verified. Return to sign in with your password. Subscription activation is separate. Nếu báo mã sai/hết hạn, dùng Resend signup code khi nút được phép, lấy mã mới nhất rồi xác minh; nếu có lỗi khác, ghi nhận thông báo trước khi tiếp tục.
+
+Nhấn Return to sign in, dùng cùng email/mật khẩu D và Sign in. Kiểm tra email trên màn hình chính là D, danh sách WhatsApp accounts trống. Mở Subscription, yêu cầu Status = Not activated; trên màn hình chính không có nút Administration. Điều kiện đạt đủ các kiểm tra này. Không cấp key, trial, ngày sử dụng hoặc quyền quản trị cho D trong lượt này. Việc đọc UI không thay cho lượt kiểm tra RLS/API chuyên biệt sau đó. Chỉ báo kết quả; không gửi mã hoặc mật khẩu.
