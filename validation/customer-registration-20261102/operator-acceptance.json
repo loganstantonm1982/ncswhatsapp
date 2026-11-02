@@ -1,6 +1,6 @@
 {
   "as_of": "2026-11-02",
-  "source": "Operator confirmations: 122 123 ok; 124 125 Ok",
+  "source": "Operator confirmations: 122 123 ok; 124 125 Ok; 126 127 ok",
   "implemented_commit": "9f5773c829515937b33734afec4c1e1808768eaf",
   "branch": "feature/account-registration",
   "windows_build": "operator-confirmed passed",
@@ -21,15 +21,17 @@
   "hosted_signup": {
     "request": "operator-confirmed passed",
     "email_delivery": "operator-confirmed received by new D",
-    "verification": "pending",
-    "unconfirmed_password_login": "pending",
-    "normal_password_login": "pending",
-    "entitlement_and_admin_baseline": "pending"
+    "verification": "operator-confirmed passed",
+    "unconfirmed_password_login": "operator-confirmed rejected",
+    "normal_password_login": "operator-confirmed passed with same original password",
+    "entitlement_and_admin_baseline": "operator-confirmed empty connections, Not activated, no Administration",
+    "api_rls_isolation_for_D": "pending",
+    "duplicate_confirmed_email_password_preservation": "pending"
   },
   "next_steps": [
-    126,
-    127
+    128,
+    129
   ],
   "no_hosted_writes_by_assistant": true,
-  "accepted_through": 125
+  "accepted_through": 127
 }

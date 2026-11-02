@@ -1,6 +1,6 @@
 # Đăng ký tài khoản NCS Connect — 2/11/2026
 
-Trên nhánh `feature/account-registration`, đã bổ sung **Create account** vào màn hình đăng nhập WPF, có tiếng Anh và tiếng Trung giản thể. Mã nguồn chưa nhập vào main. Người vận hành xác nhận Windows build và các bộ kiểm tra đạt tại 122; giao diện đăng ký và đăng ký thật trên Supabase vẫn chờ nghiệm thu.
+Trên nhánh `feature/account-registration`, đã bổ sung **Create account** vào màn hình đăng nhập WPF, có tiếng Anh và tiếng Trung giản thể. Mã nguồn chưa nhập vào main. Người vận hành xác nhận Windows build và các bộ kiểm tra đạt tại 122; luồng cơ bản đăng ký/xác minh/đăng nhập và trạng thái khách hàng mới đã được người vận hành xác nhận tới bước 127. Kiểm tra phân quyền API/RLS cho D và đăng ký trùng vẫn chờ nghiệm thu.
 
 ## Luồng đã triển khai
 
@@ -24,7 +24,8 @@ Không thêm migration, API route, dependency NuGet hoặc thao tác tài khoả
 | Core | 26 passed; 0 failed |
 | C#14 syntax / XML XAML / kiểm tra tài nguyên bản dịch có phạm vi | Đạt; không thay cho biên dịch WPF |
 | Windows build / bốn bộ kiểm tra | Người vận hành xác nhận bước 122 đạt; mục tiêu 50/0, 56/0, 30/0, 26/0 |
-| Windows signup UI / Supabase signup thật | Chưa nghiệm thu |
+| Windows signup UI / Supabase signup cơ bản | Người vận hành xác nhận 124–127 đạt: nhận mã, chặn đăng nhập trước xác minh, xác minh và đăng nhập sau đó; D trống, Not activated, không Administration |
+| API/RLS với D / đăng ký trùng email | Chưa nghiệm thu |
 
 SDK kiểm tra: .NET 10.0.403 trên Linux. Khi chạy console tại Linux, dùng override EnableWindowsTargeting=false; không dùng override này cho Windows. Báo cáo: `validation/customer-registration-20261102/`.
 
@@ -108,3 +109,27 @@ Trong ứng dụng thứ hai, nhập Server URL https://localhost:5081 và đún
 Quay về cửa sổ Create account đầu tiên. Nhập mã từ thư đăng ký mới nhất và nhấn Verify email code một lần. Yêu cầu hiện Email verified. Return to sign in with your password. Subscription activation is separate. Nếu báo mã sai/hết hạn, dùng Resend signup code khi nút được phép, lấy mã mới nhất rồi xác minh; nếu có lỗi khác, ghi nhận thông báo trước khi tiếp tục.
 
 Nhấn Return to sign in, dùng cùng email/mật khẩu D và Sign in. Kiểm tra email trên màn hình chính là D, danh sách WhatsApp accounts trống. Mở Subscription, yêu cầu Status = Not activated; trên màn hình chính không có nút Administration. Điều kiện đạt đủ các kiểm tra này. Không cấp key, trial, ngày sử dụng hoặc quyền quản trị cho D trong lượt này. Việc đọc UI không thay cho lượt kiểm tra RLS/API chuyên biệt sau đó. Chỉ báo kết quả; không gửi mã hoặc mật khẩu.
+
+## Kết quả 126–127 và bước 128–129
+
+Người vận hành báo **126 127 ok** ngày 2/11/2026, xác nhận các điều kiện ở trên. Không nhận được ảnh/log đầy đủ hay email/UID/mật khẩu/mã D trong lượt này. Đây là nghiệm thu luồng cơ bản, chưa phải hoàn tất bảo mật đăng ký hoặc sẵn sàng thương mại. Không chạy lại các bộ kiểm tra mã chỉ vì cập nhật hồ sơ.
+
+### Bước 128 — kiểm tra quyền đọc A/D qua API và Supabase
+
+Giữ API https://localhost:5081 chạy. Mở CMD mới và chạy một dòng:
+
+```cmd
+cd /d "C:\Users\vdnyt\Downloads\NCS_Connect" && dotnet run --project "tools\Ncs.Connect.Checks\Ncs.Connect.Checks.csproj" -c Release -- --live --show-password
+```
+
+Email A / Mat khau A: tài khoản A sở hữu Gabriela, email vguitara6@yahoo.com và mật khẩu hiện tại. Email B / Mat khau B: nhập tài khoản D vừa đăng ký và mật khẩu gốc D; B ở đây là nhãn đầu vào của công cụ, không dùng lại tài khoản B cũ. Mật khẩu hiển thị theo lựa chọn đã yêu cầu trước đây, nhập trực tiếp tại CMD. Công cụ tạo/đóng các phiên kiểm tra riêng; không gửi tin hoặc sửa webhook/kết nối.
+
+Điều kiện đạt: TOTAL 9 passed; 0 failed; COMPLETE=True và READ ISOLATION CHECK PASSED. A là đối chứng có dữ liệu; các mục B trong kết quả lần chạy này kiểm tra D. Nếu có FAIL, giữ tên mục và thông báo an toàn để xử lý trước bước 129. Chỉ gửi kết quả, không gửi những dòng nhập mật khẩu.
+
+### Bước 129 — đăng ký trùng email không đổi mật khẩu D
+
+Trong WPF đang đăng nhập D, Sign out. Mở Create account, nhập lại email D đã xác minh và một mật khẩu thử mạnh khác mật khẩu gốc, nhập lại ở Confirm password; nhấn Create account once một lần. Ghi nhận thông báo chung; không dùng luồng này làm khôi phục mật khẩu, không chờ thư hoặc nhập OTP cho lượt trùng email. Nhấn Return to sign in để đóng dialog.
+
+Thử Sign in bằng email D + mật khẩu thử: yêu cầu thất bại. Sau đó dùng email D + mật khẩu gốc ở 125/127: yêu cầu vào được giao diện chính. Mở Subscription: vẫn Not activated. Nếu mật khẩu thử đăng nhập được hoặc mật khẩu gốc không còn dùng được, dừng và báo nguyên thông báo, không dùng Forgot password để làm mất dấu kết quả.
+
+Supabase có thể trả về phản hồi đăng ký chung hoặc từ chối đăng ký trùng tùy cấu hình; tiêu chí của bước này là danh tính/mật khẩu gốc không bị ghi đè và không cấp thời hạn, không phải bắt buộc nhận thư mới. Đã đối chiếu signup.go upstream ngày 2/11: đường xử lý tài khoản email đã xác nhận dừng ở UserExistsError trước nhánh tạo/cập nhật; hành vi phiên bản hosted vẫn cần kết quả người vận hành. Không coi kết quả chờ này là đạt.
